@@ -90,6 +90,21 @@ screen_values <- function(inputs, outputs) {
     keys <- intersect(c(strata, "year"), names(o))
     pop <- o[type == "population" & measure == "numbers_at_age" & is.finite(year) & nzchar(unit)]
     if (nrow(pop)) {
+      # Compare full catch and population series only if both have a single
+      # value per year and age. This catches repeated tables in reports.
+      if (nrow(i)) {
+        catch <- i[type == "catch" & measure == "numbers_at_age" & is.finite(value)]
+        keys_age <- c("year", "age", "unit")
+        if (nrow(pop) >= 10 && nrow(pop) == nrow(catch) &&
+            !anyDuplicated(pop, by = keys_age) && !anyDuplicated(catch, by = keys_age) &&
+            all(is.finite(pop$value)) && data.table::uniqueN(pop$value) >= 5) {
+          same <- merge(pop[, c(keys_age, "value"), with = FALSE],
+                        catch[, c(keys_age, "value"), with = FALSE], by = keys_age)
+          if (nrow(same) == nrow(pop) && all(same$value.x == same$value.y)) {
+            add("review_population_matches_catch", pop, "outputs equal catch at every age and year")
+          }
+        }
+      }
       ref <- pop[, if (.N >= 2 && all(is.finite(age)) && all(is.finite(value)) &&
           !anyDuplicated(age) && .N == max(age) - min(age) + 1 &&
           all(age_group == "" | (age == max(age) & age_group == paste0(age, "+")))) {
@@ -120,13 +135,19 @@ screen_values <- function(inputs, outputs) {
     if (nrow(z)) {
       keys <- intersect(c("type", "measure", "year", setdiff(strata, "sex"), "basis",
         "observation_id", "length_bin_lower", "length_bin_upper", "age_error"), names(z))
+      # Some paired sample IDs differ only in the sex suffix.
+      if ("observation_id" %in% names(z)) {
+        z[sex %in% c("female", "male") & endsWith(observation_id, paste0("_", sex)),
+          observation_id := sub("_(female|male)$", "", observation_id)]
+      }
       z[, bin := as.character(age)]
       if ("length_bin" %in% names(z)) z[measure == "proportion_at_length", bin := as.character(length_bin)]
       data.table::setorderv(z, c(keys, "sex", "bin"))
       # Some surveys normalize across both sexes, others within sex.
       vectors <- z[, if (.N >= 3 && all(is.finite(value)) && all(!is.na(bin) & nzchar(bin)) &&
           !anyDuplicated(paste(sex, bin))) {
-        ok <- abs(sum(value) - 1) <= 0.01 || all(abs(rowsum(value, sex) - 1) <= 0.01)
+        threshold <- 0.01 + 1e-12
+        ok <- abs(sum(value) - 1) <= threshold || all(abs(rowsum(value, sex) - 1) <= threshold)
         signature <- if (ok && .N >= 5 && length(unique(value[value > 0])) >= 4) {
           paste(sex, bin, sprintf("%.17g", value), collapse = "|")
         } else NA_character_

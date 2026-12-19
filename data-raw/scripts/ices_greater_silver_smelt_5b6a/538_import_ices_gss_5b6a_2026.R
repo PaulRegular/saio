@@ -167,6 +167,9 @@ n_at_age <- extract_age_table(
   regions = list("372" = c(250, Inf))
 )
 n_at_age <- n_at_age[n_at_age$value >= 0, , drop = FALSE]
+# If ICES replaces the table, reconsider the warning before importing it.
+overlap <- merge(catch_numbers, n_at_age, by = c("year", "age"))
+stopifnot(nrow(overlap) == 517L, all(overlap$value.x == overlap$value.y))
 
 pdf_362 <- read_pdf_pages(362L)[[1]]
 maturity_y <- unique(pdf_362$y[pdf_362$text == "Prop"])
@@ -457,7 +460,7 @@ assessment <- data.frame(
   outputs_status = "partial",
   notes = paste(
     "Current 2026 ICES production assessment for aru.27.5b6a.",
-    "Data terminal year is 2025; the report also gives a 2026 stochastic recruitment forecast and SSB forecast."
+    "Data terminal year is 2025; the report also gives a 2026 stochastic recruitment forecast and SSB forecast. Table 6.4.15 repeats the catch data. Do not use those rows as population numbers."
   ),
   stringsAsFactors = FALSE
 )
@@ -619,12 +622,13 @@ n_at_age$notes <- ifelse(
 outputs <- rbind(
   output_rows(
     n_at_age, "population", "numbers_at_age", "thousand fish",
-    paste0(report_url, "; Table 6.4.15, PDF pp. 350-352"),
-    notes = n_at_age$notes
+    paste0(report_url, "; Table 6.4.15, PDF pp. 372-374"),
+    notes = paste("Do not use as population abundance. Table 6.4.15 repeats catch from Table 6.3.5 in all 517 cells.",
+                  n_at_age$notes)
   ),
   output_rows(
     f_at_age, "mortality", "fishing_mortality_at_age", "per year",
-    paste0(report_url, "; Table 6.3.14, PDF pp. 370-374"),
+    paste0(report_url, "; Table 6.3.14, PDF pp. 370-372"),
     notes = f_at_age$notes
   ),
   output_rows(
@@ -683,7 +687,7 @@ assumptions <- do.call(rbind, list(
   new_assumption("mortality", "Fbar_ages", "6-14", paste0(report_url, "; Table 6.4.13")),
   new_assumption("uncertainty", "aggregate_output_bounds", "Table 6.4.13 reports 95% confidence intervals for recruitment, SSB, and Fbar", paste0(report_url, "; Table 6.4.13")),
   new_assumption("assessment", "native_model_files", "TAF code recovered; raw input files, fitted SAM object, and generated output files not recovered; selected N-at-age and F-at-age tables are published in the report", taf_url,
-    "The public repository snapshot contains data/model scripts but not the referenced data files or fitted output objects. Tables 6.3.14 and 6.4.15 provide N-at-age and F-at-age point estimates.")
+    "The public repository snapshot contains data/model scripts but not the referenced data files or fitted output objects. Table 6.3.14 gives F at age. The reported N in Table 6.4.15 duplicates catch at age.")
 ))
 
 if (any(!is.finite(inputs$value)) || any(!is.finite(outputs$value)) ||
@@ -777,8 +781,8 @@ candidate_update$weights_evidence <- paste(
   "Older-age values are plotted but not numerically tabulated and are not digitized."
 )
 candidate_update$output_evidence <- paste(
-  "Tables 6.4.13, 6.3.14 and 6.4.15 provide SSB, recruitment, Fbar, F-at-age and N-at-age.",
-  "Aggregate SSB, recruitment and Fbar include 95% intervals; age-specific N and F are point estimates."
+  "Tables 6.4.13 and 6.3.14 give SSB, recruitment, Fbar and F at age.",
+  "Table 6.4.15 duplicates catch at age. Reliable population numbers at age are unavailable."
 )
 candidate_update$decision_reason <- paste(
   "The 2026 current-unit assessment has been imported as partial.",

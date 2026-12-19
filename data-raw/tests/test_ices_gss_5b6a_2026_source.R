@@ -1,6 +1,7 @@
 source("data-raw/scripts/shared/read_curation_database.R")
 
-x <- read_assessment("ices_greater_silver_smelt_5b6a_2026")
+id <- "ices_greater_silver_smelt_5b6a_2026"
+x <- read_assessment(id, read_database("database", assessment_id = id))
 inputs <- x$inputs
 outputs <- x$outputs
 
@@ -56,6 +57,13 @@ stopifnot(
   nrow(cpue) == 21L,
   cpue$value[cpue$year == 2005L] == 13.54,
   nrow(numbers) == 517L,
+  all(grepl("Do not use as population abundance", numbers$notes, fixed = TRUE)),
+  all(grepl("PDF pp. 372-374", numbers$source_reference, fixed = TRUE)),
+  all(grepl("PDF pp. 370-372", f_at_age$source_reference, fixed = TRUE)),
+  all(numbers$value == catch$value[match(paste(numbers$year, numbers$age),
+                                        paste(catch$year, catch$age))]),
+  recruitment$value[recruitment$year == 1995] == 79811,
+  numbers$value[numbers$year == 1995 & numbers$age == 5] == 12,
   identical(sort(unique(numbers$year)), 1995:2025),
   identical(sort(unique(numbers$age)), 5:21),
   numbers$value[numbers$year == 1995L & numbers$age == 9L] == 2459,

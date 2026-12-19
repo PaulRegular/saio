@@ -46,4 +46,14 @@ flags <- screen_values(empty, rbind(pop[-7, ], transform(total, value = 15),
   transform(rec, value = 9)))
 stopifnot(setequal(flags$check, c("review_age_grid", "review_age_total",
   "review_recruitment")), all(flags$n == 1L))
+paired <- transform(p, observation_id = paste0("annual_", sex))
+stopifnot(!nrow(screen_values(paired, empty)))
+rounded <- transform(p, value = replace(value, 1, 0.01))
+stopifnot(!nrow(screen_values(rounded, empty)))
+pop$value <- seq_len(nrow(pop))
+catch <- transform(pop, type = "catch")
+flags <- screen_values(catch[nrow(catch):1, ], pop)
+stopifnot(identical(flags$check, "review_population_matches_catch"), flags$n == 12L)
+catch$value[1] <- 0
+stopifnot(!nrow(screen_values(catch, pop)))
 cat("Numerical screening checks passed.\n")

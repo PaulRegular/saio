@@ -38,26 +38,27 @@ with 95% intervals in Table 6.4.13, plus F-at-age in Table 6.3.14 and
 stock-numbers-at-age in Table 6.4.15. The two age-specific output tables cover
 1995–2025 and ages 5–21; age 21 is the terminal group corresponding to the
 assessment's 21+ group. Table 6.4.15 has ten -1 missing-value sentinels, which
-are omitted, leaving 517 reported N-at-age values. Their thousand-fish scale
-is consistent with the units assigned to stock numbers in the pinned TAF
-preprocessing code. No age-specific uncertainty is published for N or F.
-Although the pinned public TAF repository lacks its numeric input files,
-fitted RData, and generated outputs, these report tables recover the official
-point estimates for N-at-age and F-at-age.
+are omitted, leaving 517 values. No age-specific uncertainty is published.
+
+**Do not use Table 6.4.15 as population abundance.** All 517 values on PDF
+pages 372–374 match catches in Table 6.3.5 by year and age. Even the ten gaps
+match. In 1995, the age-5 cell gives 12 thousand fish while Table 6.4.13
+reports recruitment of 79,811 thousand at that age. SAIO retains the printed
+values with a warning on each row. The public TAF snapshot has no fitted model
+or numeric outputs to recover an independent population series.
 
 The report identifies the summer survey by season and the deepwater survey as
 a September survey. The TAF code obtains survey start/end fractions from
 survey.dat, but that raw file is absent from the pinned public repository.
 The published survey table does not identify the measurement unit, and the
 numeric survey file is not public. Exact annual survey timing fractions
-therefore remain unresolved and must be checked during source curation before
-a.
+therefore remain unresolved.
 
 ## Decision
 
 Eligible for source curation as a new assessment unit. The detailed report supports the core catch,
 survey, biology, and mortality records, plus comparable official outputs for
-SSB, recruitment, Fbar, N-at-age, and F-at-age. The canonical input series
+SSB, recruitment, Fbar and F at age. The canonical input series
 remain partial because numeric weights for ages 10–21+, ten blank catch-age
 cells, exact annual survey timing fractions, and the raw fitted model inputs
 were not recovered. Output uncertainty is available only for SSB, recruitment,
