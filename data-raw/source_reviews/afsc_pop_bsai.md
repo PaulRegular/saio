@@ -46,7 +46,9 @@ Both use constant q with logistic age selectivity. Only AI has an active q prior
 (mean 1, CV 0.15). Survey predictions use annual average survival
 `(1 - exp(-Z)) / Z`, not abundance on an exact sampling day. Canonical survey
 timing is therefore blank. Stock and fishery weights are constant vectors in
-grams, including modeled ages above the observation 40+ group.
+grams, including modeled ages above the observation 40+ group. The December
+audit corrected the basis of the 88 weights to `g_per_fish`. Both vectors in
+`pop24.dat` (lines 318 and 320) retain the original values, from 94 to 1,013 g.
 
 Recruitment has two historical mean periods split at 1990, lognormal deviations
 with SD 0.75, and a bias-corrected mean rule in the final three years. Older

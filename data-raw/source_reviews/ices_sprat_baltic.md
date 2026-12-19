@@ -19,7 +19,7 @@ Sources:
 | M | Natural mortality varies by year and age due to cod predation. The 2025 values are assumed equal to 2024. |
 | Catch | One aggregate catch-at-age series is reported in thousands of fish. |
 | Index | Four tuning fleets are used: October BIAS for subdivisions 22–29 and 32 from 2000 onward; an earlier October BIAS series for subdivisions 22–29; May BASS for subdivisions 24–26 and 28; and an October age-0 acoustic series shifted to age 1 in the following year. |
-| Weights and maturity | Catch and stock weights are assumed equal and vary by year and age. Maturity is fixed over time at 0.17, 0.93, and 1.0 for ages 1, 2, and 3–8. The assessment assigns 40% of both F and M to the period before spawning. |
+| Weights and maturity | Catch and stock weights are assumed equal and vary by year and age. Table 7.7 specifies grams for both. The December audit corrected the basis to `g_per_fish` without rescaling the 832 values. Maturity is fixed over time at 0.17, 0.93, and 1.0 for ages 1, 2, and 3–8. The assessment assigns 40% of both F and M to the period before spawning. |
 
 The report excludes low-coverage BIAS observations in 1993, 1995, and 1997 and the 2016 BASS survey. It also excludes overlapping early BIAS years from the earlier fleet. Those observations are left absent from the numerical input rows. Survey timing is represented as 0.8 for October and 0.375 for May; these are month-based approximations, not exact sampling dates.
 

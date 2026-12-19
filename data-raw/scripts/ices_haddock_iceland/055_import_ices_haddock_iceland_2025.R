@@ -114,11 +114,11 @@ inputs_add <- rbind(
     notes = "Reported catch-at-age for 1979-2024; age 12 is the 12+ group.",
     transformation = "Retain the official values in thousands of fish."
   ),
-  age_inputs("catch_weight", "weight_at_age", "kg_per_fish", input_years, catch_weight,
+  age_inputs("catch_weight", "weight_at_age", "g_per_fish", input_years, catch_weight,
     "g per fish", paste(source_name, "Catch weights-at-age"),
     notes = "Catch weight-at-age from commercial samples; age 12 is the 12+ group."
   ),
-  age_inputs("weight", "weight_at_age", "kg_per_fish", input_years, stock_weight,
+  age_inputs("weight", "weight_at_age", "g_per_fish", input_years, stock_weight,
     "g per fish", paste(source_name, "Stock weights-at-age"),
     notes = "Stock weights from the March survey; the source reports pre-1985 values as the 1985 age vector."
   ),

@@ -176,13 +176,13 @@ inputs <- list(
     source_reference = paste(report_url, "Table 7.6"),
     notes = "Age 8 is the 8+ group."
   ),
-  new_input("catch_weight", "weight_at_age", "kg_per_fish", weights$year,
+  new_input("catch_weight", "weight_at_age", "g_per_fish", weights$year,
     weights$age, weights$value, "g per fish",
     fleet = "Total catch",
     source_reference = paste(report_url, "Table 7.7"),
     notes = "Reported catch weights are also assumed for stock weight."
   ),
-  new_input("weight", "weight_at_age", "kg_per_fish", weights$year,
+  new_input("weight", "weight_at_age", "g_per_fish", weights$year,
     weights$age, weights$value, "g per fish",
     source_reference = paste(report_url, "Table 7.7"),
     transformation = "The official assessment assumes stock weights equal catch weights.",

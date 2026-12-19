@@ -17,7 +17,7 @@ The 2026 age-specific input and output matrices are documented separately in the
 ### Inputs and assumptions
 
 - **Catch:** Commercial catch-at-age is reported directly in thousands of fish, ages 1–12+.
-- **Weights:** Catch weights come from commercial samples. Stock weights are derived from the March survey.
+- **Weights:** Catch weights come from commercial samples. Stock weights are derived from the March survey. The December audit corrected the 2025 assessment basis to `g_per_fish` for both series. The CSV headings omit units. Using grams with numbers in thousands gives annual SSB within 0.4% of the reported tonnes for 1979–2024, allowing for rounded N, F and weights.
 - **Maturity:** Maturity-at-age comes from the March survey. The source reports that pre-1985 stock-weight and maturity vectors use 1985 values.
 - **Spring survey:** IS-SMB, March, 1985–2025.
 - **Autumn survey:** IS-SMH, October, 1995–2024.

@@ -40,9 +40,9 @@ input <- function(type, measure, basis, value, unit, year = NA_integer_,
 inputs <- list(
   input("catch", "total_biomass", "biomass", x$t.series$catchbio, "t",
         years, fleet = "Combined fishery"),
-  input("weight", "weight_at_age", "kg_per_fish", weight, "g/fish", age = ages,
+  input("weight", "weight_at_age", "g_per_fish", weight, "g/fish", age = ages,
         notes = "Time-invariant supplied population weight. Native values in grams; stored without conversion."),
-  input("catch_weight", "weight_at_age", "kg_per_fish", catch_weight, "g/fish",
+  input("catch_weight", "weight_at_age", "g_per_fish", catch_weight, "g/fish",
         age = ages, fleet = "Combined fishery",
         notes = "Separate supplied catch-weight vector; equal to population weights in this run.")
 )

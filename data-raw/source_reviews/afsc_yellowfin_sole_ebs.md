@@ -20,7 +20,9 @@ comments saying 2021 do not change the actual 1954–2024 input years.
 The model covers ages 1–20+, two sexes, one fishery and one EBS+NBS VAST
 survey. Catch and survey biomass are in **thousand tonnes**, weights in
 **grams**, and modeled numbers in **billions**. These scales independently
-reproduce native biomass. Catch biomass is fitted on the log scale with
+reproduce native biomass. The December audit corrected the basis on all
+8,520 population, fishery and survey weights to `g_per_fish`. Tables 4.16–17
+and the native weights confirm the original gram values. Catch biomass is fitted on the log scale with
 weight 300. Survey biomass uses supplied natural-scale SE, transformed as
 sqrt(log(1 + (SE/observation)^2)). The source survey month is July, time 0.5.
 

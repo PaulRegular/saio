@@ -1,7 +1,9 @@
 source("data-raw/scripts/shared/pacific_tables.R")
 id <- "afsc_yellowfin_sole_ebs_2024"
-cache <- "source_cache/afsc_yellowfin_sole_ebs"
-revision <- jsonlite::fromJSON(file.path(cache,"repository_revision.json"))$sha
+cache <- file.path("source_cache", "afsc_yellowfin_sole_ebs", id)
+files <- read.csv(file.path("data-raw", "provenance", id, "sources.csv"))
+revision <- unique(files$revision[startsWith(files$file, "native/")])
+stopifnot(length(revision) == 1L, nchar(revision) == 40L)
 repository <- "https://github.com/afsc-assessments/BSAI_YFS"
 reference <- paste0(repository,"/tree/",revision,"/m23_0_2024")
 report <- "https://files.npfmc.org/SAFE/2024/BSAIyfin.pdf"
@@ -94,7 +96,7 @@ for (s in c("f","m")) {
     stopifnot(max(abs(original-matrix_block(label)))<.01)
     z$value <- as.vector(original)
     inputs[[length(inputs)+1]] <- input(if(spec[1]=="survey_weight")"weight" else spec[1],
-      "weight_at_age","kg_per_fish",z$value,"g/fish",z$year,z$age,sex=sex,
+      "weight_at_age","g_per_fish",z$value,"g/fish",z$year,z$age,sex=sex,
       fleet=if(spec[1]=="catch_weight")"Fishery" else "",
       survey=if(spec[1]=="survey_weight")"EBS_NBS_VAST" else "",
       notes="Original empirical weight surface, Growth_Option=1. Source zeros retained; no growth estimates or positive replacements substituted.")
