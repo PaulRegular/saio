@@ -1,9 +1,11 @@
 source("data-raw/scripts/shared/pacific_tables.R")
 id <- "joint_hake_coastal_2025"
-cache <- "source_cache/joint_hake_coastal"
+cache <- file.path("source_cache/joint_hake_coastal", id)
 report <- "https://repository.library.noaa.gov/view/noaa/67186/noaa_67186_DS1.pdf"
 native <- "https://www.pcouncil.org/documents/2026/08/hake-2025-model-files-zip-file.zip/"
-revision <- jsonlite::fromJSON(file.path(cache,"fims_revision.json"))$sha
+manifest <- read.csv(file.path("data-raw/provenance", id, "sources.csv"))
+revision <- manifest$revision[manifest$file == "fims_reference/pacific_hake.RDS"]
+stopifnot(length(revision) == 1L, grepl("^[0-9a-f]{40}$", revision))
 reference <- paste0("https://github.com/NOAA-FIMS/case-studies/blob/",revision,
   "/content/data_files/pacific_hake.RDS")
 dat <- r4ss::SS_readdat(file.path(cache,"native_2025/hake_data.ss"),verbose=FALSE)
