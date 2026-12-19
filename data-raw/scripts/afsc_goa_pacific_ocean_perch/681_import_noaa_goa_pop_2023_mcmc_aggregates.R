@@ -102,7 +102,7 @@ for (record in annual) {
       lwr = entry[2L] * spec$scale, upr = entry[3L] * spec$scale,
       unit = spec$unit, source_type = "official_table",
       source_reference = paste0(
-        "2023 GOA Pacific ocean perch SAFE, Table 9.8, pp. 31-32; ",
+        "2023 GOA Pacific ocean perch SAFE, Table 9.8, p. 30; ",
         source_row$url
       ),
       notes = spec$notes, scenario = scenario,
