@@ -69,4 +69,10 @@ columns are retained as given; their interval level is not identified in the
 cached table. The 2026 forecast recruitment and SSB are taken from ICES SAG;
 age-specific forecast values and forecast intervals are not available.
 
+Table 1 in `NEA_saithe_2026_v2/res/xxx-00-00.00.00_tab1.html` lists each
+point estimate before its Low and High values. The earlier import reversed
+the first two columns for SSB, Fbar and total biomass in 1960–2025.
+For example, 1960 SSB is 480,947 tonnes with a lower bound of 355,449 tonnes.
+Recruitment and the separate 2026 forecast are unchanged.
+
 The source age surfaces allow total abundance to be derived over ages 3–12. Official N, weight and maturity surfaces and zero pre-spawning mortality fractions establish the source beginning-of-year mature-biomass definition.

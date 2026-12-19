@@ -347,9 +347,9 @@ summary_rows <- lapply(summary_lines, function(line) {
   if (length(values) != 13L || anyNA(values) || !values[[1L]] %in% years) return(NULL)
   data.frame(year = as.integer(values[[1L]]),
     recruitment = values[[2L]], recruitment_lwr = values[[3L]],
-    recruitment_upr = values[[4L]], ssb_lwr = values[[5L]], SSB = values[[6L]],
-    ssb_upr = values[[7L]], Fbar_lwr = values[[8L]], Fbar = values[[9L]],
-    Fbar_upr = values[[10L]], TSB_lwr = values[[11L]], TSB = values[[12L]],
+    recruitment_upr = values[[4L]], SSB = values[[5L]], ssb_lwr = values[[6L]],
+    ssb_upr = values[[7L]], Fbar = values[[8L]], Fbar_lwr = values[[9L]],
+    Fbar_upr = values[[10L]], TSB = values[[11L]], TSB_lwr = values[[12L]],
     TSB_upr = values[[13L]])
 })
 summary <- do.call(rbind, Filter(Negate(is.null), summary_rows))
