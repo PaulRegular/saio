@@ -834,6 +834,9 @@ Curation does not depend on a downstream fit. Missing source data, an unsupporte
 Run the structural validation defined in `DATABASE_STRUCTURE.md`.
 
 Structural validation does not establish scientific completeness.
+Follow [the numerical validation guide](VALIDATION.md) for new and corrected
+imports. Compare against evidence independent of the importing code and
+record the checks and any limitations in [the review register](validation.csv).
 
 Also verify that:
 
