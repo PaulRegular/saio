@@ -1,0 +1,3 @@
+"file","url","revision","retrieved_on","sha256","bytes","notes","cache_folder"
+"assessment.pdf","https://repository.library.noaa.gov/view/noaa/23031/noaa_23031_DS1.pdf","66th SAW, F2018_BASE_V2","","c6136a0a25282e786bc06c4f3ca16797646db7b2862da97450458b9096cc4448","74036514","Official report. Original retrieval date unrecorded.","nefsc_summer_flounder/nefsc_summer_flounder_2018"
+"assessment.txt","https://repository.library.noaa.gov/view/noaa/23031/noaa_23031_DS1.pdf","66th SAW, F2018_BASE_V2","","0243137df5bf0e40203faf78cfbd4564ce2eff3040b61054b55f64c8c98bceed","3425782","Text extraction of the same report used for independent year and age checks.","nefsc_summer_flounder/nefsc_summer_flounder_2018"
