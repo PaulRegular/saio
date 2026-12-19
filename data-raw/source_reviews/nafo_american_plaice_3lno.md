@@ -20,7 +20,9 @@ The decimal year values in the 2021 assessment tables encode survey season (spri
 
 The 2021 assessment report tables provide commercial catch numbers-at-age for 1960–2020 at ages 5–14 and 15+, beginning-of-year stock weights for 1960–2021 at ages 5–14 and 15+, and annual maturity proportions for 1960–2025 at the same ages. Catch-at-age source methods changed over time: the report identifies the effort method for 2014, DCRs for 2015–2016 and CDAG for 2017–2020.
 
-Three age-specific mean-number-per-tow survey series used in the assessment are retained separately: Canadian autumn RV (1990–2020, excluding 2004 and 2014), Canadian spring RV (1985–2019, excluding 2006, 2015 and 2017), and EU-Spain spring survey in Division 3NO (1998–2019). Survey ages are 5–14 and have no plus group. The report's tables do not provide one exact sampling-time fraction.
+Three age-specific survey series used in the assessment are retained separately: Canadian autumn RV (1990–2020, excluding 2004 and 2014), Canadian spring RV (1985–2019, excluding 2006, 2015 and 2017), and EU-Spain spring survey in Division 3NO (1998–2019). Survey ages are 5–14 and have no plus group. The report's tables do not provide one exact sampling-time fraction.
+
+Table 28 explicitly gives the Spanish index in fish per tow. The Canadian calibration tables 26 and 27 omit units. Their values match the abundance indices in millions of fish in Tables 18 and 14 to printed precision across all ages 5–14 in autumn 2006–2017 (excluding 2014) and spring 2000–2008 (excluding 2006). This establishes the scale for the 610 Canadian values. Some years differ between tables, including 2018 and 2019. The database preserves the model inputs from Tables 26 and 27 throughout.
 
 The assessment fixed M at 0.2 per year except 0.53 for all modeled ages during 1989–1996. This fixed surface is stored as year- and age-specific inputs because it is part of the VPA's mortality assumption, not an estimated M output.
 

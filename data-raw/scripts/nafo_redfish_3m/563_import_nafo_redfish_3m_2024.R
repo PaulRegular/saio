@@ -16,7 +16,7 @@ add_input <- function(year, value) data.frame(
   sex = "", region = "NAFO Division 3M", season = "", year = year,
   year_basis = "calendar_year", age = NA_real_, value = value,
   unit = "1000 tonnes", sampling_time = NA_real_, source_type = "official_table",
-  source_reference = "NAFO SCS Doc. 24/16, Section V.4.e, p. 161",
+  source_reference = "NAFO SCS Doc. 24/16, Section 7, p. 154",
   transformation = "None; the table reports STACFIS estimated beaked redfish catch in thousands of tonnes.",
   notes = "Estimated beaked redfish catch based on observed species proportions; not the age-specific catch-at-age series used by XSA.",
   observation_id = NA_character_, length_bin = NA_character_,
@@ -35,16 +35,16 @@ add_assumption <- function(component, setting, value, source_reference, notes = 
 }
 
 add_assumption("assessment", "assessment_method", "XSA age-based assessment",
-  "NAFO SCS Doc. 24/16, Section V.4.e–f, pp. 161–162",
+  "NAFO SCS Doc. 24/16, Section 7.e–f, pp. 158–162",
   "The separate SCR 2024/032 assessment document is listed in the NAFO catalogue but its download link is unavailable; the Scientific Council report provides the accessible run summary.")
 add_assumption("population", "assessment_years", "1989–2023",
-  "NAFO SCS Doc. 24/16, Section V.4.e–h, pp. 161–164",
+  "NAFO SCS Doc. 24/16, Section 7.e–h, pp. 158–164",
   "The assessment uses age-based XSA; annual numeric fitted inputs and population trajectories are not tabulated in the accessible report.")
 add_assumption("population", "assessment_ages", "4–19+",
-  "NAFO SCS Doc. 24/16, Section V.4.e, p. 161",
+  "NAFO SCS Doc. 24/16, Section 7.e, p. 158",
   "The model's oldest group is 19+; projection calculations extended ages internally beyond the XSA range.")
 add_assumption("population", "species_definition", "Combined Sebastes mentella and Sebastes fasciatus",
-  "NAFO SCR Doc. 24/024, pp. 1–2; NAFO SCS Doc. 24/16, Section V.4.e, p. 161",
+  "NAFO SCR Doc. 24/024, pp. 1–2; NAFO SCS Doc. 24/16, Section 7, p. 154",
   "Golden redfish (Sebastes norvegicus) is not part of the modeled stock.")
 add_assumption("biology", "age_length_key_2023", "Species-combined age-length key pooled from 2020–2022 EU survey age readings",
   "NAFO SCR Doc. 24/024, abstract, pp. 1 and 14",
@@ -53,38 +53,38 @@ add_assumption("biology", "maturity_ogive_2023", "Species-combined maturity ogiv
   "NAFO SCR Doc. 24/024, abstract, pp. 1 and 14",
   "The three-year combined ogive was selected for the 2024 assessment because 2023 maturity data were unavailable; the complete numerical age-specific ogive is not published in the report.")
 add_assumption("index", "survey", "EU Flemish Cap summer bottom-trawl survey, Div. 3M, ages 4–19+",
-  "NAFO SCR Doc. 24/024; NAFO SCR Doc. 24/005; NAFO SCS Doc. 24/16, Section V.4.e, p. 161",
+  "NAFO SCR Doc. 24/024; NAFO SCR Doc. 24/005; NAFO SCS Doc. 24/16, Section 7.e, p. 158",
   "SCR Doc. 24/024 plots standardized survey abundance by age through 2023, but does not tabulate the numerical age-specific index matrix used by XSA.")
 add_assumption("catch", "catch_at_age", "Commercial catch-at-age is used by XSA; numerical age-year matrix not recovered",
-  "NAFO SCS Doc. 24/16, Section V.4.e, p. 161; NAFO SCR Doc. 24/024",
+  "NAFO SCS Doc. 24/16, Section 7.e, p. 158; NAFO SCR Doc. 24/024",
   "The report's beaked redfish total catch series is imported separately and is not a substitute for the missing age-specific matrix.")
 add_assumption("mortality", "natural_mortality_history", "M=0.1 before 2006; M=0.4 tuned to ages 4–6 during 2006–2010 and applied to all ages in 2009–2010; M=0.125 in 2011–2012; M=0.14 in 2013–2014; M=0.10 from 2015 onward",
-  "NAFO SCS Doc. 24/16, Section V.4.e, p. 161; NAFO SCR Doc. 24/024",
+  "NAFO SCS Doc. 24/16, Section 7.e, p. 158; NAFO SCR Doc. 24/024",
   "Historical M settings are recorded as documented; the complete year-by-age M matrix was not recovered.")
 add_assumption("index", "catchability", "Catchability is independent of stock size; age-independent for ages 16 and older",
-  "NAFO SCS Doc. 24/16, Section V.4.e, p. 161",
+  "NAFO SCS Doc. 24/16, Section 7.e, p. 158",
   "Numerical age-year catchability estimates were not available in the accessible report.")
 add_assumption("population", "time_weighting", "No tapered time weights",
-  "NAFO SCS Doc. 24/16, Section V.4.e, p. 161",
+  "NAFO SCS Doc. 24/16, Section 7.e, p. 158",
   "")
 add_assumption("population", "terminal_survivor_shrinkage", "Terminal survivors are not shrunk to mean F; oldest-age survivors are not shrunk",
-  "NAFO SCS Doc. 24/16, Section V.4.e, p. 161",
+  "NAFO SCS Doc. 24/16, Section 7.e, p. 158",
   "")
 add_assumption("population", "minimum_standard_error", "0.5",
-  "NAFO SCS Doc. 24/16, Section V.4.e, p. 161",
+  "NAFO SCS Doc. 24/16, Section 7.e, p. 158",
   "Minimum standard error for population estimates at the last true age of each cohort.")
 add_assumption("projection", "mortality", "M=0.10 with allowed variability from 0.08 to 0.12",
-  "NAFO SCS Doc. 24/16, Section V.4.h, p. 163",
+  "NAFO SCS Doc. 24/16, Section 7.h, p. 163",
   "This is the projection assumption, not a full record of historical assessment M.")
 add_assumption("projection", "recruitment", "2024 age-4 recruitment uses the geometric mean of 2021–2023; recruitment is resampled for 2025–2026",
-  "NAFO SCS Doc. 24/16, Section V.4.h, p. 163",
+  "NAFO SCS Doc. 24/16, Section 7.h, p. 163",
   "")
 add_assumption("projection", "fishing_mortality_scenarios", "F=0; F0.1=0.0675; F=M=0.1; Fstatusquo=0.0585; 1.25 TAC; TAC; 0.75 TAC",
-  "NAFO SCS Doc. 24/16, Section V.4.h, Table 7.1, pp. 163-164",
+  "NAFO SCS Doc. 24/16, Section 7.h, Table 7.1, pp. 163-164",
   "Projection output rows carry the source scenario in the scenario field.")
 add_assumption("projection", "scenario_outputs_recorded", "All seven scenarios", "NAFO SCS Doc. 24/16, Table 7.1, p. 164", "The common 2025 SSB is recorded once; scenario-specific SSB for 2026-2027, yield, and TAC are keyed by scenario. SSB intervals are central 80%.")
 add_assumption("reference_points", "F0.1", "0.0675 (candidate; not confirmed)",
-  "NAFO SCS Doc. 24/16, Section V.4.g, p. 163",
+  "NAFO SCS Doc. 24/16, Section 7.g, p. 163",
   "No accepted limit reference point is available; Fmax is considered highly uncertain and was not accepted.")
 
 projection_scenarios <- list(

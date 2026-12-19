@@ -113,12 +113,16 @@ for (survey_data in list(
   list(values = spring_index, years = spring_years, name = "Canadian spring RV bottom-trawl survey", season = "spring", ref = "NAFO SCR Doc. 21/035, Table 27, p. 37"),
   list(values = spain_index, years = spain_years, name = "EU-Spain Divisions 3NO spring bottom-trawl survey", season = "spring", ref = "NAFO SCR Doc. 21/035, Table 28, p. 38")
 )) {
+  canadian <- startsWith(survey_data$name, "Canadian ")
   for (year in survey_data$years) for (age in 5:14) inputs[[length(inputs) + 1L]] <- add_input(
     historical_id, "index", "numbers_at_age", "numbers",
-    survey_data$values[as.character(year), age - 4L], "fish per tow", year, age,
+    survey_data$values[as.character(year), age - 4L],
+    if (canadian) "million fish" else "fish per tow", year, age,
     survey = survey_data$name, region = if (grepl("3NO", survey_data$name, fixed = TRUE)) "NAFO Division 3NO" else "NAFO Divisions 3LNO",
     season = survey_data$season, source_reference = survey_data$ref,
-    notes = "The decimal year in the source table denotes survey season; no exact within-year sampling fraction is reported. Age-specific mean number per tow; no plus group."
+    notes = if (canadian) {
+      "The decimal year denotes survey season. Units inferred by matching Tables 26 and 27 to the abundance indices in Tables 18 and 14. No plus group."
+    } else "The decimal year in the source table denotes survey season; no exact within-year sampling fraction is reported. Age-specific mean number per tow; no plus group."
   )
 }
 for (year in catch_years) for (age in 5:15) {

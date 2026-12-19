@@ -77,6 +77,10 @@ and Fbar for ages 5–10. Numerical age-specific M and tabled uncertainty are
 not available. The database also contains explicitly labelled sums of
 age-specific N and biomass, without invented uncertainty.
 
+Table 33 gives a 2023 aggregate Fbar of 0.036, although the largest
+age-specific F for ages 5–10 is 0.010. The reported weighted mean exceeds
+that maximum. Both series retain their printed values pending clarification.
+
 The 2026 advisory reports total 2025 SSB of 321 kt with a 95% interval of
 259–433 kt. That single aggregate is not enough to construct annual N-, F-,
 or M-at-age reference surfaces. The public fall-acoustic biomass series is

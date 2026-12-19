@@ -124,8 +124,70 @@ cell_bounds <- function(page, age) {
   stop("Unsupported source page/age cell.", call. = FALSE)
 }
 
+# Independently verified on the 300 dpi scans of SCR 21/031 Tables 4, 5 and 16.
+# Prefer the printed cells over OCR for these known digit recognition errors.
+manual <- read.table(header = TRUE, text = "
+page year age value
+11 1972 7 5883
+11 1977 11 41
+11 1979 7 883
+11 1990 12 83
+11 1991 8 368
+11 1992 2 83
+11 2002 11 1
+11 2004 2 11
+11 2004 12 1
+11 2009 2 12
+11 2010 5 195
+11 2010 12 1
+11 2012 11 1
+11 2013 6 41
+11 2014 3 194
+11 2014 4 144
+11 2015 2 10
+11 2015 5 51
+11 2015 6 82
+11 2015 7 32
+11 2015 11 2
+11 2016 2 12
+11 2017 3 147
+11 2017 4 124
+11 2017 6 32
+11 2017 7 21
+11 2017 10 1
+11 2017 11 15
+11 2018 6 19
+11 2018 9 11
+11 2018 11 2
+11 2019 2 22
+12 1960 6 1.95
+12 1968 8 4.21
+12 1969 8 4.21
+12 1971 8 4.21
+12 1985 7 3.25
+12 1996 6 1.99
+12 1997 6 1.99
+12 2007 7 2.9
+12 2016 10 4.21
+23 1996 2 1.35
+")
+manual_key <- function(page, year, age) paste(page, year, age, sep = "/")
+manual_values <- with(manual, setNames(value, manual_key(page, year, age)))
+stopifnot(!anyDuplicated(names(manual_values)))
+raster_method <- function(page, year, age) {
+  if (manual_key(page, year, age) %in% names(manual_values)) {
+    "Manual transcription verified against the scanned source table after an OCR error."
+  } else if (page == 11L) {
+    "Cell-by-cell OCR transcription of the scanned table; values are preserved as printed."
+  } else {
+    "Cell-by-cell OCR transcription of the scanned table; values are printed to two decimal places."
+  }
+}
+
 raster_value <- function(page, year, age, first_year, first_y, row_step,
   decimal = FALSE, extra_height = 35L) {
+  key <- manual_key(page, year, age)
+  if (key %in% names(manual_values)) return(manual_values[[key]])
   bounds <- cell_bounds(page, age)
   text <- ocr_text(page, bounds[[1]], bounds[[2]], year,
     first_year, first_y, row_step, extra_height)
@@ -268,7 +330,7 @@ for (year in 1959:2019) {
       fleet = "Commercial catch", region = division,
       source_type = "digitized",
       source_reference = "NAFO SCR Doc. 21/031, Table 4, p. 11",
-      transformation = "Cell-by-cell OCR transcription of the scanned table; values are preserved as printed.",
+      transformation = raster_method(11L, year, age),
       notes = "Catch numbers-at-age used in the ADAPT assessment."
     )
   }
@@ -284,7 +346,7 @@ for (year in 1959:2019) {
       value = value, unit = "kg/fish", fleet = "Commercial catch",
       region = division, source_type = "digitized",
       source_reference = "NAFO SCR Doc. 21/031, Table 5, p. 12",
-      transformation = "Cell-by-cell OCR transcription of the scanned table; values are printed to two decimal places.",
+      transformation = raster_method(12L, year, age),
       notes = "Catch weight-at-age series reported as used in the assessment; kept separate from the beginning-of-year stock weights used in biomass calculations."
     )
   }
@@ -300,7 +362,7 @@ for (year in c(1984:2005, 2007:2019)) {
       survey = spring_survey, region = division, season = "spring",
       source_type = "digitized",
       source_reference = "NAFO SCR Doc. 21/031, Table 16, p. 23",
-      transformation = "Cell-by-cell OCR transcription of the scanned table; values are printed to two decimal places.",
+      transformation = raster_method(23L, year, age),
       notes = "Mean number per tow at age. The source describes Engel-to-Campelen conversion for 1984-1995 and actual Campelen surveys from 1996; no single annual sampling_time is assigned."
     )
   }
@@ -316,7 +378,7 @@ for (year in c(1990:2013, 2015:2019)) {
       survey = autumn_survey, region = division, season = "autumn",
       source_type = "digitized",
       source_reference = "NAFO SCR Doc. 21/031, Table 17, p. 24",
-      transformation = "Cell-by-cell OCR transcription of the scanned table; values are printed to two decimal places.",
+      transformation = raster_method(24L, year, age),
       notes = "Mean number per tow at age. The source describes Engel-to-Campelen conversion for 1984-1994 and Campelen survey values thereafter; no single annual sampling_time is assigned."
     )
   }
