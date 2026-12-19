@@ -340,6 +340,23 @@ if (nrow(m_surface) != length(historical_years) * 2L || nrow(z_surface) != nrow(
 }
 add_surface(m_surface, "Yr", "Sex", m_age_cols, "mortality", "natural_mortality_at_age", "yr-1",
   "Report.sso, M_AT_AGE", "Instantaneous natural mortality at age; ages 0-34 have separate values.")
+# The annual Z table prints "_" at 35+, but Natural_Mortality report:43
+# gives separate values for this age in every fitted year and sex.
+report_lines <- trimws(readLines(file.path(model_dir, "Report.sso"), warn = FALSE))
+m_start <- which(report_lines == "Natural_Mortality report:43")
+stopifnot(length(m_start) == 1L)
+m_end <- min(which(seq_along(report_lines) > m_start & report_lines == ""))
+m_lines <- report_lines[seq.int(m_start + 1L, m_end - 1L)]
+m_header <- grep("^Area Bio_Pattern Sex ", m_lines, value = TRUE)
+m_native <- read.table(text = c(m_header, grep(" B TIME ", m_lines, value = TRUE)),
+  header = TRUE, check.names = FALSE)
+m_native <- m_native[order(m_native$Yr, m_native$Sex), ]
+stopifnot(identical(m_native$Yr, rep(historical_years, each = 2L)),
+  identical(m_native$Sex, rep(1:2, length(historical_years))),
+  all(m_native[["0"]] == m_surface[["0"]]), "35" %in% names(m_native))
+add_surface(m_native, "Yr", "Sex", "35", "mortality", "natural_mortality_at_age", "yr-1",
+  "Report.sso, Natural_Mortality report:43", "Reported natural mortality for the age 35 plus group.")
+
 add_surface(z_surface, "Yr", "Sex", m_age_cols, "mortality", "total_mortality_at_age", "yr-1",
   "Report.sso, Z_AT_AGE", "Instantaneous total mortality at age; ages 0-34 have separate values.")
 if (nrow(catch) != 756L || sum(dat$CPUE$year < 0L) != 22L ||
@@ -387,12 +404,12 @@ assessment <- pacific_database_row("assessments", assessment_id = assessment_id,
   inputs_status = "partial", outputs_status = "partial",
   notes = "Latest detailed production assessment for NOAA:17357; report and native model files are cached under the local source cache. Inputs preserve catch biomass, aggregate indices, conditional age-at-length and length frequencies, and three age-error definitions; no observed catch-at-age or age-specific index is invented. Report.sso provides N, biomass, model-estimated catch numbers, fleet F, M and Z surfaces. 2025 forecast spawning-output and fraction-unfished intervals are from report Table e. No .par or CompReport.sso is in the cached archive, so age-specific uncertainty and composition predictions are unavailable. Standalone empirical weight-at-age and maturity-at-age inputs are not supplied; growth, weight and maturity are modelled on length scales.")
 
-if (nrow(inputs) != 106870L || nrow(assumptions) != 8L || nrow(outputs) != 216303L ||
+if (nrow(inputs) != 106870L || nrow(assumptions) != 8L || nrow(outputs) != 216603L ||
     sum(outputs$measure == "numbers_at_age") != 10800L ||
     sum(outputs$measure == "biomass_at_age") != 10800L ||
     sum(outputs$measure == "catch_numbers_at_age") != 86400L ||
     sum(outputs$measure == "fishing_mortality_at_age") != 86400L ||
-    sum(outputs$measure == "natural_mortality_at_age") != 10500L ||
+    sum(outputs$measure == "natural_mortality_at_age") != 10800L ||
     sum(outputs$measure == "total_mortality_at_age") != 10500L ||
     sum(outputs$measure == "total_abundance") != 150L) {
   stop("Unexpected canonical row counts for the reviewed assessment.", call. = FALSE)

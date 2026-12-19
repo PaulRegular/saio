@@ -51,6 +51,12 @@ age_outputs <- outputs[outputs$measure %in% c("numbers_at_age", "biomass_at_age"
   "catch_numbers_at_age", "fishing_mortality_at_age", "natural_mortality_at_age",
   "total_mortality_at_age"), , drop = FALSE]
 
+m35 <- subset(outputs, measure == "natural_mortality_at_age" & age == 35)
+stopifnot(nrow(m35) == 300L, all(m35$unit == "yr-1"),
+  all(table(m35$sex, m35$year) == 1L), setequal(m35$year, 1875:2024),
+  all(m35$value == ifelse(m35$sex == "female", .165249, .215541)),
+  !any(outputs$measure == "total_mortality_at_age" & outputs$age == 35))
+
 stopifnot(
   nrow(stock) == 1L,
   stock$authority_stock_id == "17357",
@@ -76,7 +82,7 @@ stopifnot(
   nrow(manifest) == 3L,
   all(grepl("^[[:xdigit:]]{64}$", manifest$sha256)),
   nrow(inputs) == 106870L,
-  nrow(outputs) == 216303L,
+  nrow(outputs) == 216603L,
   all(inputs$source_type == "native_model"),
   nrow(catch) == 756L,
   all(catch$unit == "metric tons"),
