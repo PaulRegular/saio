@@ -5,10 +5,9 @@ testthat::test_that("Northern cod Capelin covariate uses reported values when av
     if (identical(parent, root)) stop("Could not locate the assessment database.")
     root <- parent
   }
-  inputs <- read.csv(
-    file.path(root, "database", "inputs.csv"),
-    stringsAsFactors = FALSE, na.strings = "", check.names = FALSE
-  )
+  source(file.path(root, "R", "stream_tables.R"), local = TRUE)
+  inputs <- .saio_read_table(file.path(root, "database", "inputs.csv"), "inputs",
+    "dfo_cod_2j3kl_2025", "assessment_id")
   capelin <- inputs[
     inputs$assessment_id == "dfo_cod_2j3kl_2025" &
       inputs$measure == "capelin_biomass_index", , drop = FALSE
@@ -40,7 +39,7 @@ testthat::test_that("Northern cod Capelin covariate uses reported values when av
   testthat::expect_true(all(grepl("Figure 32", capelin$source_reference[!exact_rows])))
   testthat::expect_true(all(grepl("round the plotted log value to 0.01", capelin$transformation[!exact_rows])))
   testthat::expect_true(all(grepl("not the original", capelin$notes[!exact_rows])))
-  testthat::expect_true(all(grepl("p. 8", capelin$source_reference[exact_rows])))
+  testthat::expect_true(all(grepl("2025/061, p. 5,", capelin$source_reference[exact_rows], fixed = TRUE)))
   testthat::expect_equal(
     capelin$value[match(as.integer(names(exact_values)), as.integer(capelin$year))],
     unname(exact_values)

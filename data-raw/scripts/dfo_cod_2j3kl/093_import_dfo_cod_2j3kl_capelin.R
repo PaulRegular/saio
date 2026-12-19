@@ -55,7 +55,7 @@ new$value[reported_rows] <- unname(
 )
 new$source_type[reported_rows] <- "official_document"
 new$source_reference[reported_rows] <- paste(
-  "DFO Research Document 2025/061, p. 8, Spring acoustic survey abundance and biomass;",
+  "DFO Research Document 2025/061, p. 5, Spring acoustic survey abundance and biomass;",
   "https://publications.gc.ca/collections/collection_2025/mpo-dfo/fs70-5/Fs70-5-2025-061-eng.pdf"
 )
 new$transformation[reported_rows] <-

@@ -32,14 +32,19 @@ The 2025 record contains 819 commercial catch numbers-at-age values for ages
 2-14 in 1962-2024, plus all 71 reported 2J3KL landings values from 1954-2024.
 The model uses landings as a bounded catch input and converts catch-age counts
 to proportions for its composition likelihood. The fall RV data include 507
-age-specific values and 40 total biomass index values used as the lagged cod-biomass
-covariate for M; the total-abundance series in Table 6 is not included because it
-is not an xteNCAM input. 2004 and 2021 are excluded from the age series, and
-2022 was not surveyed.
+age-specific values and 39 annual biomass indices for the lagged cod-biomass
+covariate for M. DFO Research Document 2026/026 (p. 11) lists 1983–2003,
+2005–2020 and 2023–2024 for this covariate. Table 6 also reports 19,795 t
+for 2004. The December audit removed that observation from the input table
+because the model excluded the survey for coverage reasons. Both series
+omit 2004, 2021 and 2022. The Table 6 total-abundance series is also
+outside the assessment inputs.
 The database also includes 239 age-specific sentinel values, 13 Smith Sound
 biomass estimates and 119 sampled age counts, and 88 Fleming/Newman juvenile
 index values. Table 9 and Table 10 each contribute 1,065 age-weight rows for
-1954-2024. Table 8 reports 1,065 female maturity-at-age estimates as
+1954-2024. Table 9 covers beginning-of-year weights for 2J3KL throughout.
+The December audit restored these labels for the 240 cells in 2009–2024.
+Table 8 reports 1,065 female maturity-at-age estimates as
 calendar-year-by-age values for 1954-2024. The maturity model used a cohort
 effect, but that does not change the table year-age indexing. Reported catch
 counts remain counts in thousand fish; no
@@ -53,7 +58,7 @@ digitized from Figure 32 of DFO Research Document 2025/061, which confirms the
 spatial match to the cod model's Capelin covariate. The 31 years used in the
 cod model are retained. Most plotted values were read from the log-kilotonnes
 axis, rounded to 0.01 log units, and exponentiated to kilotonnes. The Capelin
-assessment report gives exact rounded values for 2013 (668 kt), 2014 (779 kt),
+assessment report (p. 5, PDF page 9) gives exact rounded values for 2013 (668 kt), 2014 (779 kt),
 and 2024 (647 kt); those three rows now use the report's stated values and are
 labelled `official_document`. Other years remain approximate figure-derived
 values, not the original unrounded acoustic estimates, and no uncertainty is

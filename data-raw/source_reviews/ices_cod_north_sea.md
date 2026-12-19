@@ -141,6 +141,12 @@ Rscript data-raw/scripts/ices_cod_north_sea/005_validate_north_sea_cod.R
 
 The importer validates all 2,688 native N/F/M values against the detailed report and can be rerun independently of other assessments. Input completeness remains partial.
 
+## Coverage of the 2025 catch estimates
+
+WGNSSK Table 4.14 includes 95% confidence limits for the three substock
+catch series in 1983–2024. The 126 point estimates agree with SAG. The
+limits are absent from the SAG extract and remain a gap in SAIO.
+
 ## Historical 2025 SAG identifiers
 
 The earlier 2025 source review records 2025 combined-stock key 19639 and substock keys 19661 (Northwestern), 19662 (Southern) and 19663 (Viking), under advice DOI [10.17895/ices.advice.27202566](https://doi.org/10.17895/ices.advice.27202566). These identify the 2025 run; they do not replace the distinct 2026 identifiers above.
