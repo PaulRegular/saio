@@ -1,5 +1,6 @@
 source("data-raw/scripts/shared/read_curation_database.R")
-x <- read_assessment("noaa_northern_rockfish_bsai_2023")
+id <- "noaa_northern_rockfish_bsai_2023"
+x <- read_assessment(id, read_database("database", assessment_id = id))
 i <- x$inputs
 o <- x$outputs
 
@@ -39,6 +40,22 @@ stopifnot(
   all(grepl("not renormalized", fish_comp$notes, fixed = TRUE)),
   grepl("40+ group", fish_comp$notes[fish_comp$age == 40], fixed = TRUE)
 )
+
+# SAFE Tables 12 and 14 are images. Check all records against the reviewed
+# transcriptions and pin the corrected cells, including offsetting errors in 2000.
+check_age_composition <- function(rows, series, years, ages, expected) {
+  file <- file.path("data-raw/provenance/noaa_northern_rockfish_bsai_2023/transcriptions",
+                    paste0(series, "_age_composition.csv"))
+  tab <- read.csv(file, check.names = FALSE)
+  key <- paste(rows$year, rows$age)
+  ref <- paste(rep(names(tab)[-1], each = nrow(tab)), sub("[+]$", "", tab$age))
+  stopifnot(!anyDuplicated(key), setequal(key, ref),
+            all(rows$value[match(ref, key)] == as.vector(as.matrix(tab[-1]))),
+            all(rows$value[match(paste(years, ages), key)] == expected))
+}
+check_age_composition(fish_comp, "fishery", 2015, 16, .028)
+check_age_composition(survey_comp, "survey", c(2000, 2000, 2002, 2006, 2010, 2012),
+                      c(27, 37, 31, 30, 33, 37), c(.035, .019, .007, .028, .036, .017))
 
 n <- o[o$measure == "numbers_at_age", ]
 abundance <- o[o$measure == "total_numbers", ]

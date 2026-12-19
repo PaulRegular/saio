@@ -1,5 +1,13 @@
 # NOAA BSAI northern rockfish, 2023 Model 21
 
+## Verification of age compositions
+
+A second reading of SAFE Tables 12 and 14 found seven transcription errors
+among 1,140 printed proportions. The corrected cells are fishery age 16 in
+2015 and survey ages 27 and 37 in 2000, age 31 in 2002, age 30 in 2006,
+age 33 in 2010 and age 37 in 2012. The source reports three decimal places.
+Retain the printed values without forcing the totals to equal one.
+
 ## Assessment and sources
 
 NOAA Stock SMART unit 10416 is Bering Sea / Aleutian Islands northern rockfish (Sebastes polyspinis). The December 2023 BSAI SAFE documents Model 21, the latest full assessment fit located for this unit. It is an age-structured model implemented in AD Model Builder. The report says the model is unchanged from the accepted 2021 model.

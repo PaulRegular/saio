@@ -74,10 +74,14 @@ if (!identical(as.integer(catch$year), 1977:2023) ||
   stop("Reviewed northern-rockfish source tables have unexpected years or ages.",
     call. = FALSE)
 }
-if (any(abs(colSums(fish_comp[-1L]) - 1) > 0.021) ||
-    any(abs(colSums(survey_comp[-1L]) - 1) > 0.021)) {
-  stop("Printed age proportions exceed the documented rounding tolerance.",
-    call. = FALSE)
+# Totals in thousandths, independently checked against the image tables on
+# SAFE pp. 36 and 38. Retain the printed rounding in each annual column.
+fish_totals <- c(998, 999, 1000, 1000, 998, 1000, 999, 997, 1000, 999,
+                 1000, 998, 1004, 999, 1001, 994, 1000)
+survey_totals <- c(1001, 1000, 999, 1002, 997, 999, 999, 1000, 999, 1001, 1000, 1000, 1001)
+if (any(abs(colSums(fish_comp[-1L]) - fish_totals / 1000) > 1e-10) ||
+    any(abs(colSums(survey_comp[-1L]) - survey_totals / 1000) > 1e-10)) {
+  stop("Age composition totals differ from SAFE Tables 12 and 14.", call. = FALSE)
 }
 if (!all(sample_sizes$otoliths_read > 0) ||
     !identical(sort(unique(sample_sizes$year[sample_sizes$series == "fishery"])),
