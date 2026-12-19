@@ -279,10 +279,10 @@ terminal$year <- 2016
 terminal$age <- 2:11
 terminal$value <- terminal_n
 terminal$se <- terminal_n_se
-terminal$unit <- "fish"
+terminal$unit <- "thousand fish"
 terminal$source_reference <- "DFO Research Document 2017/006, Table 11, p. 24"
 terminal$notes <- paste0(
-  "Bias-corrected terminal N parameter estimate, distinct from Table 13 population N-at-age; approximate linearized SE on natural scale; CV=",
+  "Reported terminal N parameter estimate before bias adjustment (thousands inferred from cohort size), distinct from Table 13 population N-at-age; approximate linearized SE on natural scale; CV=",
   terminal_n_cv, "; bias=", terminal_n_bias, "%.")
 q <- empty_outputs(10)
 q$type <- "catchability"

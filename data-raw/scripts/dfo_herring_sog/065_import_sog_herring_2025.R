@@ -1,6 +1,6 @@
 source("data-raw/scripts/shared/pacific_tables.R")
 id <- "dfo_herring_sog_2025"
-cache <- "source_cache/dfo_herring_sog"
+cache <- file.path("source_cache", "dfo_herring_sog", id)
 revision <- "806896bf596b7f5799fd3d723b2fa631a3b210a5"
 reference <- paste0("https://github.com/pbs-assess/herringfsar/tree/",revision,"/data/SOG_DDM_omGrid")
 report <- "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41320013.pdf"

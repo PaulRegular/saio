@@ -1,6 +1,7 @@
 source("data-raw/scripts/shared/read_curation_database.R")
 
-x <- read_assessment("dfo_haddock_4x5y_2016")
+db <- read_database("database", stock_id = "ck_dfo_aeglefinus_4x5y")
+x <- read_assessment("dfo_haddock_4x5y_2016", db)
 i <- x$inputs
 o <- x$outputs
 stock <- x$stocks[x$stocks$stock_id == "ck_dfo_aeglefinus_4x5y", ]
@@ -63,6 +64,10 @@ stopifnot(
   nrow(recruitment) == 32L,
   nrow(q) == 10L,
   nrow(terminal) == 10L,
+  all(terminal$unit == "thousand fish"),
+  all(grepl("before bias adjustment", terminal$notes, fixed = TRUE)),
+  terminal$value[terminal$age == 3] == 191730,
+  terminal$se[terminal$age == 3] == 76166,
   n$value[n$year == 2016 & n$age == 1] == 18491,
   n$value[n$year == 2016 & n$age == 2] == 60910,
   ssb$value[ssb$year == 2016] == 33770,
@@ -74,7 +79,7 @@ stopifnot(
   all(is.na(total$se)), all(is.na(recruitment$se))
 )
 
-summary <- read_assessment("dfo_haddock_4x5y_2024_summary")
+summary <- read_assessment("dfo_haddock_4x5y_2024_summary", db)
 stopifnot(
   nrow(summary$outputs) == 1L,
   summary$outputs$measure == "SSB",

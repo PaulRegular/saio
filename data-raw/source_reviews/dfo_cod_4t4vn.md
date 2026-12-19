@@ -33,12 +33,21 @@ retains 759 annual maturity rows carried forward between source-listed change
 years. Its survey records keep the model's aggregate index separate from its
 age-composition input. Both are explicitly marked reconstructions from
 published age-specific source tables, and no derived age-specific abundance
-series is entered. The reconstructed RV aggregate biomass series has 46 years because
-weights-at-age are not tabulated for 1980 and 1985; the mobile-sentinel series
-covers 2003-2018; and the longline index covers 1995-2017. These inputs remain
-partial because the report does not publish all original composition samples,
-all RV biomass-index years, or every input over the model's 1950-2018 span. The
-recorded population outputs are maximum-likelihood estimates from Tables
+series is entered. The September RV biomass series covers 1971-2018, the mobile sentinel
+series covers 2003-2018 and the longline index covers 1995-2017. These inputs
+remain partial because the report does not publish all original composition
+samples or every input over the model's 1950-2018 span.
+
+The original import missed the 1980 and 1985 September RV weights at ages
+2-11. Table 7 (p. 38) of DFO Research Document 2019/038 provides all 20
+values. Multiplying each weight in kg per fish by the corresponding number
+per tow from Table 5 (p. 34) and summing across those ages yields 142.6484
+kg per tow in 1980 and 185.1777 kg per tow in 1985. The existing proportions
+for both years are unchanged. The [correction script](../scripts/dfo_cod_4t4vn/import_dfo_cod_4t4vn_2019_rv.R)
+stages the 20 weights and two reconstructed biomass indices from the cached
+report. The source check compares all 48 years against Tables 5 and 7.
+
+The recorded population outputs are maximum-likelihood estimates from Tables
 21-23; the report's other population summaries are generally posterior
 medians. The report also states terminal estimates for M at ages 5-8 and 9+
 and fully recruited q for the RV and mobile-sentinel surveys; these are stored
