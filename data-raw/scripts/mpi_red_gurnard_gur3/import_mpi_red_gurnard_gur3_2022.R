@@ -233,7 +233,7 @@ catch_inputs <- do.call(rbind, lapply(seq_len(nrow(catch_table)), function(i) {
       "Table A3 values already include the assessment's 10% under-reporting allowance;",
       "no additional scaling was applied during import."
     ),
-    source_reference = "Langley 2022, FAR 2022/21, Table A3, p. 49"
+    source_reference = "Langley 2022, FAR 2022/21, Table A3, p. 50"
   )
 }))
 
@@ -254,7 +254,7 @@ biomass_inputs <- do.call(rbind, lapply(seq_len(nrow(survey_table)), function(i)
       value = x$biomass, unit = "tonnes", year = x$year,
       survey = x$survey, season = if (grepl("summer", x$survey_key)) "summer" else "winter",
       observation_id = obs_id, notes = common_note,
-      source_reference = "Langley 2022, FAR 2022/21, Table A4, pp. 49-50"
+      source_reference = "Langley 2022, FAR 2022/21, Table A4, p. 50"
     ),
     input_row(
       type = "index", measure = "biomass_index_cv", basis = "relative_scale",
@@ -262,7 +262,7 @@ biomass_inputs <- do.call(rbind, lapply(seq_len(nrow(survey_table)), function(i)
       survey = x$survey, season = if (grepl("summer", x$survey_key)) "summer" else "winter",
       observation_id = paste0(obs_id, "_CV"),
       notes = paste("Source-reported CV for the corresponding survey biomass observation.", common_note),
-      source_reference = "Langley 2022, FAR 2022/21, Table A4, pp. 49-50"
+      source_reference = "Langley 2022, FAR 2022/21, Table A4, p. 50"
     )
   )
 }))
@@ -280,10 +280,11 @@ age_inputs <- do.call(rbind, lapply(seq_len(nrow(age_table)), function(i) {
       "Raw age sample counts are not reported; sample_size is left blank.",
       "Effective sample size 20 is recorded as a model assumption. Age 10 is the 10+ plus group."
     ),
-    source_reference = "Langley 2022, FAR 2022/21, Table A5, p. 50"
+    source_reference = "Langley 2022, FAR 2022/21, Table A5, p. 51"
   )
 }))
 
+length_pages <- c("Table A6a" = 52L, "Table A6b" = 53L, "Table A7" = 54L, "Table A8" = 55L)
 length_inputs <- do.call(rbind, lapply(seq_len(nrow(length_table)), function(i) {
   x <- length_table[i, ]
   input_row(
@@ -298,7 +299,7 @@ length_inputs <- do.call(rbind, lapply(seq_len(nrow(length_table)), function(i) 
       "Length labels are in cm as printed; the report does not specify bin boundaries or raw sample counts;",
       "sample_size is left blank. Model effective sample size 10 is recorded as an assumption."
     ),
-    source_reference = paste0("Langley 2022, FAR 2022/21, ", x$table_name, ", pp. 51-54")
+    source_reference = paste0("Langley 2022, FAR 2022/21, ", x$table_name, ", p. ", length_pages[[x$table_name]])
   )
 }))
 
@@ -310,7 +311,7 @@ biology_inputs <- rbind(
       value = value, unit = "year^-1", year = NA_character_, sex = sex, age = age,
       observation_id = paste0("gur3_M_", sex, "_", age),
       notes = if (age == 10) "Fixed model input; age 10 is the 10+ plus group." else "Fixed model input.",
-      source_reference = "Langley 2022, FAR 2022/21, Table 10, p. 20"
+      source_reference = "Langley 2022, FAR 2022/21, Table 10, p. 21"
     )))
   })),
   do.call(rbind, lapply(1:10, function(age) input_row(
@@ -319,7 +320,7 @@ biology_inputs <- rbind(
     unit = "proportion", year = NA_character_, age = age,
     observation_id = paste0("gur3_maturity_", age),
     notes = if (age == 10) "Fixed model input; age 10 is the 10+ plus group." else "Fixed model input.",
-    source_reference = "Langley 2022, FAR 2022/21, Table 10, p. 20"
+    source_reference = "Langley 2022, FAR 2022/21, Table 10, p. 21"
   )))
 )
 
@@ -337,35 +338,35 @@ assumption <- function(component, setting, value, source_reference, notes = "",
 }
 
 assumptions <- do.call(rbind, list(
-  assumption("model", "software_version", "Stock Synthesis 3.30.17", "Langley 2022, FAR 2022/21, p. 20"),
+  assumption("model", "software_version", "Stock Synthesis 3.30.17", "Langley 2022, FAR 2022/21, p. 18"),
   assumption("population", "model_year_range", "1985-2021; year label denotes the fishing year beginning in that year", "Langley 2022, FAR 2022/21, pp. 20-21"),
   assumption("population", "model_age_range", "Ages 1-9 and 10+; two sexes; one stock area", "Langley 2022, FAR 2022/21, p. 20"),
   assumption("population", "initial_population", "Exploited equilibrium in 1985", "Langley 2022, FAR 2022/21, p. 20"),
   assumption("population", "annual_cycle", "Annual time step with no seasonal structure; spawning and recruitment occur at the start of the year", "Langley 2022, FAR 2022/21, p. 20"),
   assumption("fishery", "catch_timing", "Commercial fisheries operate throughout the year; catches are taken instantaneously at midyear", "Langley 2022, FAR 2022/21, p. 20"),
-  assumption("catch", "model_catch_coverage", "BT-MIX and BT-FLA catches cover the whole GUR 3 QMA; survey and CPUE indices cover FMA 3", "Langley 2022, FAR 2022/21, pp. 19-20", "Since 2000 approximately 25% of catch was taken outside FMA 3, principally in FMA 5."),
-  assumption("catch", "under_reporting", "Model catch includes 10% allowance for commercial under-reporting", "Langley 2022, FAR 2022/21, p. 19; Table A3, p. 49"),
+  assumption("catch", "model_catch_coverage", "BT-MIX and BT-FLA catches cover the whole GUR 3 QMA; survey and CPUE indices cover FMA 3", "Langley 2022, FAR 2022/21, p. 34", "Since 2000 approximately 25% of catch was taken outside FMA 3, principally in FMA 5."),
+  assumption("catch", "under_reporting", "Model catch includes 10% allowance for commercial under-reporting", "Langley 2022, FAR 2022/21, p. 19; Table A3, p. 50"),
   assumption("catch", "noncommercial_catch", "Recreational catch (<5 t annually) and customary catch were excluded", "Langley 2022, FAR 2022/21, p. 19", "Customary catch estimates were unavailable."),
-  assumption("mortality", "natural_mortality", "Fixed M=0.29 y-1 for females and M=0.35 y-1 for males", "Langley 2022, FAR 2022/21, Table 10, p. 20", "Values are fixed for the base model; lower-M sensitivity uses 0.25 y-1 for both sexes."),
-  assumption("biology", "growth", "Von Bertalanffy: female Linf=48.2 cm, k=0.44, length-at-age-1=19.4 cm; male Linf=42.2 cm, k=0.49, length-at-age-1=19.4 cm; CV length-at-age=0.10", "Langley 2022, FAR 2022/21, Table 10, p. 20"),
-  assumption("biology", "length_weight", "Mean weight (kg)=5.3e-6 * length(cm)^3.19", "Langley 2022, FAR 2022/21, Table 10, p. 20"),
-  assumption("maturity", "maturity_at_age", "0 at age 1, 0.5 at age 2, and 1 at ages 3+", "Langley 2022, FAR 2022/21, Table 10, p. 20"),
+  assumption("mortality", "natural_mortality", "Fixed M=0.29 y-1 for females and M=0.35 y-1 for males", "Langley 2022, FAR 2022/21, Table 10, p. 21", "Values are fixed for the base model; lower-M sensitivity uses 0.25 y-1 for both sexes."),
+  assumption("biology", "growth", "Von Bertalanffy: female Linf=48.2 cm, k=0.44, length-at-age-1=19.4 cm; male Linf=42.2 cm, k=0.49, length-at-age-1=19.4 cm; CV length-at-age=0.10", "Langley 2022, FAR 2022/21, Table 10, p. 21"),
+  assumption("biology", "length_weight", "Mean weight (kg)=5.3e-6 * length(cm)^3.19", "Langley 2022, FAR 2022/21, Table 10, p. 21"),
+  assumption("maturity", "maturity_at_age", "0 at age 1, 0.5 at age 2, and 1 at ages 3+", "Langley 2022, FAR 2022/21, Table 10, p. 21"),
   assumption("biology", "sex_ratio", "Females comprise 50% of population numbers and biomass", "Langley 2022, FAR 2022/21, p. 20"),
-  assumption("recruitment", "stock_recruitment", "Beverton-Holt; steepness fixed at 0.85; log recruitment-deviation SD (sigmaR)=0.6", "Langley 2022, FAR 2022/21, Table 10, p. 20"),
+  assumption("recruitment", "stock_recruitment", "Beverton-Holt; steepness fixed at 0.85; log recruitment-deviation SD (sigmaR)=0.6", "Langley 2022, FAR 2022/21, Table 10, p. 21"),
   assumption("recruitment", "year_class_strengths", "Recruitment deviations estimated for 1985-2020; 2021 recruitment assumed from the mean stock-recruitment relationship", "Langley 2022, FAR 2022/21, p. 20"),
-  assumption("observation", "fishery_compositions", "No commercial fishery age or length compositions were available", "Langley 2022, FAR 2022/21, p. 21"),
-  assumption("observation", "cpue_index", "BT-MIX CPUE series covers 1990-2021; lognormal likelihood with CV=0.20", "Langley 2022, FAR 2022/21, Table 11 and p. 20", "The report describes 32 observations but does not tabulate their numerical values; they are not imported."),
+  assumption("observation", "fishery_compositions", "No commercial fishery age or length compositions were available", "Langley 2022, FAR 2022/21, p. 19"),
+  assumption("observation", "cpue_index", "BT-MIX CPUE series covers 1990-2021; lognormal likelihood with CV=0.20", "Langley 2022, FAR 2022/21, pp. 20-21, Table 11", "The report describes 32 observations but does not tabulate their numerical values; they are not imported."),
   assumption("observation", "excluded_flA_cpue", "BT-FLA CPUE was not included in the assessment model", "Langley 2022, FAR 2022/21, p. 20", "The report cites vessel retirement and high variability in the FLA indices."),
-  assumption("observation", "survey_biomass_likelihood", "Three survey series use lognormal likelihoods and their native CVs; no additional process error", "Langley 2022, FAR 2022/21, Table 11 and p. 20"),
-  assumption("observation", "survey_age_composition", "Winter 30-400 m age compositions for 1992-1994 use multinomial likelihoods with ESS=20 and no ageing error", "Langley 2022, FAR 2022/21, Table 11 and p. 21"),
+  assumption("observation", "survey_biomass_likelihood", "Three survey series use lognormal likelihoods and their native CVs; no additional process error", "Langley 2022, FAR 2022/21, pp. 20-21, Table 11"),
+  assumption("observation", "survey_age_composition", "Winter 30-400 m age compositions for 1992-1994 use multinomial likelihoods with ESS=20 and no ageing error", "Langley 2022, FAR 2022/21, pp. 20-21, Table 11"),
   assumption("observation", "survey_length_composition", "Winter 30-400 m, winter 10-400 m, and summer 30-400 m length compositions use multinomial likelihoods with ESS=10", "Langley 2022, FAR 2022/21, Table 11, p. 21"),
   assumption("observation", "survey_overlap", "Base model includes both winter 30-400 m and winter 10-400 m biomass series, overlapping in 2007-2021; 10-30 m is used only in the TrawlSurvey10-30m sensitivity", "Langley 2022, FAR 2022/21, pp. 20, 31; Tables A4 and 13"),
   assumption("selectivity", "survey_selectivity", "Separate age-based logistic selectivities for winter 30-400 m, winter 10-400 m, and summer 30-400 m; sex-specific offsets for 30-400 m series", "Langley 2022, FAR 2022/21, p. 20"),
   assumption("selectivity", "commercial_selectivity", "One fixed age-based logistic selectivity shared by BT-MIX and BT-FLA and equivalent for both sexes; set to approximate full selection near 30 cm", "Langley 2022, FAR 2022/21, p. 20"),
-  assumption("mortality", "fishing_mortality_method", "Hybrid method uses Pope's approximation to calculate harvest rate and converts it to fishery-specific F", "Langley 2022, FAR 2022/21, p. 20"),
-  assumption("estimation", "estimated_parameters", "lnR0 is uninformative uniform; 36 recruitment deviations use sigmaR=0.6; 8 survey-selectivity parameters; 3 trawl-survey log-q parameters; 2 initial-F parameters with Normal(0.4, 0.2) priors", "Langley 2022, FAR 2022/21, Table 12, p. 21"),
-  assumption("uncertainty", "mcmc", "Metropolis-Hastings MCMC; 1,000 samples at 1,000 intervals from a 1.1-million chain after 100,000 burn-in", "Langley 2022, FAR 2022/21, p. 21"),
-  assumption("observation", "survey_timing", "Winter ECSI surveys were generally conducted in May and summer surveys in December; model has no seasonal structure and does not specify fractional-year sampling times", "Langley 2022, FAR 2022/21, pp. 2, 20-21", "The 2021 survey is noted as occurring in March 2021 (model year 2020/21).")
+  assumption("mortality", "fishing_mortality_method", "Hybrid method uses Pope's approximation to calculate harvest rate and converts it to fishery-specific F", "Langley 2022, FAR 2022/21, p. 21"),
+  assumption("estimation", "estimated_parameters", "lnR0 is uninformative uniform; 36 recruitment deviations use sigmaR=0.6; 8 survey-selectivity parameters; 3 trawl-survey log-q parameters; 2 initial-F parameters with Normal(0.4, 0.2) priors", "Langley 2022, FAR 2022/21, Table 12, p. 22"),
+  assumption("uncertainty", "mcmc", "Metropolis-Hastings MCMC; 1,000 samples at 1,000 intervals from a 1.1-million chain after 100,000 burn-in", "Langley 2022, FAR 2022/21, p. 22"),
+  assumption("observation", "survey_timing", "Winter ECSI surveys were generally conducted in May and summer surveys in December; model has no seasonal structure and does not specify fractional-year sampling times", "Langley 2022, FAR 2022/21, pp. 2, 7, 20-21", "The 2021 survey is noted as occurring in March 2021 (model year 2020/21).")
 ))
 
 output_row <- function(type, measure, value, unit, source_reference, notes,
@@ -384,13 +385,13 @@ output_row <- function(type, measure, value, unit, source_reference, notes,
 
 outputs <- do.call(rbind, list(
   output_row("biomass", "unfished_spawning_biomass", 5579, "tonnes",
-    "Langley 2022, FAR 2022/21, Table 14, p. 31", "Base model MPD point estimate of SB0.", scenario = "Base; MPD"),
+    "Langley 2022, FAR 2022/21, Table 14, p. 32", "Base model MPD point estimate of SB0.", scenario = "Base; MPD"),
   output_row("biomass", "SSB_ratio_to_B0", 0.492, "ratio",
-    "Langley 2022, FAR 2022/21, Table 14, p. 31", "Base model MPD point estimate of SB2021/SB0.", year = 2021, scenario = "Base; MPD"),
+    "Langley 2022, FAR 2022/21, Table 14, p. 32", "Base model MPD point estimate of SB2021/SB0.", year = 2021, scenario = "Base; MPD"),
   output_row("mortality", "F_ratio_to_FSB40", 1.408, "ratio",
-    "Langley 2022, FAR 2022/21, Table 14, p. 31", "Base model MPD point estimate of F2021/FSB40%.", year = 2021, scenario = "Base; MPD"),
+    "Langley 2022, FAR 2022/21, Table 14, p. 32", "Base model MPD point estimate of F2021/FSB40%.", year = 2021, scenario = "Base; MPD"),
   output_row("catch", "yield_at_FSB40", 1574, "tonnes",
-    "Langley 2022, FAR 2022/21, Table 14, p. 31", "Base model MPD current potential yield at FSB40%.", year = 2021, scenario = "Base; MPD"),
+    "Langley 2022, FAR 2022/21, Table 14, p. 32", "Base model MPD current potential yield at FSB40%.", year = 2021, scenario = "Base; MPD"),
   output_row("biomass", "unfished_spawning_biomass", 6307, "tonnes",
     "Langley 2022, FAR 2022/21, Table 15, p. 32", "Base model MCMC median; source reports a 95% interval from MCMCs.", lwr = 5552, upr = 7749, scenario = "Base; MCMC median"),
   output_row("biomass", "spawning_biomass", 4061, "tonnes",
@@ -410,17 +411,17 @@ outputs <- do.call(rbind, list(
   output_row("mortality", "probability_below_FSB40", 0.506, "probability",
     "Langley 2022, FAR 2022/21, Table 15, p. 32", "MCMC probability that F2021 is below FSB40%.", year = 2021, scenario = "Base; MCMC"),
   output_row("catch", "yield_at_FSB40", 986, "tonnes",
-    "Langley 2022, FAR 2022/21, Table 16, p. 33", "Equilibrium yield at FSB40%; MCMC median and source-reported 95% interval.", lwr = 867, upr = 1211, scenario = "Base; equilibrium yield"),
+    "Langley 2022, FAR 2022/21, Table 16, p. 34", "Equilibrium yield at FSB40%; MCMC median and source-reported 95% interval.", lwr = 867, upr = 1211, scenario = "Base; equilibrium yield"),
   output_row("catch", "yield_at_FSB40", 1617, "tonnes",
-    "Langley 2022, FAR 2022/21, Table 16, p. 33", "Yield at FSB40% applied to 2020/21 biomass; MCMC median and source-reported 95% interval.", year = 2021, lwr = 1411, upr = 1855, scenario = "Base; current-biomass yield"),
+    "Langley 2022, FAR 2022/21, Table 16, p. 34", "Yield at FSB40% applied to 2020/21 biomass; MCMC median and source-reported 95% interval.", year = 2021, lwr = 1411, upr = 1855, scenario = "Base; current-biomass yield"),
   output_row("biomass", "SSB_ratio_to_B0", 0.609, "ratio",
-    "Langley 2022, FAR 2022/21, Table 17, p. 33", "Projected SB2026/SB0; MCMC median and source-reported 95% interval.", year = 2026, lwr = 0.337, upr = 0.970, scenario = "Base; projection"),
+    "Langley 2022, FAR 2022/21, Table 17, p. 34", "Projected SB2026/SB0; MCMC median and source-reported 95% interval.", year = 2026, lwr = 0.337, upr = 0.970, scenario = "Base; projection"),
   output_row("biomass", "probability_above_10_percent_B0", 1.00, "probability",
-    "Langley 2022, FAR 2022/21, Table 17, p. 33", "MCMC probability that projected 2026 spawning biomass exceeds 10% SB0.", year = 2026, scenario = "Base; projection"),
+    "Langley 2022, FAR 2022/21, Table 17, p. 34", "MCMC probability that projected 2026 spawning biomass exceeds 10% SB0.", year = 2026, scenario = "Base; projection"),
   output_row("biomass", "probability_above_20_percent_B0", 1.00, "probability",
-    "Langley 2022, FAR 2022/21, Table 17, p. 33", "MCMC probability that projected 2026 spawning biomass exceeds 20% SB0.", year = 2026, scenario = "Base; projection"),
+    "Langley 2022, FAR 2022/21, Table 17, p. 34", "MCMC probability that projected 2026 spawning biomass exceeds 20% SB0.", year = 2026, scenario = "Base; projection"),
   output_row("biomass", "probability_above_35_percent_B0", 0.97, "probability",
-    "Langley 2022, FAR 2022/21, Table 17, p. 33", "MCMC probability that projected 2026 spawning biomass exceeds 35% SB0.", year = 2026, scenario = "Base; projection")
+    "Langley 2022, FAR 2022/21, Table 17, p. 34", "MCMC probability that projected 2026 spawning biomass exceeds 35% SB0.", year = 2026, scenario = "Base; projection")
 ))
 
 stock <- data.frame(

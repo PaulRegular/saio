@@ -11,6 +11,29 @@ import <- new.env(parent = globalenv())
 source("data-raw/scripts/mpi_red_gurnard_gur3/import_mpi_red_gurnard_gur3_2022.R", local = import)
 stopifnot(identical(toupper(import$sha256_file(report)), source_hash))
 
+# Citations use the report's printed page numbers after four preliminary
+# pages. Check the table captions at those locations in the verified PDF.
+pages <- pdftools::pdf_text(report)
+location <- c(A3 = 50L, A4 = 50L, A5 = 51L, A6a = 52L, A6b = 53L, A7 = 54L, A8 = 55L,
+  "10" = 21L, "11" = 21L, "12" = 22L, "14" = 32L, "15" = 32L, "16" = 34L, "17" = 34L)
+for (tab in names(location)) {
+  stopifnot(grepl(paste0("Table ", tab, ":"), pages[location[[tab]] + 4L], fixed = TRUE))
+}
+citation <- function(tab) {
+  paste0("Langley 2022, FAR 2022/21, Table ", tab, ", p. ", location[tab])
+}
+reference <- function(key) {
+  with(import$assumptions, source_reference[setting == key])
+}
+stopifnot(
+  setequal(import$inputs$source_reference, citation(c("A3", "A4", "A5", "A6a", "A6b", "A7", "A8", "10"))),
+  setequal(import$outputs$source_reference, citation(as.character(14:17))),
+  identical(reference("natural_mortality"), citation("10")),
+  identical(reference("estimated_parameters"), citation("12")),
+  identical(reference("software_version"), "Langley 2022, FAR 2022/21, p. 18"),
+  identical(reference("model_catch_coverage"), "Langley 2022, FAR 2022/21, p. 34")
+)
+
 numeric_values <- function(x) as.numeric(x$value)
 length_groups <- split(numeric_values(import$length_inputs),
   interaction(import$length_inputs$year, import$length_inputs$survey,
