@@ -74,14 +74,14 @@ For NOAA Pacific Coast petrale sole, see the [stock source review](data-raw/sour
 
 ## Getting the data
 
-`download_database()` verifies the five compressed tables against the release manifest and shows where it saved them. The catalogue and read functions use your local files, including when you are offline. By default, all your RStudio projects can use the same local copy. The November 2026 release occupies about 77 MB compressed.
+`download_database()` verifies the five compressed tables against the release manifest and shows where it saved them. The catalogue and read functions use your local files, including when you are offline. By default, all your RStudio projects can use the same local copy. The December 2026 release occupies about 92 MB compressed.
 
 Use the release tag to reproduce an analysis. To store the data on another drive, choose a new folder and pass the returned path to the readers:
 
 ```r
 saio_dir <- download_database(
-  release = "saio-2026-11-16-curation",
-  database_dir = "D:/SAIO/curation"
+  release = "saio-2026-12-19-audit",
+  database_dir = "D:/SAIO/audit"
 )
 list_stocks("cod", database_dir = saio_dir)
 ```

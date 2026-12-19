@@ -1,14 +1,14 @@
-# Draft data release notes
+# SAIO data quality audit · 2026-12-19
 
 Reviewed 18–19 December 2026. Changes below are relative to
 [saio-2026-11-16-curation](https://github.com/PaulRegular/saio/releases/tag/saio-2026-11-16-curation).
-These changes are in the working database. The published files remain unchanged.
+The [December release](https://github.com/PaulRegular/saio/releases/tag/saio-2026-12-19-audit) keeps the same five-table format. Previous releases remain available.
 
 ## What changed
 
 The same 267 stock records and 297 assessment IDs remain. Records for
 20 assessments changed. The five tables retain their existing columns.
-The working data contain 5,803 assumption records, 4,728,883 inputs
+The data contain 5,803 assumption records, 4,728,883 inputs
 (+1,644) and 5,761,222 outputs (+300).
 
 ### Changes that may affect analyses
@@ -105,3 +105,31 @@ preserved. Check the denominators and sampling design before using them.
 
 The register also records individual missing age cells and limits on source
 access. Missing values were not replaced with zeros or interpolated estimates.
+
+<details>
+<summary>Assessment IDs with changed records</summary>
+
+```text
+afsc_pop_bsai_2024
+afsc_yellowfin_sole_ebs_2024
+dfo_cod_2j3kl_2025
+dfo_cod_4t4vn_2019
+dfo_haddock_4x5y_2016
+dfo_petrale_bc_2024
+ices_greater_silver_smelt_5b6a_2026
+ices_haddock_iceland_2025
+ices_haddock_iceland_2026
+ices_saithe_northeast_arctic_2026
+ices_sprat_baltic_2026
+mpi_red_gurnard_gur3_2022
+nafo_american_plaice_3lno_2021
+nafo_cod_3no_2021
+nafo_redfish_3m_2024
+nefsc_summer_flounder_2018
+nefsc_winter_flounder_gb_2022_vpa
+noaa_chilipepper_2025
+noaa_goa_pop_2023
+noaa_northern_rockfish_bsai_2023
+```
+
+</details>
