@@ -1,12 +1,14 @@
 source("data-raw/scripts/shared/pacific_tables.R")
 source("data-raw/scripts/afsc_northern_rock_sole_ebs/nrs_report_tables.R")
 id <- "afsc_northern_rock_sole_ebs_2024"
-cache <- "source_cache/afsc_northern_rock_sole_ebs"
-revision <- jsonlite::fromJSON(file.path(cache,"repository_revision.json"))$sha
+cache <- file.path("source_cache", "afsc_northern_rock_sole_ebs", id)
+files <- read.csv(file.path("data-raw", "provenance", id, "sources.csv"))
+revision <- unique(files$revision[startsWith(files$file, "native/")])
+stopifnot(length(revision) == 1L, nchar(revision) == 40L)
 repository <- "https://github.com/noaa-afsc/BSAI_NRS"
 reference <- paste0(repository,"/tree/",revision,"/2024/model_runs/model_24.2")
 report <- "https://files.npfmc.org/SAFE/2024/BSAIrocksole.pdf"
-x <- nrs_report_tables(file.path(cache,"assessment_2024.pdf"))
+x <- nrs_report_tables(file.path(cache,"BSAIrocksole_SAFE_2024.pdf"))
 raw <- readLines(file.path(cache,"native/c3.dat"),warn=FALSE)
 after <- function(pattern,n) {
   at <- grep(pattern,raw)

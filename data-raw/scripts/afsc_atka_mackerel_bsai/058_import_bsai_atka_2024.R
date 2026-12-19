@@ -2,8 +2,8 @@ source("data-raw/scripts/shared/pacific_tables.R")
 source("data-raw/scripts/afsc_atka_mackerel_bsai/atka_report_matrices.R")
 id <- "afsc_atka_mackerel_bsai_2024"
 report <- "https://files.npfmc.org/SAFE/2024/BSAIatka.pdf"
-cache <- "source_cache/afsc_atka_mackerel_bsai"
-pages <- pdftools::pdf_text(file.path(cache, "assessment_2024.pdf"))
+cache <- file.path("source_cache", "afsc_atka_mackerel_bsai", id)
+pages <- pdftools::pdf_text(file.path(cache, "BSAIatka_SAFE_2024.pdf"))
 table_rows <- function(page, columns, first = 1977, last = 2024) {
   lines <- trimws(strsplit(pages[page], "\n")[[1]])
   lines <- lines[grepl("^[12][0-9]{3}[ab]? ", lines)]

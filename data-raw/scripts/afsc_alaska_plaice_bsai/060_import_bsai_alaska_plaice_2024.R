@@ -1,8 +1,10 @@
 source("data-raw/scripts/shared/pacific_tables.R")
 source("data-raw/scripts/shared/pacific_ss.R")
 id <- "afsc_alaska_plaice_bsai_2024"
-cache <- "source_cache/afsc_alaska_plaice_bsai"
-revision <- jsonlite::fromJSON(file.path(cache, "repository_revision.json"))$sha
+cache <- file.path("source_cache", "afsc_alaska_plaice_bsai", id)
+files <- read.csv(file.path("data-raw", "provenance", id, "sources.csv"))
+revision <- unique(files$revision[startsWith(files$file, "native/")])
+stopifnot(length(revision) == 1L, nchar(revision) == 40L)
 repository <- "https://github.com/afsc-assessments/BSAI_Alaska_plaice"
 reference <- paste0(repository, "/tree/", revision, "/2024/Models/Model_24.1b")
 report <- "https://files.npfmc.org/SAFE/2024/BSAIplaice.pdf"

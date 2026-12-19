@@ -2,7 +2,7 @@ source("data-raw/scripts/shared/pacific_tables.R")
 id <- "afsc_cod_ai_2024"
 cache <- "source_cache/afsc_cod_ai/afsc_cod_ai_2024"
 report <- "https://files.npfmc.org/SAFE/2024/AIpcod.pdf"
-lines <- unlist(strsplit(paste(pdftools::pdf_text(file.path(cache,"assessment_2024.pdf")),collapse="\n"),"\n"))
+lines <- unlist(strsplit(paste(pdftools::pdf_text(file.path(cache,"AIpcod_SAFE_2024.pdf")),collapse="\n"),"\n"))
 table_lines <- function(number) {
   first <- grep(paste0("^\\s*Table\\s*2A\\.\\s*",number,":"),lines)[1]
   last <- grep(paste0("^\\s*Table\\s*2A\\.\\s*",number+1,":"),lines)[1]

@@ -1,7 +1,7 @@
 source("data-raw/scripts/shared/pacific_tables.R")
 id <- "afsc_pollock_ai_2024"
 report <- "https://files.npfmc.org/SAFE/2024/AIpollock.pdf"
-pages <- pdftools::pdf_text("source_cache/afsc_pollock_ai/assessment_2024.pdf")
+pages <- pdftools::pdf_text(file.path("source_cache/afsc_pollock_ai", id, "AIpollock_SAFE_2024.pdf"))
 rows <- function(page) {
   l <- trimws(strsplit(pages[page], "\n")[[1]])
   l <- l[grepl("^(19|20)[0-9]{2}\\** ", l)]

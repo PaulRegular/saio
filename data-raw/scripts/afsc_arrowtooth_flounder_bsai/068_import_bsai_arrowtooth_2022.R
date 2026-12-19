@@ -1,8 +1,8 @@
 source("data-raw/scripts/shared/pacific_tables.R")
 id <- "afsc_arrowtooth_flounder_bsai_2022"
-cache <- "source_cache/afsc_arrowtooth_flounder_bsai"
+cache <- file.path("source_cache/afsc_arrowtooth_flounder_bsai", id)
 report <- "https://apps-afsc.fisheries.noaa.gov/Plan_Team/2022/BSAIatf.pdf"
-pages <- pdftools::pdf_text(file.path(cache,"assessment_2022.pdf"))
+pages <- pdftools::pdf_text(file.path(cache,"BSAIatf_SAFE_2022.pdf"))
 lines <- unlist(strsplit(paste(pages,collapse="\n"),"\n"))
 year_rows <- function(text)text[grepl("^\\s*(19[789][0-9]|20[012][0-9])\\s+[0-9]",text)]
 numbers <- function(line)scan(text=gsub(",","",line),quiet=TRUE)
@@ -45,7 +45,7 @@ for(sex in 1:2) {
 }
 inputs[[length(inputs)+1L]] <- input("maturity","maturity_at_age","proportion",bio[,4],"proportion",
   age=1:21,sex="female",notes="Original Table6.10 female maturity (Stark2011), source-rounded; age21 plus group.")
-data <- pdftools::pdf_data(file.path(cache,"assessment_2022.pdf"))[[41]]
+data <- pdftools::pdf_data(file.path(cache,"BSAIatf_SAFE_2022.pdf"))[[41]]
 rows <- data[data$x<125 & data$y>180 & grepl("^(19[789][0-9]|20[012][0-9])$",data$text),]
 for(g in 1:3) {
   years <- values <- cvs <- numeric()

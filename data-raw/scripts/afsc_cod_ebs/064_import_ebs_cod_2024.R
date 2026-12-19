@@ -1,12 +1,16 @@
 source("data-raw/scripts/shared/pacific_tables.R")
 id <- "afsc_cod_ebs_2024"
-cache <- "source_cache/afsc_cod_ebs"
-revision <- jsonlite::fromJSON(file.path(cache,"repository_revision.json"))$sha
+cache <- file.path("source_cache/afsc_cod_ebs", id)
+files <- read.csv(file.path("data-raw", "provenance", id, "sources.csv"))
+revision <- files$revision[files$file == "APPENDIX_2.3_2024_MODELS.zip"]
+stopifnot(length(revision) == 1L, nchar(revision) == 40L)
 native <- paste0("https://github.com/afsc-assessments/EBS_PCOD/blob/",revision,
   "/2024_ASSESSMENT/NOVEMBER_MODELS/APPENDIX_2.3_2024_MODELS.zip")
 workbook <- "https://afsc-assessments.github.io/EBS_PCOD/2024_ASSESSMENT/NOVEMBER_MODELS/APPENDICES/Appendix_2.4_Data_and_results.xlsx"
 report <- "https://files.npfmc.org/SAFE/2024/EBSpcod.pdf"
-dat <- r4ss::SS_readdat(file.path(cache,"native/model_files/Model_24.1/BSPcod24_OCT_5cm_NB.dat"),verbose=FALSE)
+model_data <- unzip(file.path(cache, "APPENDIX_2.3_2024_MODELS.zip"),
+                    files = "Model_24.1/BSPcod24_OCT_5cm_NB.dat", exdir = tempdir())
+dat <- r4ss::SS_readdat(model_data, verbose = FALSE)
 sheet <- function(name) as.data.frame(readxl::read_excel(file.path(cache,"Appendix_2.4_Data_and_results.xlsx"),sheet=paste0("M24.1_",name)))
 n <- sheet("NAGE"); w <- sheet("WTATAGE"); results <- sheet("RESULTS")
 stopifnot(dat$styr==1977,dat$endyr==2024,dat$Ngenders==1,dat$Nages==20,
@@ -85,7 +89,7 @@ for(prefix in c("SSB","Recr")) {
     if(prefix=="SSB")"t" else "thousand fish",yy,age=if(prefix=="SSB")NA_integer_ else 0,se=z$SD,
     notes=if(prefix=="SSB")"Native single-sex SS worksheet SSB, before report conversion to female biomass. Twice the female point estimate; native SD retained on its own reported scale, not transformed into report uncertainty." else "Age-0 recruitment and natural-scale SD from official RESULTS worksheet; historical years only.")
 }
-text <- unlist(strsplit(paste(pdftools::pdf_text(file.path(cache,"assessment_2024.pdf")),collapse="\n"),"\n"))
+text <- unlist(strsplit(paste(pdftools::pdf_text(file.path(cache,"EBSpcod_SAFE_2024.pdf")),collapse="\n"),"\n"))
 first <- grep("^Table 2\\.26\\.",trimws(text))[1]; last <- grep("^Table 2\\.27\\.",trimws(text))[1]
 rows <- text[seq.int(first+1,last-1)]
 rows <- rows[grepl("^\\s*19[78-9][0-9]\\s+[0-9]",rows) | grepl("^\\s*200[0-2]\\s+[0-9]",rows)]
