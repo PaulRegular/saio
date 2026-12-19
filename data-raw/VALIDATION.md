@@ -21,7 +21,11 @@ Investigate conflicting weight units, non-finite numbers, negative standard
 errors and reversed bounds. Flags beginning with `review_` need interpretation.
 Examples include a gap in an age series, a repeated composition, proportions
 more than 0.01 from a sum of one, an estimate outside published limits or a
-difference above 2% between matching ages and an annual aggregate. The thresholds
+difference above 2% between matching ages and an annual aggregate.
+A complete population series identical to catch at age is flagged when it
+has at least ten cells and five distinct values. The composition check allows
+both a shared and a separate denominator by sex, including samples with IDs
+differing only in `_female` and `_male`. The thresholds
 help find discrepancies. They do not establish whether a value is correct.
 Check rounding, missing cells, age ranges, sexes, seasons, units, aggregation
 and differences between means and medians before proposing a correction.

@@ -14,6 +14,9 @@ Rscript data-raw/tests/test_source_manifest_layout.R
 
 See [checking assessment data](VALIDATION.md) for numerical screening and the
 [review register](validation.csv) for checked sources and remaining gaps.
+Run `Rscript data-raw/tests/test_validation_register.R` to check those links.
+The [draft data release notes](RELEASE_NOTES.md) describe changes since the last release.
+
 Run the source checks for the stocks you changed from `data-raw/tests/`.
 Some checks need the local working tables in `database/` or original files
 under `source_cache/<stock_id>/<assessment_id>/`. Keep shared sources under
