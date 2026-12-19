@@ -35,6 +35,15 @@ normalized **observed `oac`** input echoes from the production report, checking
 joint row totals. The adjacent predicted `eac` arrays are never used as data.
 This recovery and its printed precision remain explicit.
 
+The [production report](https://github.com/afsc-assessments/BSAI_YFS/blob/a86ab6f861163c24d4514f6c9fec4e74367ed911/m23_0_2024/fm.rep#L141-L142)
+repeats all 40 fishery age proportions from 2022 in the 2023 input.
+The [2024 SAFE report](https://files.npfmc.org/SAFE/2024/BSAIyfin.pdf#page=7)
+states that the 2023 fishery ages were unavailable at assessment time.
+SAIO retains the 2023 likelihood row and sample size of 21.5. The row
+provides no independent age sample. This qualification applies only to
+the fishery age composition. The 2023 catch total and survey age
+composition are separate inputs.
+
 `Growth_Option = 1` uses supplied empirical population, survey and catch
 weights. The inactive growth options in the code are not attributed to this
 run. Source zero weights are preserved. Female maturity is supplied annually;

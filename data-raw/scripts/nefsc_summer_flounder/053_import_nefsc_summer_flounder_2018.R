@@ -130,12 +130,14 @@ if (max(abs(rowSums(catch_a32[, 2:12, drop = FALSE]) - catch_a32[, 13L])) > 5) {
   stop("Published total catch-at-age rows do not reconcile with their reported totals.", call. = FALSE)
 }
 
+# expand.grid(year, age) varies year first. Each column of a source
+# matrix is one age, so flatten it in R's column order.
 input_rows <- list()
 add_age_input <- function(type, measure, basis, fleet, survey, years, ages, values,
                           unit, reference, source_type = "official_table", notes = "",
                           transformation = "") {
   grid <- expand.grid(year = years, age = ages)
-  grid$value <- as.vector(t(values))
+  grid$value <- as.vector(values)
   if (nrow(grid) != length(values)) stop("Input value dimensions do not match years and ages.")
   data.frame(
     assessment_id = assessment_id, type = type, measure = measure, basis = basis,
@@ -183,7 +185,7 @@ spring_index <- age_index_table("A40", "(?m)^\\s*Table A40[.] Northeast Fisherie
 fall_index <- age_index_table("A41", "(?m)^\\s*Table A41[.] Northeast Fisheries Science Center", fall_years)
 add_survey_index <- function(x, survey, times, table_id, report_pages) {
   rows <- expand.grid(year = x[, 1L], age = model_ages)
-  rows$value <- as.vector(t(x[, 2:9, drop = FALSE]))
+  rows$value <- as.vector(x[, 2:9, drop = FALSE])
   rows$sampling_time <- times
   rows$survey <- survey
   rows$source_reference <- paste0(
@@ -212,7 +214,7 @@ input_rows[[length(input_rows) + 1L]] <- data.frame(
 
 maturity <- age_table("A86", "(?m)^\\s*Table A86[.] Summer flounder estimated maturity at age", 9L, 1982:2016)
 maturity_grid <- expand.grid(year = 1982:2016, age = model_ages)
-maturity_grid$value <- as.vector(t(maturity[, 2:9, drop = FALSE]))
+maturity_grid$value <- as.vector(maturity[, 2:9, drop = FALSE])
 maturity_rows <- data.frame(
   assessment_id = assessment_id, type = "maturity", measure = "maturity_at_age",
   basis = "proportion", fleet = "", survey = "", sex = "", region = "", season = "",
@@ -264,7 +266,7 @@ n_at_age <- age_table("A89", "(?m)^\\s*Table A89[.] 2018 SAW-66 assessment Janua
 output_rows <- list()
 add_age_output <- function(type, measure, ages, values, unit, reference, plus_age = max(ages), notes = "") {
   grid <- expand.grid(year = years, age = ages)
-  grid$value <- as.vector(t(values))
+  grid$value <- as.vector(values)
   data.frame(
     assessment_id = assessment_id, type = type, measure = measure, fleet = "",
     survey = "", sex = "", region = "", season = "", year = grid$year,

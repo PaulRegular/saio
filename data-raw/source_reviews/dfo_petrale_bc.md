@@ -1,13 +1,13 @@
 # British Columbia petrale sole
 
-## Record and readiness
+## 2024 assessment and source correction, 2026-12-18
 
-`dfo_petrale_bc_2024` is imported as a **partial summary/public-output record**.
-It is the official applied assessment (`is_applied = TRUE`), but is not marked
-as the current detailed record (`is_current = FALSE`): original observations,
-biology and the final production configuration remain unrecovered. All three
-canonical completeness fields are `partial`. No earlier detailed run has
-been substituted.
+`dfo_petrale_bc_2024` is the selected detailed assessment for the coastwide
+BC stock. It is current and applied. All three completeness fields remain
+partial. The previous source search recovered only the advice summary and a
+public posterior subset. The detailed report and a base-M supplement have
+now been located. The 2024 assessment year, final 2023 catches and January
+2024 biomass boundary are unchanged.
 
 The stock is one coastwide Canadian catalogue exception in the Northeast
 Pacific. Neither `Master.csv` nor the PLOS metadata at Charbonneau revision
@@ -24,30 +24,50 @@ for 2004–2019. The official result is an ensemble with fixed M of 0.154, 0.124
 and 0.184, weighted 50%, 25% and 25%, respectively. A single base-M fit would
 be a component approximation, not the official ensemble.
 
-No final matching detailed research document was located in this search.
-The 2024 State of the Pacific Ocean technical report cites the Mazur, Holt,
-Fisch and English research document as in press. That citation does not
-establish its present publication status. An older public working template
-is not used as a production assessment source. The government open-science
-catalogue search recovered the advisory report, not native input files. Direct
-research-document index requests returned access-error HTML, not verified
-publication inventories; this is a search limitation, not proof of absence.
+[Mazur et al., Research Document 2026/068](https://publications.gc.ca/collections/collection_2026/mpo-dfo/fs70-5/Fs70-5-2026-068-eng.pdf)
+describes the 2024 assessment in sections 2.1–2.3. Appendix E, p. 138,
+directs readers to Zenodo for the model files.
+[Mazur's supplement](https://doi.org/10.5281/zenodo.17236771) describes
+the BC assessment as 2025, the publication year of SAR 2025/002.
+Its E.1 control and E.2 data cover the years, fleet, three surveys, two sexes,
+age bins, fixed growth parameters, maturity and base M reported for the
+2024 assessment. The 2019–2023 catches average 629.656 t and range from
+485.190 to 769.314 t, matching the report's rounded 630 and 485–769 t.
+The detailed report also gives the same January 2024 biomass and BMSY
+intervals as the advisory report. The starter file header identifies SS3
+3.30.18.00. The actual production executable remains unverified.
 
-## Input and assumption inventory
+## Native base-M inputs
 
-The database retains three reported numerical M settings as distinct scalar
-inputs: `fixed_mortality_medium`, `fixed_mortality_low` and
-`fixed_mortality_high`. They have no invented age, year or sex grid and are
-not averaged into a single mortality input. Their mixture weights and known
-source methods are recorded among 33 assumptions, including all three surveys.
+The [recovery script](../scripts/dfo_petrale_bc/recover_bc_petrale_2024.R)
+reads the five-table assessment subset left by the original
+[posterior importer](../scripts/dfo_petrale_bc/069_import_bc_petrale_2024.R).
+It returns a replacement subset and preserves all original outputs. The
+pinned DOCX stores one line per paragraph. Preserve the tab separators to
+recover the numerical columns. The importer checks the file fingerprint,
+years, dimensions, age bins, sex codes and row sums before updating the record.
 
-No numerical catch, index, weight or maturity observations were recovered.
-The missing observations are not zeros. Survey timing, native composition
-basis and sex normalization, population ages/plus group, recruitment age,
-biological coefficients, q/SD sharing, and detailed parameter activation remain
-explicitly unresolved. Script column positions and generic SS3 defaults are
-not used to infer them. No information is borrowed from U.S. petrale or the
-preliminary Canadian working template.
+- The annual fishery has 86 tonnage observations in 1938–2023. Preserve
+  its separate native catch_se field. The fishery timing code is −1.
+- The 32 survey biomass observations in tonnes retain their supplied log
+  SDs. QCS uses month 7. HS and WCVI use month 6. The survey timing
+  fraction is (month − 1) / 12. The control floats each survey's q and
+  estimates additional uncertainty.
+- Seven commercial and 24 survey compositions have native month 6.
+  The QCS composition and biomass months therefore differ. Each row
+  has 22 observed age bins for each sex. The 44 entries sum jointly to
+  one within 0.000002. Retain zeros, original sample sizes, partition
+  code 0 and ageing-error code 1. Do not normalize the sexes separately.
+- The 23 ageing-error SDs correspond to true ages 0–22. The source mean
+  row uses −1 flags. Recruitment is at age 0 and the observed age bins
+  run from 1 to 22+. The fishery and survey selectivity settings use
+  SS3 age pattern 20 with male offsets.
+- Growth, maturity, bias adjustment, recruitment and fishing parameters
+  are documented in assumptions. Negative phases fix biological parameters
+  despite a generic comment in the file. Base M is 0.154286 per year for
+  each sex. Keep the published component scalars at their reported precision.
+  No empirical weight matrix, stock-wide age numbers or age-specific
+  abundance indices have been manufactured from these observations.
 
 ## Recovered numerical output
 
@@ -84,36 +104,21 @@ rows use 2024 to identify the assessment boundary, not an annual varying
 reference-point series. No N, F-at-age, estimated M or recruitment outputs
 were invented.
 
-## Remaining readiness requirements
+## Remaining gaps and provenance
 
-The [pbs-assess/petrale repository](https://github.com/pbs-assess/petrale/tree/fc214bd26288dd98633d3e6b2c0c7f1bddca5db0)
-contains environmental-analysis scripts for assessment appendices. They read
-external SS3 outputs and `mcmcresults.RData`; those objects and the native
-production input arrays are not in the inspected tree. The recovered gftrends
-object contains no N-at-age, F-at-age or recruitment. Original catch/survey
-composition arrays, biological inputs, timing, likelihood weights and final
-configuration must be recovered before a faithful.
+The supplement covers the base-M component only. Separate low- and high-M
+control files, full posterior membership by component and annual age-specific
+N, F and recruitment estimates remain unresolved. The public repository
+[pbs-assess/petrale](https://github.com/pbs-assess/petrale/tree/fc214bd26288dd98633d3e6b2c0c7f1bddca5db0)
+contains environmental analyses. Preserve the original
+[posterior source manifest](../provenance/dfo_petrale_bc/sources.csv) and the
+[preflight inventory](../provenance/dfo_petrale_bc_2024_preflight/sources.csv).
 
-The follow-up inspected related `recruitea`, `gfenvirocor`, `gfcondition` and
-`gfcondition-ms` repositories, readme-based repository search results, and all
-four commits of `pbs-assess/petrale` and both commits of `cgrandin/petrale`.
-These did not recover matching production observations or biology. The
-larger `hdiAnalysis` data are relative biomass, not original assessment inputs
-or N/F/recruitment. Searches and failed downloads remain in the cache manifest.
-
-BC petrale has numerical SSB preserved in the canonical database, but the original observation, biological and final production-configuration gaps listed above remain unresolved.
-
-## Cache and checks — 2026-10-17
-
-The import is reproducible through
-`data-raw/scripts/dfo_petrale_bc/069_import_bc_petrale_2024.R`. It retrieves pinned public
-sources into `source_cache/dfo_petrale_bc/supporting_sources/`, validates draw coverage and appends
-only this stock. Retrieval is part of curation, not the routine fitting path.
-The wider search inventory is retained under
-`source_cache/dfo_petrale_bc/dfo_petrale_bc_2024_preflight/`. The validated advisory PDF is the
-Waves copy; the publications.gc.ca download returned HTML and is excluded.
-Offline tests verify quantile mathematics, complete year/draw coverage,
-duplicate/missing/invalid-draw rejection, units, provenance, component M scalars,
-and separation of subset and published uncertainty. Database structural
-validation passes. All pre-existing canonical records remain unchanged; no
-package mathematics or API was changed.
+The [additional source manifest](../provenance/dfo_petrale_bc_2024/sources.csv)
+uses cache folder `source_cache/dfo_petrale_bc/dfo_petrale_bc_2024/`.
+The report was inspected through the indexed public text. Direct downloads
+returned HTML during this review, so only the verified Zenodo supplement
+is cached for the input recovery. The
+[source checks](../tests/test_bc_petrale_source.R) compare the working
+tables to the native archive when available and retain the posterior
+and published uncertainty checks.

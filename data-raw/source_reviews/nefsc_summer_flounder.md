@@ -1,5 +1,16 @@
 # Summer flounder source review
 
+## Correction to the 2018 age tables (2026-12-18)
+
+The original importer paired years varying fastest with values read across
+each row of the report. This displaced ages and years in the four fleet
+catch series, published total catch, both Bigelow indices, maturity, F
+and January abundance. The corrected import keeps each age column in
+year order. It also recomputes annual total numbers from the corrected
+ages. The 1982 age-1 catch in Table A32 is 22,559 thousand fish.
+Age-0 abundance now equals the recruitment reported in Table A87 for
+all 36 years. The 2025 summary is unaffected.
+
 ## Assessment represented
 
 The 2025 management-track assessment is the latest official assessment and

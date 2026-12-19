@@ -125,7 +125,8 @@ matrix_inputs <- function(aid, type, measure, basis, fleet, values, unit,
     reference, source_type = "native_model", transformation = "",
     notes = "") {
   grid <- expand.grid(year = years, age = ages)
-  grid$value <- as.vector(t(values))
+  # The native matrices have one row per year. Years vary fastest in grid.
+  grid$value <- as.vector(values)
   make_input(
     aid, type, measure, basis, fleet = fleet, year = grid$year,
     age = grid$age, value = grid$value, unit = unit,

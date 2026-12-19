@@ -21,6 +21,14 @@ numerical input data were not recovered.
 The native 2022_WFL_GB_VPA.dat file supplies 40 years of catch-at-age,
 catch weights, population weights, maturity, M, and survey index series.
 
+The original import assigned values from four year-by-age matrices to the
+wrong cells by transposing them before pairing them with the year and age
+columns. The corrected import preserves the native rows for catch numbers,
+catch weights, population weights and maturity. For example, the age-1
+catch in 1983 is 153.494 thousand fish. The earlier value of 1,129.282
+belongs to age 2 in 1982. The survey series, fixed M and 2025 WHAM record
+are unchanged.
+
 - Catch numbers-at-age are retained in thousand fish for ages 1-6 and the
   age-7 plus group. Annual catch weights are retained separately. Their units
   are not named in the native file; kg per fish is inferred from their scale

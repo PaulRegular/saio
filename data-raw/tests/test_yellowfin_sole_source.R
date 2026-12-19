@@ -1,5 +1,6 @@
 source("data-raw/scripts/shared/read_curation_database.R")
-x <- read_assessment("afsc_yellowfin_sole_ebs_2024")
+id <- "afsc_yellowfin_sole_ebs_2024"
+x <- read_assessment(id, read_database("database", assessment_id = id))
 i <- x$inputs
 o <- x$outputs
 stopifnot(identical(x$stocks$ocean,"Northeast Pacific"),
@@ -17,6 +18,15 @@ p <- i[i$measure=="proportion_at_age",]
 stopifnot(all(abs(tapply(p$value,p$observation_id,sum)-1)<1e-5),
   identical(sort(unique(p$year[p$type=="catch" & p$sex=="female"])),1975:2023),
   all(p$sample_size[p$type=="catch" & p$sex=="female"]==21.5))
+last <- subset(p, type == "catch" & year == 2023)
+previous <- subset(p, type == "catch" & year == 2022)
+paired <- merge(last, previous, by = c("sex", "age"))
+stopifnot(
+  nrow(last) == 40L, nrow(previous) == 40L, nrow(paired) == 40L,
+  identical(paired$value.x, paired$value.y),
+  all(grepl("repeated model input", last$notes, fixed = TRUE)),
+  !any(grepl("repeated model input", previous$notes, fixed = TRUE))
+)
 n <- o[o$measure=="numbers_at_age",]
 w <- i[i$type=="weight" & is.na(i$survey),]
 stopifnot(nrow(n)==71*20*2,all(n$unit=="billion fish"),

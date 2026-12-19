@@ -58,6 +58,14 @@ composition <- function(label,year_label,type,size,sexed) {
     observation_id=paste(label,rep(yy,ncol(p)),sep=":"),sample_size=rep(size,ncol(p)),
     sampling_time=if(type=="index")0 else NA_real_,
     notes="Actual normalized likelihood input recovered from the production fm.rep echo because the published data file has malformed decimal tokens. Joint sexes sum together to one. Survey composition prediction uses begin-year N, whereas survey biomass uses mid-year survival. Native sample sizes retained, not estimated effective sizes.")
+  if (label == "oac_fsh_s") {
+    stopifnot(identical(p[yy == 2023, ], p[yy == 2022, ]))
+    repeated <- out$year == 2023
+    out$notes[repeated] <- paste(out$notes[repeated],
+      "The 2023 fishery age composition repeats the 2022 proportions for both sexes in fm.rep.",
+      "The 2024 SAFE report (p. 7) states that 2023 fishery ages were not read.",
+      "This is a repeated model input, not an independent sample.")
+  }
   out$source_type <- "reconstructed_source_input"
   out$transformation <- "Recover the actual normalized observed oac input from the production report echo; no eac predictions or guessed decimal corrections."
   out
