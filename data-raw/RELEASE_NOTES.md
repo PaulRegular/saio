@@ -1,3 +1,60 @@
+# SAIO source recovery and corrections · Local draft for review
+
+Relative to [saio-2026-12-19-audit](https://github.com/PaulRegular/saio/releases/tag/saio-2026-12-19-audit),
+the draft revises 16 assessments. The 267 stock IDs, 297 assessment IDs and
+five table layouts are unchanged. The draft has 5,826 assumptions (+23),
+4,734,756 inputs (+5,873) and 5,769,609 outputs (+8,387).
+
+## Corrections to consider when reusing earlier analyses
+
+- **Western Baltic cod, 2025 and 2026.** Two report tables labelled as total
+  mortality reproduce fishing mortality in the native models. SAIO retains
+  one series of F at age per run and removes 405 rounded duplicates previously
+  stored as Z. The 42 annual summaries for 2026 give Fbar for ages 3–5.
+  ICES cautions against using these F estimates for advice. The published
+  catch-to-SSB ratio is a separate measure.
+- **Western Baltic cod, 2026 inputs.** Native observations distinguish missing
+  cells from printed zeros. The revision corrects the age assignments for
+  landings and discard weights, includes the shared 1985–2014 discard schedule
+  and records the survey times and the weights applied to catches in the
+  likelihood. See the [source reconciliation](source_reviews/ck_ices_wgbfas_morhua_bs.md).
+- **Irish Sea herring, 2026.** The inputs use calendar years. Mean F for ages
+  2–4 is an annual rate. The published total catch can differ from the sum
+  calculated from the age tables. Both sources are preserved.
+- **4T American plaice, 2016.** The original VPA file supplies all 2,236 input
+  values, including seven small catches previously rounded to zero. The 2003
+  research-vessel survey is missing and the recorded 2003 age-16+ weight is
+  zero. The reported recruitment medians differ from January abundance at age 4.
+- **3NO cod, 2021.** The 2,539 values read from scanned numerical tables are
+  now identified as table entries. The numbers are unchanged.
+
+## Additional observations and historical estimates
+
+- The two West Greenland cod runs include native catch, index, biological
+  and fitted state series. The inshore record covers the northern component.
+  Gulf of Alaska Pacific cod now includes the biological schedules generated
+  by the assessment and corrected growth parameter definitions.
+- The 4T plaice and southern Gulf spring herring records include published
+  biomass and mortality series with reported limits. Distinguish the date
+  of spawning biomass from January biomass.
+- Graph readings add historical series for BC Canary Rockfish, Pacific ocean
+  perch and Yellowmouth Rockfish, 4T yellowtail flounder, 3LNO American
+  plaice, 3M redfish and Gulf of Maine cod. Check each stock review for
+  its age range, units and gaps. The yellowtail series is biomass at ages
+  5+ and mean M across ages. The 3LNO estimates are suitable for trends only.
+- The [Yellowmouth review](source_reviews/dfo_yellowmouth_bc.md) describes
+  2,867 distinguishable observed age and sex proportions from 53 partial
+  panels. Marks indistinguishable from the baseline are omitted. A missing
+  cell carries no implied value, and the proportions retain their original
+  denominator.
+
+Look for `source_type = digitized` to identify points read from graphs.
+When only the limits came from a figure, the notes identify those fields.
+Reported uncertainty and reading precision have different meanings.
+The [review register](validation.csv) links the evidence to the source tests.
+
+---
+
 # SAIO data quality audit · 2026-12-19
 
 Reviewed 18–19 December 2026. Changes below are relative to
