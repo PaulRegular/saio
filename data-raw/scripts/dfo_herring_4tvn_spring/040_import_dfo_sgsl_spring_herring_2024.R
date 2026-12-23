@@ -334,6 +334,9 @@ outputs <- outputs[c(
   "se", "lwr", "upr", "unit", "source_type",
   "source_reference", "notes"
 )]
+outputs$scenario <- ""
+source("data-raw/scripts/dfo_herring_4tvn_spring/spring_herring_2024_posteriors.R")
+outputs <- rbind(outputs, spring_herring_2024_posteriors(source_dir))
 
 assumptions_2024 <- data.frame(
   component = c(

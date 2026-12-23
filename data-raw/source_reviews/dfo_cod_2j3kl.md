@@ -62,7 +62,7 @@ assessment report (p. 5, PDF page 9) gives exact rounded values for 2013 (668 kt
 and 2024 (647 kt); those three rows now use the report's stated values and are
 labelled `official_document`. Other years remain approximate figure-derived
 values, not the original unrounded acoustic estimates, and no uncertainty is
-assigned.
+assigned. A second reading of the yellow marker centres in the 916 × 588 image used the zero and ten log-kt ticks, 429 pixels apart. All 28 digitized values were within one original pixel (0.0234 log units) of that reading.
 
 A DFO Newfoundland and Labrador data release, [2J3KL Cod and Capelin Biomass
 Indices](https://doi.org/10.5281/zenodo.17515115), was also checked. Its

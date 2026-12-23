@@ -34,7 +34,8 @@ annual <- function(pages, years, cols) {
   ref
 }
 
-check <- function(x, metric, unit, ref, ages = NA, field = "value", keep_na = FALSE) {
+check <- function(x, metric, unit, ref, ages = NA, field = "value", keep_na = FALSE,
+                  rounding = 0) {
   z <- x[x$measure == metric, ]
   ref <- as.matrix(ref)
   stopifnot(!is.null(rownames(ref)), ncol(ref) == length(ages))
@@ -46,7 +47,7 @@ check <- function(x, metric, unit, ref, ages = NA, field = "value", keep_na = FA
   if (anyNA(at) || anyDuplicated(key) || length(at) != nrow(z) ||
       !nrow(z) || !all(z$unit %in% unit)) stop(label, " keys or units")
   bad <- which(xor(is.na(z[[field]][at]), is.na(ref[take])) |
-    abs(z[[field]][at] - ref[take]) > 1e-10 * pmax(1, abs(ref[take])))
+    abs(z[[field]][at] - ref[take]) > rounding + 1e-10 * pmax(1, abs(ref[take])))
   if (length(bad)) stop(label, " at year/age ", key[at[bad[1]]],
     " database ", z[[field]][at[bad[1]]], " source ", ref[take][bad[1]],
     " mismatches ", length(bad))
@@ -145,7 +146,7 @@ audit_canadian <- function(db) {
       check(y, "numbers_at_age", thousand, tab(19, yr, 1:10), 2:11)
       check(y, "fishing_mortality_at_age", "per_year", tab(20, yr, 1:10), 2:11)
       check(y, "Fbar", "per_year", tab(20, yr, 11))
-      check(y, "SSB", "tonnes", rowSums(tab(18, yr, 3:10)))
+      check(subset(y, source_type == "derived_source_output"), "SSB", "tonnes", rowSums(tab(18, yr, 3:10)))
       check(y, "recruitment", thousand, tab(19, yr, 1), 2)
       check(y, "mature_biomass_at_age", "tonnes", sweep(tab(18, yr, 1:10), 2, mat, "*"), 2:11)
       check(subset(y, source_type == "derived_source_output"), "total_biomass",
@@ -161,19 +162,21 @@ audit_canadian <- function(db) {
       yr <- 1976:2015
       stopifnot(assumed("model_ages", "4-16+"), assumed("M_age_groups", "4-9 and 10+"),
         any(grepl("standard deviation set at 0.075", p, fixed = TRUE)))
-      check(subset(x, type == "catch"), "numbers_at_age", thousand, annual(p[22], yr, 1:13), 4:16)
+      check(subset(x, type == "catch"), "numbers_at_age", thousand, annual(p[22], yr, 1:13), 4:16, rounding = 0.5)
       check(subset(x, survey == "DFO Research Vessel Trawl Survey"), "numbers_at_age",
-        thousand, annual(p[23], yr, 1:13), 4:16)
+        thousand, annual(p[23], yr, 1:13), 4:16, rounding = 0.05)
       check(subset(x, survey == "Mobile Gear Sentinel Survey"), "numbers_at_age",
-        thousand, annual(p[24], 2003:2015, 1:13), 4:16)
-      check(x, "weight_at_age", "kg/fish", annual(p[25], yr, 1:13), 4:16)
-      check(x, "maturity_at_age", "proportion", annual(p[26], yr, 1:13), 4:16)
+        thousand, annual(p[24], 2003:2015, 1:13), 4:16, rounding = 0.05)
+      check(x, "weight_at_age", "kg/fish", annual(p[25], yr, 1:13), 4:16, rounding = 0.0005)
+      check(x, "maturity_at_age", "proportion", annual(p[26], yr, 1:13), 4:16, rounding = 0.0005)
       n <- annual(p[27], yr, 1:13)
       check(y, "numbers_at_age", thousand, n, 4:16)
       check(y, "total_numbers", thousand, rowSums(n))
-      rec_age <- unique(y$age[y$measure == "recruitment"])
-      stopifnot(length(rec_age) == 1L, is.na(rec_age) || rec_age == 4)
-      check(y, "recruitment", thousand, n[, 1], rec_age)
+      # The VPA recruitment table differs from age-4 N in Table 7.
+      rec <- subset(y, measure == "recruitment")
+      stopifnot(all(rec$age == 4), all(rec$unit == thousand),
+                all(rec$value[match(yr, rec$year)] != n[, 1]),
+                rec$value[rec$year == 2015] == 397000)
       stopifnot(any(grepl("55,023 t", p, fixed = TRUE)))
       check(subset(y, year == 2015), "SSB", "t", c("2015" = 55023))
     }

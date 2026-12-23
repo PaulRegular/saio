@@ -1,5 +1,5 @@
 source("data-raw/scripts/shared/read_curation_database.R")
-source_data <- read_assessment("dfo_herring_4tvn_spring_2024", read_database())
+source_data <- read_database("database", assessment_id = "dfo_herring_4tvn_spring_2024", tables = "outputs")
 outputs <- source_data$outputs
 derived <- outputs[outputs$source_type == "derived_source_output", ]
 stopifnot(
@@ -15,7 +15,7 @@ for (year in 1978:2023) {
   m <- x[x$measure == "mature_biomass_at_age", ]
   total <- x[x$measure == "total_numbers" & x$source_type == "derived_source_output", ]
   biomass <- x[x$measure == "total_biomass" & x$source_type == "derived_source_output", ]
-  ssb <- x[x$measure == "SSB", ]
+  ssb <- x[x$measure == "SSB" & x$source_type == "derived_source_output", ]
   stopifnot(
     identical(sort(n$age), 2:11), identical(sort(b$age), 2:11),
     nrow(total) == 1L, nrow(biomass) == 1L, nrow(ssb) == 1L,

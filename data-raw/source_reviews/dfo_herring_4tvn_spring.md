@@ -98,7 +98,7 @@ The documented model uses random walks on log M, with fixed annual increment SD 
 
 The initial-state prior is material: the random walks alone do not anchor the initial mortality level.
 
-The numerical fitted M-at-age surface was not recovered from the 2024 assessment tables.
+DFO's rebuilding plan supplies the numerical medians and 95% limits for both age groups. The database keeps the two groups intact.
 
 ### CPUE catchability
 
@@ -134,6 +134,10 @@ The 2024 supporting document does not confirm that these age groupings and weigh
 
 ### Weights and maturity
 
+For fixed gear in spring 2022, Table 5 of DFO 2024/058 shows a dash at
+age 10 between 0.237 kg at age 9 and 0.178 kg at age 11+. The age-10
+weight remains missing.
+
 Maturity is knife-edge between ages 3 and 4: ages 2–3 are immature, and ages 4–11+ are mature.
 
 The documented beginning-year stock-weight construction combines fixed- and mobile-gear weights, then uses a geometric mean across adjacent age-year cells.
@@ -150,7 +154,28 @@ They are identified as derived source outputs, without additional uncertainty es
 
 The source's published biomass-at-age represents January 1 biomass.
 
-January 1 mature biomass is distinct from the official assessment's April 1 SSB. Reconstructing April 1 SSB would require pre-spawning survival from the unavailable fitted M surface.
+### Published April biomass and mortality
+
+For `dfo_herring_4tvn_spring_2024`, select `measure == "SSB"` and
+`season == "April 1"` for the assessment's spawning biomass at ages 4+.
+The existing January 1 calculation uses `source_type == "derived_source_output"`.
+Only the April series has published posterior limits.
+
+The [DFO rebuilding plan](https://www.dfo-mpo.gc.ca/fisheries-peches/ifmp-gmp/herring-hareng/2025/herring-4t-hareng-eng.html)
+provides numerical text tables for Figures 4 and 5. They reproduce the 1978–2023
+spring assessment in DFO 2024/058 Figures 28 and 32 (pp. 109, 112).
+SAIO uses the tabulated medians and 95% limits for April SSB and the
+instantaneous natural mortality rates for ages 2–6 and 7–11+. These are
+numerical transcriptions. No values were estimated from pixels.
+
+Figure 4 labels its column in tonnes, but the entries match the kilotonne
+axis of Figure 28. SAIO converts the rounded values to tonnes by multiplying
+by 1,000. The [2024 advice](https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41249343.pdf)
+on p. 6 supplies the more precise 2022 and 2023 estimates and bounds, used
+directly. All six values round to the corresponding Figure 4 cells.
+For ages 7–11+, the plan's prose places the 0.86 peak in 2018, while
+the numerical table gives 0.86 in 2016 and 2017 and 0.83 in 2018.
+SAIO follows the annual table, consistent with Figure 32.
 
 ## Sources
 
@@ -165,7 +190,7 @@ The stock does not yet have a verified Charbonneau identifier in the local cross
 
 ## Source context
 
-Official age-specific M estimates and their uncertainty remain unavailable. Exact observation-model settings for the 2024 assessment are not fully recoverable from the supporting document.
+Exact observation-model settings for the 2024 assessment are not fully recoverable from the supporting document.
 
 ## Source context
 

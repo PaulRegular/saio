@@ -22,7 +22,7 @@ x$survey_age_evidence[i] <- paste0(
 )
 x$weights_evidence[i] <- paste0(
   'January 1 population weights-at-age are reported in kg/fish for ages 4-16+; ',
-  'the 2003 age-16+ value of zero is retained and flagged in the source review.'
+  'the 2003 age-16+ value is zero in both the VPA and Table 5.'
 )
 x$maturity_evidence[i] <- paste0(
   'Annual maturity-at-age is reported for 1976-2015; median post-1996 maturity-curve ',
@@ -33,19 +33,19 @@ x$mortality_evidence[i] <- paste0(
   'annual log-increment SD 0.075 and initial-M means 0.6 and 0.3.'
 )
 x$timing_evidence[i] <- paste0(
-  'Both surveys are September surveys; 0.75 is used as a within-year timing approximation ',
-  'because annual sampling dates are not reported.'
+  'The VPA uses mid-September for RV (8.5 x 0.083333 of the year) ',
+  'and mid-August for Sentinel (7.5 x 0.083333).'
 )
 x$output_evidence[i] <- paste0(
-  'Official outputs include N-at-age for 1976-2015, age-4 recruitment derived from N, ',
-  'SSB medians and intervals, and digitized age-group F/M series. Several M points and ',
-  'part of F-at-age are unavailable; digitized values are approximate.'
+  'Official outputs include Table 7 N-at-age and the 1976-2015 numerical tables for SSB, age-4 recruitment and grouped F/M with 95% credible limits.'
 )
 x$detailed_source_url[i] <- paste0(
   'https://waves-vagues.dfo-mpo.gc.ca/Library/365839.pdf; ',
-  'https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41282851.pdf'
+  'https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41282851.pdf; ',
+  'https://github.com/ricardd/NAFO-4T-plaice-VPA-2016/tree/38c9dc4be92ce14108af2e4b338a62b305166ecd; ',
+  'https://www.dfo-mpo.gc.ca/fisheries-peches/ifmp-gmp/groundfish-poisson-fond/american-plaice-plie-canadienne-eng.html'
 )
-x$review_date[i] <- '2026-10-29'
+x$review_date[i] <- '2026-12-23'
 x$decision_reason[i] <- paste0(
   'Matched to the current Southern Gulf of St. Lawrence 4T American plaice unit. The ',
   'detailed 2016 VPA provides the age-based inputs and comparable population/mortality ',
