@@ -15,7 +15,7 @@ stock <- pacific_database_row("stocks", stock_id = stock_id,
   region = "Southern Gulf of St. Lawrence", ocean = "Northwest Atlantic",
   notes = paste(
     "Current DFO stock unit; distinct from United States yellowtail-flounder units.",
-    "Detailed 2025 assessment inputs and trajectories remain unavailable from the linked PDF."
+    "The 2025 assessment summary provides historical age-5+ biomass and mean M. Numerical age-specific inputs remain unavailable."
   ))
 
 assessment <- pacific_database_row("assessments", assessment_id = assessment_id,
@@ -31,7 +31,7 @@ assessment <- pacific_database_row("assessments", assessment_id = assessment_id,
   notes = paste(
     "2025 full assessment used for 2025 advice. The official summary report is accessible,",
     "but the Research Document 2026/054 PDF link currently redirects to an archived-page notice.",
-    "Only the age-5+ biomass estimate and the reported recent F=0 statement are imported."
+    "Figure 1 adds annual age-5+ biomass and mean M to the reported 2025 biomass and recent F=0 statement."
   ))
 
 assumption <- function(component, setting, value, notes = "") {
@@ -51,7 +51,7 @@ assumptions <- do.call(rbind, list(
   assumption("biology", "age_length_keys", "Updated age-length keys include earlier-period information to refine growth and maturity dynamics."),
   assumption("survey", "vessel_gear_change", "RV vessel and gear changed in 2021; length-dependent conversion factors were applied to maintain survey continuity."),
   assumption("M", "process", "Time-varying, age-dependent natural mortality; summary groups are ages 4-7, 8-9 and 10+.",
-    "Exact age treatment, annual values and process likelihood were not recovered."),
+    "Figure 1C gives annual mean M over all ages. Age-specific values, averaging weights and process likelihood remain unresolved."),
   assumption("biomass", "reported_definition", "Stock biomass is biomass of ages 5+; it is not reported as spawning-stock biomass."),
   assumption("reference_points", "limit_reference_point", "25800 t"),
   assumption("uncertainty", "reported_interval", "2025 age-5+ stock biomass has a 95% confidence interval; detailed annual and age-specific uncertainty was not recovered.")
@@ -75,6 +75,56 @@ outputs <- pacific_database_row("outputs", n = 4L,
 
 inputs <- pacific_database_row("inputs", n = 0L)
 
+# Figure 1, p. 4, 2025 assessment. Native RGB raster in the verified PDF.
+source("data-raw/scripts/shared/pacific_figure.R")
+img <- pacific_pdf_raster(
+  "source_cache/dfo_yellowtail_flounder_4t/dfo_yellowtail_flounder_4t_2025/Science_Advisory_Report_2026_022.pdf",
+  "0429104f74dc1c4bf949b30aa84322cfeb6708911a86732a6d63e2c383a5a147",
+  244177, 85017, 1050, 750, 3
+)
+# Fit the year coordinate to each panel's tick marks, 1990 to 2020.
+# The top-right graph has different margins than the lower-left graph.
+years <- 1985:2025
+line_at <- function(ticks, rows, colour) {
+  x <- predict(lm(ticks ~ year, data.frame(year = seq(1990, 2020, 10))),
+               data.frame(year = years))
+  vapply(round(x), function(col) {
+    rgb <- img[rows + 1L, col + 1L, ]
+    storage.mode(rgb) <- "double"
+    # Isolate the estimate from the much paler envelope and horizontal rules.
+    selected <- if (colour == "black") apply(rgb, 1, max) < 155 else
+      rgb[,2] - rgb[,1] > 85
+    y <- rows[selected]
+    stopifnot(length(y) > 0, diff(range(y)) < 20)
+    mean(y)
+  }, numeric(1))
+}
+# Axes in tonnes (0 to 90,000) and annual mortality (0 to 1).
+b <- line_at(c(681.5,774.5,867.5,961.5), 118:296, "black")
+m <- line_at(c(158.5,249.5,340.5,431.5), 420:525, "cyan")
+biomass <- (297.5 - b) * 90000 / 215
+mortality <- (660.5 - m) / 262
+stopifnot(abs(biomass[41] - 8269) < 500,
+          all(biomass[years >= 1997] < 25800),
+          all(biomass[years >= 2021] > 7100 & biomass[years >= 2021] < 10400),
+          which.max(mortality) == which(years == 2009))
+# Keep the printed 2025 biomass and its interval in preference to the line.
+historical <- pacific_database_row("outputs",
+  assessment_id = assessment_id, type = "biomass", region = "4T",
+  measure = "biomass_age_5plus", age_group = "5+", year = years[-41],
+  value = round(biomass[-41] / 500) * 500, unit = "t", source_type = "digitized",
+  source_reference = paste(report_url, "Figure 1B, p. 4, black 5+ biomass line."),
+  notes = paste("Digitized age-5+ stock biomass. One pixel is 419 t.",
+    "Rounded to 500 t. Reading error is larger on steep segments. Not SSB."))
+mean_m <- pacific_database_row("outputs",
+  assessment_id = assessment_id, type = "mortality", region = "4T",
+  measure = "mean_natural_mortality", age_group = "all ages", year = years,
+  value = round(mortality, 2), unit = "per year", source_type = "digitized",
+  source_reference = paste(report_url, "Figure 1C, p. 4, blue mean M line."),
+  notes = paste("Digitized mean M over all ages. One pixel is 0.0038 per year.",
+    "Rounded to 0.01. Age-specific mortality and the averaging weights are unavailable."))
+outputs <- rbind(outputs, historical, mean_m)
+
 prepare_record_update <- function(path, key_column, key_value, updates) {
   raw <- readBin(path, what = "raw", n = file.info(path)$size)
   text <- rawToChar(raw)
@@ -84,7 +134,7 @@ prepare_record_update <- function(path, key_column, key_value, updates) {
     stop("Could not locate one register record for: ", key_value, call. = FALSE)
   }
   start <- starts[1L]
-  tail <- substring(text, start)
+  tail <- substring(text, start, nchar(text))
   newline <- regexpr("\n", tail, fixed = TRUE)[[1L]]
   if (newline < 0L) stop("Register record is not newline terminated.", call. = FALSE)
   record <- substring(tail, 1L, newline - 1L)
@@ -112,7 +162,7 @@ prepare_record_update <- function(path, key_column, key_value, updates) {
   updated_record <- sub("[\r\n]+$", "", updated_record)
   record_end <- start + newline - 1L
   paste0(substring(text, 1L, start - 1L), updated_record,
-    substring(text, record_end))
+    substring(text, record_end, nchar(text)))
 }
 
 candidate_path <- file.path(root, "database/candidates.csv")
@@ -121,15 +171,15 @@ candidate_text <- prepare_record_update(candidate_path, "candidate_id", candidat
     matched_stock_id = stock_id,
     match_status = "matched",
     import_status = "partial",
-    review_date = "2026-11-02",
+    review_date = "2026-12-23",
     catch_age_evidence = "The 2026/022 summary confirms catch totals and number proportions-at-age for seine and trawl fleets, 1985-2022. Numerical source series were not recovered because the detailed Research Document PDF is currently unavailable.",
     survey_age_evidence = "The summary confirms RV age proportions and an age-aggregated biomass index, 1985-2025. Numerical arrays and the expansion needed for an age-specific index were not recovered.",
     weights_evidence = "RV weight-at-age is identified for 1985-2025; numerical age-specific values were not recovered.",
     maturity_evidence = "RV maturity-at-age is identified for 1985-2025; numerical values and sex treatment were not recovered.",
-    mortality_evidence = "The summary describes time-varying, age-dependent M, with groups 4-7, 8-9 and 10+; annual values and process details were not recovered.",
-    output_evidence = "The 2025 summary reports age-5+ biomass of 8,269 t (95% CI 5,666-10,872) and F ages 4-10+ = 0 since 2023. Numerical historical N, recruitment, SSB and mortality trajectories were not accessible.",
-    decision_reason = "Partial source import completed from the official summary. The detailed report PDF link currently redirects to an archived notice; numerical model inputs and historical trajectories remain unavailable, so is ready.",
-    notes = "Current DFO 4T unit; imported the official 2025 age-5+ biomass estimate and recent F=0 statement only. Detailed numerical inputs and historical outputs remain blocked by unavailable Research Document 2026/054 PDF. See data-raw/source_reviews/dfo_yellowtail_flounder_4t.md."
+    mortality_evidence = "The summary describes time-varying M for ages 4-7, 8-9 and 10+. Figure 1C gives mean M over all ages for 1985-2025. Age-specific estimates and averaging weights remain unknown.",
+    output_evidence = "Digitized age-5+ biomass for 1985-2024 and mean M for 1985-2025 from Figure 1B-C. The summary reports 2025 age-5+ biomass of 8,269 t (95% CI 5,666-10,872) and F for ages 4-10+ of zero since 2023.",
+    decision_reason = "Partial import from the official summary. Numerical model inputs, age-specific outputs and recruitment scale remain unresolved. The detailed report PDF link redirects to an archive notice.",
+    notes = "DFO Science Advisory Report 2026/022 defines the biomass series by age (5+) without a maturity adjustment. See data-raw/source_reviews/dfo_yellowtail_flounder_4t.md."
   ))
 
 
@@ -143,7 +193,7 @@ if (!dry_run && (assessment_id %in% existing_assessments || stock_id %in% existi
 }
 
 if (dry_run) {
-  cat("Dry run validated one stock, one assessment, 10 assumptions, no numeric input rows, and 4 official summary outputs.\n")
+  cat("Dry run validated one stock, one assessment, 10 assumptions, no numeric input rows, and 85 official outputs.\n")
 } else {
   candidate_tmp <- tempfile(tmpdir = dirname(candidate_path), fileext = ".csv")
   writeBin(charToRaw(candidate_text), candidate_tmp)

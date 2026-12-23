@@ -1,9 +1,11 @@
 source("data-raw/scripts/shared/candidate_reports.R", local = TRUE)
 
 root <- "."
+source("data-raw/scripts/shared/read_curation_database.R")
+tables <- .saio_local_tables("database")
 read_table <- function(name) {
-  utils::read.csv(file.path(root, "database", paste0(name, ".csv")),
-    stringsAsFactors = FALSE, check.names = FALSE, na.strings = c("", "NA"))
+  if (name == "stocks") return(tables$read(name, "dfo_yellowmouth_bc", "stock_id"))
+  tables$read(name, "dfo_yellowmouth_2021", "assessment_id")
 }
 
 stock <- subset(read_table("stocks"), stock_id == "dfo_yellowmouth_bc")
@@ -20,7 +22,7 @@ candidates <- utils::read.csv(file.path(root, "database/candidates.csv"),
 candidate <- subset(candidates,
   candidate_unit_id == "dfo_yellowmouth_bc")
 units <- candidate_units()
-unit <- subset(units, candidate_unit_id == "dfo_yellowmouth_bc")
+unit <- subset(units, matched_stock_id == "dfo_yellowmouth_bc")
 review <- paste(readLines(file.path(root, "data-raw/source_reviews", "dfo_yellowmouth_bc.md"), warn = FALSE), collapse = " ")
 
 catch <- subset(inputs, type == "catch" & measure == "total_biomass")
@@ -93,7 +95,7 @@ stopifnot(
   all(c("length_weight_log_a", "length_weight_exponent_b",
     "growth_Linf_cm", "growth_rate_per_year", "growth_t0_years") %in%
       biology$setting),
-  nrow(outputs) == 13L,
+  nrow(outputs) == 183L,
   outputs$value[outputs$measure == "spawning_biomass" &
       outputs$year == 2022] == 18001,
   outputs$lwr[outputs$measure == "spawning_biomass" &
@@ -108,7 +110,8 @@ stopifnot(
   nrow(candidate) == 1L,
   candidate$matched_stock_id == "dfo_yellowmouth_bc",
   candidate$import_status == "partial",
-  candidate$review_date == "2026-11-03",
+  grepl("28 partial joint-sex age compositions", candidate$catch_age_evidence),
+  grepl("25 partial joint-sex age compositions", candidate$survey_age_evidence),
   nrow(unit) == 1L,
   unit$matched_stock_id == "dfo_yellowmouth_bc",
   unit$import_status == "partial",
@@ -116,6 +119,64 @@ stopifnot(
   grepl("which CV series was supplied", review, fixed = TRUE),
   grepl("treating the survey compositions as age-specific abundance indices", review, fixed = TRUE),
   grepl("N-at-age and instantaneous F-at-age", review, fixed = TRUE)
+)
+
+bars <- subset(inputs, measure == "proportion_at_age")
+ssb <- subset(outputs, measure == "SSB")
+recruits <- subset(outputs, measure == "recruitment")
+panels <- split(bars, bars$observation_id)
+mass <- vapply(panels, function(x) sum(x$value), numeric(1))
+mean_age <- vapply(panels, function(x) weighted.mean(x$age, x$value), numeric(1))
+# Green markers in Figure F.14. Compare means over readable bars to the
+# full samples. The gaps are largest where the frame clips male bars.
+check_means <- function(name, years, observed, tolerance) {
+  ids <- paste(name, years)
+  stopifnot(setequal(ids, names(panels)[startsWith(names(panels), paste0(name, " "))]),
+            all(abs(mean_age[ids] - observed) < tolerance))
+}
+check_means("Trawl+", c(1979:1980, 1990:1996, 1998:2003, 2005, 2007, 2009:2019),
+  c(20.82,19.36,27.83,16.07,17.41,21.20,16.44,16.89,17.79,21.70,20.41,29.78,
+    25.28,23.18,27.68,25.96,28.68,25.51,30.45,33.67,25.81,27.83,17.26,22.85,
+    15.17,18.01,26.63,19.91), 1.8)
+check_means("Queen Charlotte Sound synoptic trawl survey", seq(2003, 2019, 2),
+  c(30.57,34.88,30.26,25.22,29.78,20.23,8.25,22.76,13.03), 1)
+check_means("West Coast Vancouver Island synoptic trawl survey", c(1996, 2006, 2010, 2012),
+  c(11.09,20.64,36.04,27.86), .2)
+check_means("West Coast Haida Gwaii synoptic trawl survey",
+  c(1997, 2006:2008, 2010, 2012, 2014, 2016, 2018),
+  c(28.91,31.01,38.45,38.29,34.41,31.01,29.07,20.99,30.36), 1.7)
+check_means("Goose Island Gully historical trawl survey", c(1979, 1994, 1995),
+  c(17.49,21.33,16.79), 2.9)
+
+# Confirm the observed bars clear the zero line on each figure's native scale.
+figure <- sub(".*Figure (F[.][0-9]+),.*", "\\1", bars$source_reference)
+pixels <- c(F.3 = 989, F.5 = 1930, F.7 = 2640, F.9 = 2274, F.11 = 2427)
+gig <- panels[["Goose Island Gully historical trawl survey 1979"]]
+stopifnot(
+  nrow(bars) == 2867L, length(panels) == 53L,
+  all(table(factor(figure, levels = names(pixels))) == c(1404, 545, 178, 596, 144)),
+  all(bars$value * pixels[figure] >= 2),
+  !any(gig$age <= 8), gig$value[gig$age == 9 & gig$sex == "female"] == .008,
+  all(bars$value > 0), all(bars$unit == "proportion"), all(bars$sampling_time == .5),
+  all(bars$age %in% 1:60), all(bars$basis == "proportion_numbers"),
+  !anyDuplicated(bars[c("observation_id","sex","age")]),
+  all(bars$source_type == "digitized"), all(grepl("observed bars", bars$source_reference)),
+  all(vapply(panels, function(x) setequal(x$sex, c("female", "male")), logical(1))),
+  all(grepl("Incomplete panel", bars$notes)),
+  all(vapply(panels, function(x)
+    all(grepl(sprintf("Panel sum %.4f without rescaling", sum(x$value)), x$notes, fixed = TRUE)), logical(1))),
+  all(round(range(mass), 4) == c(.7496, 1.0047)),
+  setequal(names(mass[mass < .9]), c("Trawl+ 1993", "Trawl+ 2002", "Trawl+ 2017",
+    "Queen Charlotte Sound synoptic trawl survey 2015",
+    "West Coast Haida Gwaii synoptic trawl survey 2016", "Goose Island Gully historical trawl survey 1994")),
+  setequal(ssb$year, 1935:2021), all(ssb$sex == "female"), all(ssb$unit == "t"),
+  ssb$value[ssb$year == 1935] == 26385, all(ssb$source_type[ssb$year != 1935] == "digitized"),
+  all(ssb$lwr < ssb$value & ssb$value < ssb$upr), all(is.na(ssb$se)),
+  setequal(recruits$year, setdiff(1935:2022, c(1992:1995, 1998))),
+  all(recruits$source_type == "digitized"), all(recruits$age == 0),
+  all(recruits$sex == "combined"), all(recruits$unit == "thousand fish"),
+  all(recruits$lwr < recruits$value & recruits$value < recruits$upr), all(is.na(recruits$se)),
+  setequal(recruits$year[order(-recruits$value)[1:4]], c(1952,1962,1982,2006))
 )
 
 cat("DFO Yellowmouth Rockfish 2021 source import checks passed.\n")

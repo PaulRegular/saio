@@ -217,7 +217,7 @@ audit_atlantic <- function(db) {
     if (i == 7) {
       # DFO 2026/022, p. 1, biomass at ages 5+ and F at ages 4-10+.
       for (j in 1:3) {
-        check(y, "biomass_age_5plus", "t", series(2025, c(8269, 5666, 10872)[j]),
+        check(subset(y, year == 2025), "biomass_age_5plus", "t", series(2025, c(8269, 5666, 10872)[j]),
           field = c("value", "lwr", "upr")[j])
       }
       check(y, "fishing_mortality_age_4_10plus", "per year", series(2023:2025, 0))
@@ -313,6 +313,7 @@ audit_atlantic <- function(db) {
       stopifnot(length(v) == 9, all(grepl("p. 154", catch$source_reference, fixed = TRUE)))
       check(catch, "total_biomass", "1000 tonnes", series(2015:2023, v))
       # Table 7.1. The common baseline and 2025 SSB are stored once.
+      y <- subset(y, year >= 2024)
       base <- subset(y, is.na(scenario))
       check(base, "SSB", "tonnes", series(2024:2025, c(52117, 50199)))
       check(base, "yield", "tonnes", series(2024, 13195))

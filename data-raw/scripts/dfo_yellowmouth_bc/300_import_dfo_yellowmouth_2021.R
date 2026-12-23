@@ -55,8 +55,8 @@ assessments <- pacific_database_row(
   notes = paste(
     "Latest detailed production assessment located for the current coastwide unit.",
     "It is a two-sex annual Stock Synthesis model with ages 1-60 and five fixed-M runs pooled for the composite base case.",
-    "Reported age-composition inputs and annual population trajectories are figures rather than numeric tables;",
-    "numeric N-at-age and instantaneous F-at-age output series and a run-matched native model bundle were not recovered."
+    "Observed joint-sex age proportions and historical posterior series digitized from the figures have incomplete coverage.",
+    "Numeric N-at-age and instantaneous F-at-age output series and a run-matched native model bundle were not recovered."
   )
 )
 
@@ -493,6 +493,10 @@ inputs <- do.call(rbind, c(
   list(catch_inputs, survey_inputs, survey_cv_inputs, cpue_inputs,
        cpue_sd_inputs, maturity_inputs)
 ))
+source("data-raw/scripts/dfo_yellowmouth_bc/yellowmouth_figures.R")
+recovered <- yellowmouth_figures()
+inputs <- rbind(inputs, recovered$inputs)
+outputs <- rbind(outputs, recovered$outputs)
 append_pacific_case(
   stocks = stocks,
   assessments = assessments,

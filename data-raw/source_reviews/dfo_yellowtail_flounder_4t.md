@@ -77,17 +77,16 @@ remain unverified and were not reconstructed from figures or fitted outputs.
 
 ### Outputs currently represented
 
-The database contains four outputs transcribed from Science Advisory Report
-2026/022:
+Science Advisory Report 2026/022 provided four numerical estimates and
+81 estimates read from Figure 1. The numerical estimates are
 
 - 2025 biomass of ages 5+, 8,269 t, with a reported 95% confidence interval of
   5,666–10,872 t. This is not SSB.
 - Mean fishing mortality for ages 4–10+ of zero in 2023, 2024 and 2025, as
   reported after the fishery closure.
 
-The report describes age-1 recruitment and age- and time-varying natural
-mortality, but its summary does not give numerical annual series for them. No
-age-specific N, F, or M surfaces have been imported.
+Figure 1 adds age-5+ biomass for 1985–2024 and mean natural mortality over
+all ages for 1985–2025. No age-specific N, F, or M surfaces have been imported.
 
 ### Source access and completeness
 
@@ -140,9 +139,16 @@ These descriptions establish that the assessment uses age-disaggregated observat
 
 The 2025 assessment reports stock biomass for ages 5+ of 8,269 t, with a 95% confidence interval of 5,666–10,872 t. This is the assessment's age-5+ stock-biomass measure, not spawning-stock biomass. The report states that it is 32% of the 25,800 t limit reference point, with 100% probability of being below that reference point.
 
-The report also states that fishing mortality for ages 4–10+ has been zero since 2023, following closure of the directed fishery after the 2022 season. The import records the reported zero for 2023–2025. It does not reconstruct annual recruitment, N-at-age, F-at-age, M-at-age, SSB, or earlier biomass from figures. The report describes M as high and variable (about 0.5–1.3) and gives trends, but it does not provide a numerical annual M series in the summary. No point estimates or uncertainty are inferred from those charts or ranges.
+The report also states that fishing mortality for ages 4–10+ has been zero since 2023, following closure of the directed fishery after the 2022 season. The import records the reported zero for 2023–2025.
 
-Only the age-5+ terminal biomass and the recent aggregate F statement are imported. Outputs remain partial because the full historical trajectories and detailed uncertainty are unavailable in accessible run-matched sources.
+The December 2026 review added 81 observations from Figure 1 (p. 4) of the cached 2026/022 summary. The importer verifies the PDF checksum, measures the central stroke of the black biomass line in panel B and the blue mean M line in panel C, and calibrates each panel independently using 1990–2020 ticks. The shaded regions for those panels do not have an explicit interval definition in the caption, so their limits are omitted.
+
+- The 1985–2024 age-5+ biomass estimates use the 0 and 90,000 t ticks, approximately 419 t per pixel. Values are rounded to 500 t. Steep segments can have several pixels of reading error, particularly in 1989–90. The plotted 2025 point reads about 8,580 t, within one pixel of the printed 8,269 t. The numeric 2025 value and interval take precedence. Recent values agree with the reported 7,600–9,900 t range to within one pixel. All years since 1997 are below the 25,800 t reference point.
+- The 1985–2025 M series represents an average across all ages. The 0 and 1 ticks imply 0.0038 per year per pixel. Estimates are rounded to 0.01 per year. The blue curve peaks around 2009, near the period of elevated M described on p. 5. The summary does not specify the age weights.
+
+An independent reading of the line centres differed from the imported values by a median of 0.43 pixels for biomass and 0.58 pixels for mean M. The largest biomass difference, about 1,700 t in 1989, occurred during a steep decline. These checks describe reading precision and do not provide statistical confidence limits.
+
+Panel A combines fleets, while the assessment uses fleet-specific catches. The small nonzero F values in panel C are close to the line width. Panel D lacks a verified multiplier for recruitment. None of these panels establishes the age-specific input arrays required for this assessment.
 
 ### Remaining source gaps
 
