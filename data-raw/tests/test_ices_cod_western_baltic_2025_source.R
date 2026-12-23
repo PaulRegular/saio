@@ -1,6 +1,6 @@
 source("data-raw/scripts/shared/read_curation_database.R")
 
-database <- read_database()
+database <- read_database("database", stock_id = "ck_ices_wgbfas_morhua_bs")
 source_data <- read_assessment("ices_cod_western_baltic_2025", database)
 stock <- source_data$stocks
 assessment <- source_data$assessment
@@ -37,7 +37,7 @@ recruitment <- rows(outputs, "recruitment", "recruitment")
 ssb <- rows(outputs, "biomass", "SSB")
 tsb <- rows(outputs, "biomass", "total_biomass")
 fbar <- rows(outputs, "mortality", "Fbar")
-z <- rows(outputs, "mortality", "total_mortality_at_age")
+
 harvest <- rows(outputs, "mortality", "harvest_rate")
 q <- rows(outputs, "catchability", "q")
 total_n <- rows(outputs, "population", "total_numbers")
@@ -93,7 +93,8 @@ stopifnot(
   nrow(tsb) == 41L,
   nrow(fbar) == 41L,
   all(fbar$age_group == "3-5"),
-  nrow(z) == 40L * 5L,
+  !any(outputs$measure %in% c("total_mortality_at_age", "total_mortality")),
+  all(fbar$unit == "per year"), all(harvest$unit == "ratio"),
   nrow(harvest) == 40L,
   nrow(q) == 10L,
   nrow(rows(outputs, "catch", "predicted_catch")) == 280L,
@@ -109,6 +110,19 @@ stopifnot(
   abs(tsb$value[tsb$year == 2025] - 4689) < 1,
   abs(harvest$value[harvest$year == 1985] - 1.343) < 1e-12,
   all(grepl("no physical scale multiplier", index$notes, fixed = TRUE))
+)
+
+# The TAF report script uses faytable, despite the table's total mortality label.
+fit <- readRDS("source_cache/ck_ices_wgbfas_morhua_bs/ices_cod_western_baltic_2025/WBCod2025_fitfromweb.rds")
+age_f <- stockassessment::faytable(fit)
+native_mean <- stockassessment::fbartable(fit)
+k <- cbind(match(f$year, rownames(age_f)), match(ifelse(f_group, 5, f$age), colnames(age_f)))
+ordered_fbar <- fbar[match(rownames(native_mean), fbar$year), c("value", "lwr", "upr")]
+stopifnot(
+  max(abs(f$value[!f_age_zero] - age_f[k][!f_age_zero])) < 1e-12,
+  max(abs(as.matrix(ordered_fbar) - native_mean)) < 1e-12,
+  max(abs(ordered_fbar$value - rowMeans(age_f[, c("3", "4", "5")]))) < 1e-12,
+  !any(grepl("total mortality", assumptions$value, fixed = TRUE))
 )
 
 review <- paste(readLines("data-raw/source_reviews/ck_ices_wgbfas_morhua_bs.md", warn = FALSE), collapse = " ")

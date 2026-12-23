@@ -102,8 +102,9 @@ stocks$notes[stock_row] <- paste(
   "Charbonneau-Keith Master metadata reconciled to ICES stock cod.27.22-24.",
   "The detailed 2025 WBCod2025 SAM assessment is imported; see source review for source coverage, weight treatment and advice caveats."
 )
-if (assessment_id %in% read.csv(file.path(database, "assessments.csv"),
-  colClasses = "character", stringsAsFactors = FALSE)$assessment_id) {
+dry_run <- Sys.getenv("TAM_SOURCE_DRY_RUN") == "1"
+events <- read.csv(file.path(database, "assessments.csv"), colClasses = "character")
+if (!dry_run && assessment_id %in% events$assessment_id) {
   stop("The assessment event already exists; review it before re-importing.", call. = FALSE)
 }
 
@@ -123,7 +124,7 @@ input_rows <- function(type, measure, basis, year = NA_integer_, age = NA_intege
     source_type = "native_model", source_reference = recycle(source_reference),
     transformation = recycle(transformation), notes = recycle(notes), observation_id = "",
     length_bin = NA_real_, length_bin_lower = NA_real_, length_bin_upper = NA_real_,
-    sample_size = NA_real_, age_error = "", partition = "",
+    sample_size = NA_real_, age_error = "", partition = "", weight_bin = "",
     stringsAsFactors = FALSE, check.names = FALSE
   )
 }
@@ -204,7 +205,7 @@ cfg_ref <- paste0(model_url, "/conf/model.cfg; fit$conf")
 assumptions <- do.call(rbind, list(
   assumption_rows("assessment", "model_family", "SAM", taf_url, "The 2025 WGBFAS assessment uses the WBCod2025 stockassessment run."),
   assumption_rows("population", "years_and_ages", "1985-2025; ages 0-7", paste0(model_url, "/run/model.RData; fit$data and fit$pl"), "Catch observations end in 2024; the fitted model contains population estimates through 2025. Age 7 is the catch and survey plus group where configured."),
-  assumption_rows("population", "terminal_catch_year", "2024", paste0(model_url, "/data/cn.dat"), "Catch ends in 2024; Q1 observations and the fitted population surface extend through 2025."),
+  assumption_rows("population", "terminal_catch_year", "2024", paste0(model_url, "/data/cn.dat and survey.dat"), "Catch ends in 2024; Q1 observations extend into 2025."),
   assumption_rows("population", "recruitment_age", "1", cfg_ref, "The report labels recruitment as age 1. No year shift is applied."),
   assumption_rows("N", "process_variance_sharing", "Separate age 0; shared ages 1-7", cfg_ref, "SAM keyVarLogN assigns age 0 one variance and ages 1-7 another."),
   assumption_rows("N", "initial_state", "initState=0", cfg_ref, "Native SAM configuration."),
@@ -221,7 +222,7 @@ assumptions <- do.call(rbind, list(
   assumption_rows("biology", "maturity", "Fixed ogive; age 7+ = 1.00", paste0(tables_url, "; Table 2.3.20 and mo.dat"), "The report describes a fixed maturity ogive based on the 1998-2023 mean."),
   assumption_rows("biology", "SSB_timing", "Start of year; propF=0 and propM=0", paste0(tables_url, "; section 2.3.3.3 and pf.dat/pm.dat"), "No mortality is applied before spawning."),
   assumption_rows("biology", "weight_surfaces", "Annual stock, catch, landings and discard weights", paste0(model_url, "/data/sw.dat, cw.dat, lw.dat, dw.dat"), "Native SAM input surfaces are retained without smoothing or substitution."),
-  assumption_rows("outputs", "reported_quantities", "Recruitment age 1; SSB; Fbar ages 3-5; TSB; N-at-age; total mortality; harvest rate", tables_url, "The report says F is unreliable for advice; harvest rate is used instead."),
+  assumption_rows("outputs", "reported_quantities", "Age-1 recruitment, SSB, Fbar ages 3-5, TSB, N and F at age, harvest rate", tables_url, "Tables 2.3.23 and 2.3.25 agree with SAM fishing mortality despite conflicting captions. ICES uses harvest rate for advice."),
   assumption_rows("assessment", "sam_package", as.character(utils::packageVersion("stockassessment")), paste0(taf_url, "; model_fit.R"), paste0("Fit retrieved with stockassessment::fitfromweb('WBCod2025'); RemoteSha=", attr(fit, "RemoteSha")))
 ))
 
@@ -237,7 +238,7 @@ output_rows <- function(type, measure, year = NA_integer_, age = NA_integer_,
     season = "", year = recycle(year), age = recycle(age), age_group = recycle(age_group),
     value = as.numeric(value), se = recycle(se), lwr = recycle(lwr), upr = recycle(upr),
     unit = recycle(unit), source_type = recycle(source_type),
-    source_reference = recycle(source_reference), notes = recycle(notes),
+    source_reference = recycle(source_reference), notes = recycle(notes), scenario = "",
     stringsAsFactors = FALSE, check.names = FALSE
   )
 }
@@ -388,26 +389,18 @@ table_values <- function(marker, n_values, expected_years) {
   do.call(rbind, parsed)[, -1L, drop = FALSE]
 }
 
-z_table <- table_values("Table 2.3.25.   Western Baltic cod. Estimated total mortality by age", 5L, 1985:2024)
-z_outputs <- do.call(rbind, c(
-  lapply(1:4, function(age) output_rows(
-    "mortality", "total_mortality_at_age", year = 1985:2024, age = age,
-    value = z_table[, age], unit = "per year", source_type = "official_table",
-    source_reference = paste0(tables_url, "; Table 2.3.25"),
-    notes = "Rounded total mortality by age as reported; no uncertainty is shown."
-  )),
-  list(output_rows(
-    "mortality", "total_mortality_at_age", year = 1985:2024, age_group = "5-7",
-    value = z_table[, 5L], unit = "per year", source_type = "official_table",
-    source_reference = paste0(tables_url, "; Table 2.3.25"),
-    notes = "Rounded total mortality for the grouped ages 5-7; no age-specific split or uncertainty is reported."
-  ))
-))
+# The printed "total mortality" columns are the five fishing states.
+reported_f <- table_values("Table 2.3.25.   Western Baltic cod. Estimated total mortality by age", 5L, 1985:2024)
+reported_summary <- table_values("Table 2.3.23.  Western Baltic cod. Output from SAM", 12L, years)
+stopifnot(
+  max(abs(reported_f - t(exp(f_state[, 1:40])))) <= .0055,
+  max(abs(reported_summary[, 7:9] - stockassessment::fbartable(fit))) <= .0052
+)
 harvest_table <- table_values("Table 2.3.26.   Western Baltic cod. Estimated harvest rate", 1L, 1985:2024)
 harvest_outputs <- output_rows(
-  "mortality", "harvest_rate", year = 1985:2024, value = harvest_table[, 1L], unit = "proportion",
+  "mortality", "harvest_rate", year = 1985:2024, value = harvest_table[, 1L], unit = "ratio",
   source_type = "official_table", source_reference = paste0(tables_url, "; Table 2.3.26"),
-  notes = "Reported catch/SSB harvest rate; retained because the report uses it for advice instead of F."
+  notes = "Published C/SSB ratio used for advice. It can exceed one. Its exact catch and timing convention is unresolved."
 )
 
 total_n_years <- years[years <= 2024L]
@@ -433,7 +426,7 @@ outputs <- rbind(
   native_summary(stockassessment::ssbtable, "SSB", "tonnes", "biomass", notes = "Native SAM start-of-year SSB and reported 95% limits."),
   native_summary(stockassessment::tsbtable, "total_biomass", "tonnes", "biomass", notes = "Native SAM total stock biomass and reported 95% limits."),
   native_summary(stockassessment::fbartable, "Fbar", "per year", "mortality", age_group = "3-5", notes = "Native SAM arithmetic Fbar for ages 3-5 and reported 95% limits; the report cautions that F is unreliable for advice."),
-  q_outputs, prediction_outputs, z_outputs, harvest_outputs, total_n_outputs
+  q_outputs, prediction_outputs, harvest_outputs, total_n_outputs
 )
 
 if (nrow(observations) != 540L || nrow(catch_weights) != 277L ||
@@ -458,7 +451,7 @@ assessment <- data.frame(
   terminal_year = 2025, estimate_terminal_year = 2025,
   assessment_type = "full_assessment", model_family = "SAM",
   model_version = paste0("WBCod2025; stockassessment ", utils::packageVersion("stockassessment")),
-  is_current = TRUE, is_applied = TRUE, framework_year = 2019,
+  is_current = !"ices_cod_western_baltic_2026" %in% events$assessment_id, is_applied = TRUE, framework_year = 2019,
   assessment_url = report_url, framework_url = framework_url,
   data_url = paste0(model_url, "/data/"), model_url = model_url,
   repository_url = taf_url, assumptions_status = "complete",
@@ -474,10 +467,13 @@ append_csv <- function(x, path) {
   write.table(x, file = path, sep = ",", row.names = FALSE, col.names = FALSE,
     append = TRUE, na = "", qmethod = "double", fileEncoding = "UTF-8")
 }
-write.csv(stocks, stock_path, row.names = FALSE, na = "", fileEncoding = "UTF-8")
-append_csv(assessment, file.path(database, "assessments.csv"))
-append_csv(assumptions, file.path(database, "assumptions.csv"))
-append_csv(inputs, file.path(database, "inputs.csv"))
-append_csv(outputs, file.path(database, "outputs.csv"))
-
-cat("Imported", assessment_id, "with", nrow(inputs), "input rows and", nrow(outputs), "output rows.\n")
+if (dry_run) {
+  cat("Verified", nrow(inputs), "inputs and", nrow(outputs), "outputs.\n")
+} else {
+  write.csv(stocks, stock_path, row.names = FALSE, na = "", fileEncoding = "UTF-8")
+  append_csv(assessment, file.path(database, "assessments.csv"))
+  append_csv(assumptions, file.path(database, "assumptions.csv"))
+  append_csv(inputs, file.path(database, "inputs.csv"))
+  append_csv(outputs, file.path(database, "outputs.csv"))
+  cat("Imported", assessment_id, "with", nrow(inputs), "input rows and", nrow(outputs), "output rows.\n")
+}

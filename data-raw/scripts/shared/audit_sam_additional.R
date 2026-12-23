@@ -287,7 +287,7 @@ audit_additional_sam <- function(id, db) {
       x <- table_years(start, end)
       output("recruitment", x[,1], x[,cols[1]], rec_age)
       output("SSB", x[,1], x[,cols[2]])
-      output(if (i == 27) "total_mortality" else "Fbar", x[,1], x[,cols[3]])
+      output("Fbar", x[,1], x[,cols[3]])
     }
     if (i %in% c(14,15,25)) {
       # Age runs down the page. Read the first block of years for each age.
@@ -327,9 +327,23 @@ audit_additional_sam <- function(id, db) {
       annual("1994 34689 27384", c(2,5,8), 3)
     }
     if (i == 27) {
-      by_age("catch", catch, "1985 5703 9638", 1:7)
+      # Table 2.3.15 prints four missing catches as zero. Two other
+      # catches differ from the values used in WBCod2026 (thousand fish).
+      x <- table_years("1985 5703 9638", 2025)
+      key <- paste(catch$year, catch$age)
+      stopifnot(setequal(key[is.na(catch$value)], c("2023 6", "2024 6", "2025 5", "2025 6")),
+                x[x[,1] == 2022, 3] == 198, x[x[,1] == 2024, 8] == 0,
+                all(x[x[,1] >= 2023, 7] == 0), x[x[,1] == 2025, 6] == 0)
+      x[x[,1] == 2022, 3] <- 197
+      x[x[,1] == 2024, 8] <- 1
+      x[x[,1] >= 2023, 7] <- NA
+      x[x[,1] == 2025, 6] <- NA
+      matrix_check("catch", catch, x[,1], 1:7, x[,-1])
       by_age("N", numbers, "1985 448372 52079", 0:7)
-      by_age("Z", subset(o, measure == "total_mortality_at_age"), "1985 0.095 0.529", 1:5)
+      # The printed series is rounded F. Ages 5–7+ have a shared state.
+      fishing$age[fishing$age_group %in% "5-7+"] <- 5
+      f <- table_years("1985 0.095 0.529", 2025)
+      matrix_check("F", fishing, f[,1], 1:5, f[,-1], tol = 0.0005)
       annual("1985 52079 25467", c(2,5,8), 1, 2026)
     }
     if (i == 31) {

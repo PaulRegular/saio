@@ -41,10 +41,9 @@ local({
     age_range = "Ages 1-9; age 9 is a plus group; modeled years 1957-2019")
   check("ices_her_27_nirs_2026", recruitment_age = "1 winter ring", Fbar_ages = "2-4 winter rings")
 
-  # WGBFAS 2026 section 2.3 retains the inter-benchmark commercial data weight.
-  check("ices_cod_western_baltic_2026", commercial_data_weighting = paste(
-    "Commercial data reliability downscaled to 1/10 relative to surveys;",
-    "exact likelihood encoding unknown"))
+  # WBCod2026 records the change in commercial catch weights by year.
+  check("ices_cod_western_baltic_2026",
+    commercial_data_weighting = "Native catch weights 1 through 2019 and 0.1 in 2020-2025")
 
   # NWWG 2026 Northwest Greenland inshore and West Greenland offshore cod,
   # assessment period in the respective report extracts on PDF pages 3 and 4.
