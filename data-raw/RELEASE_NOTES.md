@@ -1,8 +1,10 @@
-# SAIO source recovery and corrections · Local draft for review
+# SAIO — Source Recovery, Digitization and Data Corrections
+
+[Download the 23 December 2026 release](https://github.com/PaulRegular/saio/releases/tag/saio-2026-12-23-digitization)
 
 Relative to [saio-2026-12-19-audit](https://github.com/PaulRegular/saio/releases/tag/saio-2026-12-19-audit),
-the draft revises 16 assessments. The 267 stock IDs, 297 assessment IDs and
-five table layouts are unchanged. The draft has 5,826 assumptions (+23),
+this release revises 16 assessments. The 267 stock IDs, 297 assessment IDs and
+five table layouts are unchanged. The release has 5,826 assumptions (+23),
 4,734,756 inputs (+5,873) and 5,769,609 outputs (+8,387).
 
 ## Corrections to consider when reusing earlier analyses

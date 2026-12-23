@@ -80,8 +80,8 @@ Use the release tag to reproduce an analysis. To store the data on another drive
 
 ```r
 saio_dir <- download_database(
-  release = "saio-2026-12-19-audit",
-  database_dir = "D:/SAIO/audit"
+  release = "saio-2026-12-23-digitization",
+  database_dir = "D:/SAIO/digitization"
 )
 list_stocks("cod", database_dir = saio_dir)
 ```

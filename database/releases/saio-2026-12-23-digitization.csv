@@ -1,0 +1,6 @@
+"release","schema_version","table","asset","rows","csv_bytes","csv_sha256","asset_bytes","asset_sha256"
+"saio-2026-12-23-digitization","1","stocks","stocks.csv.gz","267","121087","bac595201e57716d39be6629e5b8f511fe298b50ae5c4543dcb3712d1822ca67","27102","f80ebef3ef636009dbf5db1c4b8ada1bc168330eca778a4bbb67cd1cfb5ebc3a"
+"saio-2026-12-23-digitization","1","assessments","assessments.csv.gz","297","246313","f2ca637ec76189446629885be793bb9ede20e83a25acfb5569231b431f9d62b5","59759","48b78b63f1b6d8e3ab4fe078e4c6a0f5b3733936d6b3d048064ddca8a41d5ebc"
+"saio-2026-12-23-digitization","1","assumptions","assumptions.csv.gz","5826","1794767","24a18f3b7bca6ff075ffec0d70cffbd74af7c62029cf213050a821a54c3a2705","310231","acae44a5c752624bfbb69c808eca6245a056f50d681f2ee6213e23f5a885160d"
+"saio-2026-12-23-digitization","1","inputs","inputs.csv.gz","4734756","2897949168","7113ae6de2bd1352d974343c7cf8498a69e47eae7ffd3b7473ef9aa7f773e5a3","37876686","498e843175f3c952f35543dbf518c5dd4202917bd1bf8fe305ba45e20d54ad8b"
+"saio-2026-12-23-digitization","1","outputs","outputs.csv.gz","5769609","1964759388","688c132e11c9f191b66f503e28ae18ecea825da847ec35fc9f1bb748e2c88a61","42250673","32ee56e0f52316bb2521f1de5a3e0a75660f4f404a7907bfde6b08fec9c0f39d"
