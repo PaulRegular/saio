@@ -84,7 +84,7 @@ source_rows <- function(x, type, measure, basis, unit, reference, notes,
     source_type = source_type, source_reference = reference,
     transformation = transformation, notes = notes,
     observation_id = "", length_bin = "", length_bin_lower = "",
-    length_bin_upper = "", sample_size = "", age_error = "", partition = "",
+    length_bin_upper = "", sample_size = "", age_error = "", partition = "", weight_bin = "",
     stringsAsFactors = FALSE
   )
   out
@@ -144,7 +144,7 @@ stopifnot(tail(ssb, 1L) == 3083, tail(f_full, 1L) == 0.16,
   tail(recruitment, 1L) == 1298)
 
 blank <- function(file, n = 1L) {
-  fields <- names(read.csv(file.path(database, file), nrows = 0,
+  fields <- names(read.csv(text = readLines(file.path(database, file), n = 1L), nrows = 0,
     check.names = FALSE, stringsAsFactors = FALSE))
   x <- as.data.frame(matrix("", n, length(fields)), stringsAsFactors = FALSE)
   names(x) <- fields
@@ -170,6 +170,9 @@ outputs <- rbind(
     age_group = "Fully selected",
     note = "Native fully selected fishing mortality. The numeric fully selected age range is not specified in Table 1, so no single-age F values are inferred.")
 )
+
+source("data-raw/scripts/ck_nefsc_saw_morhua_gom/gom_cod_graphs.R")
+outputs <- rbind(outputs, gom_cod_graphs(model_pdf, outputs))
 
 assumption <- function(component, setting, value, source_reference = paste(source_prefix,
     "2021_COD_GOM_M02MODEL_SUPPLEMENT.pdf, p. 1"), notes = "") {
@@ -206,9 +209,9 @@ assumptions <- do.call(rbind, list(
     paste(source_prefix, "2021_COD_GOM_DATA_SUPPLEMENT.pdf, Fig. 1.9"),
     "The exact numeric ogive supplied to the M02 model was not published; the reconstructed values remain approximate."),
   assumption("recruitment", "model", "Age-1 recruitment deviations from a mean"),
-  assumption("outputs", "available_states", "No numeric fitted N-at-age or F-at-age table recovered",
-    paste(source_prefix, "2021_COD_GOM_ASSESSMENT_v3.pdf, Table 1"),
-    "The report gives SSB, age-1 recruitment and fully selected F for 2012-2019 only; other fitted states are shown in figures and are not digitized."),
+  assumption("outputs", "available_states", "N at ages 1, 2, 3 and 4+ with annual totals. SSB, total biomass, recruitment and fully selected F for 1982-2019.",
+    paste(source_prefix, "2021_COD_GOM_M02MODEL_SUPPLEMENT.pdf, Figures 3.1-3.4 and 5.23"),
+    "The M02 supplement extends Table 1 with digitized estimates. Ages 4 to 9+ cannot be distinguished consistently. The fully selected F range remains unresolved."),
   assumption("outputs", "retrospective_adjustment", "Table 1 terminal M02 SSB and F are not retro-adjusted",
     paste(source_prefix, "2021_COD_GOM_ASSESSMENT_v3.pdf, p. 1"),
     "The assessment separately reports retro-adjusted terminal 2019 M02 SSB=1,969 t and F=0.249; table values are preserved without mixing adjustment conventions.")
@@ -227,7 +230,7 @@ assessment$outputs_status <- "partial"
 assessment$notes <- paste(
   "Historical production run for the pre-2023 combined Gulf of Maine cod unit.",
   "The 2021 M02 variant is the latest detailed accepted assessment recovered for this legacy boundary, but is not current for the four successor stock units.",
-  "Maturity values are reconstructed from an official figure; MADMF age-specific indices and numeric fitted N/F surfaces remain unavailable.",
+  "Female maturity and historical estimates are digitized. The 2021 M02 supplement gives grouped N, SSB, biomass, recruitment and fully selected F. MADMF indices at age and separate older N and F-at-age remain unavailable.",
   "See data-raw/source_reviews/ck_nefsc_saw_morhua_gom.md."
 )
 
@@ -249,27 +252,31 @@ stock_rows$notes <- paste(
 
 write_rows <- function(file, x, id) {
   path <- file.path(database, file)
-  contents <- rawToChar(readBin(path, "raw", n = file.info(path)$size))
-  lines <- strsplit(contents, "\n", fixed = TRUE)[[1L]]
-  at <- which(startsWith(lines, paste0("\"", id, "\",")))
-  tmp <- tempfile(tmpdir = database)
-  on.exit(unlink(tmp), add = TRUE)
-  expected <- names(read.csv(path, nrows = 0, check.names = FALSE))
+  expected <- names(read.csv(text = readLines(path, n = 1L), nrows = 0, check.names = FALSE))
   if (!identical(names(x), expected)) cli::cli_abort("Schema mismatch while writing {file}.")
-  write.table(x, tmp, sep = ",", quote = TRUE, row.names = FALSE,
-    col.names = FALSE, na = "", fileEncoding = "UTF-8")
-  replacement <- readLines(tmp, encoding = "UTF-8", warn = FALSE)
-  crlf <- grepl("\r\n", contents, fixed = TRUE)
-  if (crlf) replacement <- paste0(replacement, "\r")
-  if (length(at)) {
-    if (!identical(at, seq.int(min(at), max(at)))) cli::cli_abort("Non-contiguous rows for {id} in {file}.")
-    lines <- c(head(lines, min(at) - 1L), replacement, tail(lines, length(lines) - max(at)))
-  } else {
-    lines <- c(lines, replacement)
+
+  # Working tables exceed R's single-string limit and prior rows may be dispersed.
+  tmp <- tempfile(tmpdir = database)
+  input <- file(path, "rb")
+  output <- file(tmp, "wb")
+  on.exit({
+    try(close(input), silent = TRUE)
+    try(close(output), silent = TRUE)
+    unlink(tmp)
+  })
+  raw <- readBin(input, "raw", n = 2048)
+  eol <- if (any(raw == as.raw(13))) "\r\n" else "\n"
+  seek(input, 0)
+  repeat {
+    chunk <- readLines(input, n = 10000L, warn = FALSE, encoding = "bytes")
+    if (!length(chunk)) break
+    keep <- !startsWith(chunk, paste0('"', id, '",'))
+    if (any(keep)) writeLines(chunk[keep], output, sep = eol, useBytes = TRUE)
   }
-  bytes <- charToRaw(paste0(paste(lines, collapse = "\n"),
-    if (endsWith(contents, "\n")) "\n" else ""))
-  writeBin(bytes, tmp)
+  close(input)
+  write.table(x, output, sep = ",", row.names = FALSE, col.names = FALSE,
+              na = "", eol = eol)
+  close(output)
   if (!file.copy(tmp, path, overwrite = TRUE)) cli::cli_abort("Could not write {file}.")
 }
 

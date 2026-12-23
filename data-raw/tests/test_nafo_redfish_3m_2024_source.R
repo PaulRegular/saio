@@ -1,10 +1,9 @@
 root <- "."
+source("R/stream_tables.R")
 read_selected <- function(path, columns) {
-  fields <- names(read.csv(path, nrows = 0L, check.names = FALSE))
-  classes <- rep("NULL", length(fields)); names(classes) <- fields
-  classes[columns] <- "character"
-  read.csv(path, stringsAsFactors = FALSE, check.names = FALSE,
-    na.strings = c("", "NA"), colClasses = classes)
+  table <- tools::file_path_sans_ext(basename(path))
+  x <- .saio_read_table(path, table, "nafo_redfish_3m_2024", "assessment_id")
+  x[columns]
 }
 read_small <- function(path) read.csv(path, stringsAsFactors = FALSE,
   na.strings = c("", "NA"), check.names = FALSE)
@@ -12,7 +11,7 @@ stock <- read_small("database/stocks.csv")
 assessments <- read_small("database/assessments.csv")
 assumptions <- read_selected("database/assumptions.csv", c("assessment_id", "component", "setting", "value", "source_reference", "notes"))
 inputs <- read_selected("database/inputs.csv", c("assessment_id", "type", "measure", "basis", "year", "age", "value", "unit", "source_type", "source_reference", "notes"))
-outputs <- read_selected("database/outputs.csv", c("assessment_id", "type", "measure", "year", "value", "lwr", "upr", "unit", "source_type", "source_reference", "notes", "scenario"))
+outputs <- read_selected("database/outputs.csv", c("assessment_id", "type", "measure", "year", "age", "age_group", "sex", "value", "se", "lwr", "upr", "unit", "source_type", "source_reference", "notes", "scenario"))
 candidates <- read_small("database/candidates.csv")
 id <- "nafo_redfish_3m_2024"
 stock_id <- "nafo_redfish_3m"
@@ -20,7 +19,34 @@ stock_id <- "nafo_redfish_3m"
 s <- stock[stock$stock_id == stock_id, , drop = FALSE]
 a <- assessments[assessments$assessment_id == id, , drop = FALSE]
 i <- inputs[inputs$assessment_id == id, , drop = FALSE]
-o <- outputs[outputs$assessment_id == id, , drop = FALSE]
+fig <- outputs[outputs$assessment_id == id & outputs$source_type == "digitized", ]
+o <- outputs[outputs$assessment_id == id & outputs$source_type == "official_table", ]
+stopifnot(nrow(outputs) == 221L, nrow(fig) == 175L,
+          all(is.na(fig[c("scenario","se","lwr","upr")])),
+          all(grepl("Digitized fields: value", fig$notes)),
+          all(fig$sex[fig$measure == "SSB"] == "female"),
+          all(fig$age_group[fig$measure == "Fbar"] == "6-16"),
+          all(fig$age[fig$measure == "recruitment"] == 4L))
+series <- function(measure, unit, figure, endpoints) {
+  x <- fig[fig$measure == measure, ]
+  x <- x[order(x$year), ]
+  stopifnot(identical(x$year, 1989:2023), all(x$unit == unit),
+            all(grepl(figure, x$source_reference, fixed = TRUE)),
+            all(x$value[c(1,35)] == endpoints))
+  x$value
+}
+b <- series("total_biomass", "kt", "7.4", c(227.2,176.5))
+n <- series("total_numbers", "million fish", "7.4", c(724,498))
+ssb <- series("SSB", "kt", "7.5", c(58.3,48))
+f <- series("Fbar", "per year", "7.5", c(0.306,0.047))
+r <- series("recruitment", "million fish", "7.6", c(54,34))
+# The dotted abundance curve has no matching retrospective panel. Check
+# five vertices including the peak against the 200 and 1,000 million ticks.
+independent <- 200 + (c(126.52, 46.117, 175.72, 85.957, 95.437) - 54.277) * 800 / (164.68 - 54.277)
+stopifnot(max(abs(n[match(c(1989, 1997, 2008, 2018, 2023), 1989:2023)] - independent)) < 0.6,
+          b[8] == 30.6, ssb[26] == 84.6, f[5] == 0.610, r[18] == 395)
+stopifnot(all(n >= r), all(b >= ssb), tail(n,1) > mean(n), tail(b,1) > mean(b),
+          tail(ssb,1) > mean(ssb), all(tail(r,2) < mean(r)))
 as <- assumptions[assumptions$assessment_id == id, , drop = FALSE]
 c <- candidates[candidates$candidate_id == "NAFO:redfish.3M", , drop = FALSE]
 

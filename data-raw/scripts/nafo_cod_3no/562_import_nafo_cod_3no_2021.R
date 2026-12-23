@@ -328,7 +328,7 @@ for (year in 1959:2019) {
       type = "catch", measure = "numbers_at_age", basis = "numbers",
       year = year, age = age, value = value, unit = "thousand fish",
       fleet = "Commercial catch", region = division,
-      source_type = "digitized",
+      source_type = "official_table",
       source_reference = "NAFO SCR Doc. 21/031, Table 4, p. 11",
       transformation = raster_method(11L, year, age),
       notes = "Catch numbers-at-age used in the ADAPT assessment."
@@ -344,7 +344,7 @@ for (year in 1959:2019) {
       type = "catch_weight", measure = "catch_weight_at_age",
       basis = "kg_per_fish", year = year, age = age,
       value = value, unit = "kg/fish", fleet = "Commercial catch",
-      region = division, source_type = "digitized",
+      region = division, source_type = "official_table",
       source_reference = "NAFO SCR Doc. 21/031, Table 5, p. 12",
       transformation = raster_method(12L, year, age),
       notes = "Catch weight-at-age series reported as used in the assessment; kept separate from the beginning-of-year stock weights used in biomass calculations."
@@ -360,7 +360,7 @@ for (year in c(1984:2005, 2007:2019)) {
       type = "index", measure = "numbers_at_age", basis = "numbers",
       year = year, age = age, value = value, unit = "fish per tow",
       survey = spring_survey, region = division, season = "spring",
-      source_type = "digitized",
+      source_type = "official_table",
       source_reference = "NAFO SCR Doc. 21/031, Table 16, p. 23",
       transformation = raster_method(23L, year, age),
       notes = "Mean number per tow at age. The source describes Engel-to-Campelen conversion for 1984-1995 and actual Campelen surveys from 1996; no single annual sampling_time is assigned."
@@ -376,7 +376,7 @@ for (year in c(1990:2013, 2015:2019)) {
       type = "index", measure = "numbers_at_age", basis = "numbers",
       year = year, age = age, value = value, unit = "fish per tow",
       survey = autumn_survey, region = division, season = "autumn",
-      source_type = "digitized",
+      source_type = "official_table",
       source_reference = "NAFO SCR Doc. 21/031, Table 17, p. 24",
       transformation = raster_method(24L, year, age),
       notes = "Mean number per tow at age. The source describes Engel-to-Campelen conversion for 1984-1994 and Campelen survey values thereafter; no single annual sampling_time is assigned."
@@ -483,7 +483,7 @@ for (year in 1959:2020) {
       type = "biomass", measure = "mature_biomass_at_age", year = year,
       age = age,
       value = table25_values[as.character(year), as.character(age)],
-      unit = "tonnes", source_type = "digitized",
+      unit = "tonnes", source_type = "official_table",
       source_reference = "NAFO SCR Doc. 21/031, Table 25, p. 32",
       notes = "Reported spawner biomass-at-age from the scanned table, using annual maturity ogives, beginning-of-year weights and bias-adjusted population numbers. OCR row sums were checked against reported SSB."
     )
@@ -503,7 +503,7 @@ for (year in 1959:2020) {
   add_output(
     type = "biomass", measure = "SSB", year = year,
     value = table25_values[as.character(year), "ssb"],
-    unit = "tonnes", source_type = "digitized",
+    unit = "tonnes", source_type = "official_table",
     source_reference = "NAFO SCR Doc. 21/031, Table 25, p. 32",
     notes = "Reported spawner biomass; based on annual maturity ogives, beginning-of-year weights and bias-adjusted population numbers. No uncertainty is tabulated."
   )
@@ -750,7 +750,7 @@ assessment_new <- data.frame(
   assumptions_status = "partial",
   inputs_status = "complete",
   outputs_status = "partial",
-  notes = "Latest detailed full production ADAPT assessment located; inputs end in 2019 and population estimates extend through 2020. The 2022 state-space assessment paper was exploratory, and later monitoring/advice does not provide a replacement full production assessment. Raster tables were digitized cell by cell. No native fitted object or production code was located."
+  notes = "Latest detailed full production ADAPT assessment located; inputs end in 2019 and population estimates extend through 2020. The 2022 state-space assessment paper was exploratory, and later monitoring/advice does not provide a replacement full production assessment. Scanned tables were transcribed cell by cell using OCR and manual checks. No native fitted object or production code was located."
 )
 
 read_csv <- function(path) read.csv(path, stringsAsFactors = FALSE,
@@ -787,8 +787,8 @@ if (nrow(assumptions_new) != 17L || nrow(inputs_new) != 3224L ||
 if (dry_run) {
   message("Dry run only: ", nrow(inputs_new), " inputs, ",
     nrow(assumptions_new), " assumptions, and ", nrow(outputs_new), " outputs.")
-  message("Digitized input rows: ", sum(inputs_new$source_type == "digitized"))
-  message("Digitized output rows: ", sum(outputs_new$source_type == "digitized"))
+  message("Table input rows: ", sum(inputs_new$source_type == "official_table"))
+  message("Table output rows: ", sum(outputs_new$source_type == "official_table"))
   message("Table 20 survivor and catchability estimates: ", nrow(survivors) + nrow(catchabilities))
   quit(save = "no", status = 0L)
 }

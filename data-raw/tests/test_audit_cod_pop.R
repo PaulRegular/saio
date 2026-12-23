@@ -59,6 +59,8 @@ audit_cod_pop <- function(id, db) {
     } else {
       stopifnot("Model Results (M=0.2)" %in% text)
       text <- head(text, match("Model Results (M-ramp)", text) - 1)
+      # Only Table 1 values are numerical. Earlier years come from the M02 figures.
+      o <- subset(o, source_type == "official_table")
       config <- pages("2021_COD_GOM_M02MODEL_SUPPLEMENT.pdf")[[1]]
       stopifnot(any(grepl("M=0.2", config, fixed = TRUE)), any(grepl("CV = 0.05", config, fixed = TRUE)),
                 any(a$setting == "observation_cv" & a$value == "0.05"), all(u$age %in% 1:9),

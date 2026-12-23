@@ -1,5 +1,5 @@
 root <- "."
-.libPaths(c(file.path(root, "source_cache", "r-library"), .libPaths()))
+.libPaths(c(.libPaths(), file.path(root, "source_cache", "r-library")))
 stock_id <- "nafo_american_plaice_3lno"
 historical_id <- "nafo_american_plaice_3lno_2021"
 monitoring_id <- "nafo_american_plaice_3lno_2026_monitoring"
@@ -26,6 +26,7 @@ add_input <- function(id, type, measure, basis, value, unit,
     observation_id = NA_character_, length_bin = NA_character_,
     length_bin_lower = NA_real_, length_bin_upper = NA_real_,
     sample_size = NA_real_, age_error = NA_character_, partition = NA_character_,
+    weight_bin = NA_character_,
     stringsAsFactors = FALSE
   )
 
@@ -43,7 +44,7 @@ add_output <- function(id, type, measure, value, unit, year = NA_integer_,
     year = if (!is.na(year)) as.integer(year) else NA_integer_, age = age,
     age_group = "", value = value, se = se, lwr = NA_real_, upr = NA_real_,
     unit = unit, source_type = "official_table", source_reference = source_reference,
-    notes = notes, stringsAsFactors = FALSE
+    notes = notes, scenario = "", stringsAsFactors = FALSE
   )
 
 # Detailed 2021 full assessment
@@ -193,7 +194,7 @@ for (i in seq_along(years_3l)) monitor_inputs[[length(monitor_inputs) + 1L]] <- 
 assumptions_new <- rbind(
   add_assumption(historical_id, "assessment", "assessment_method", "ADAPT VPA, full assessment",
     "NAFO SCR Doc. 21/035, pp. 1–2 and assessment sections"),
-  add_assumption(historical_id, "population", "assessment_period", "Catch and survey inputs through 2019; population estimates through 2020; 2021 terminal survivor parameters",
+  add_assumption(historical_id, "population", "assessment_period", "Catch and Canadian autumn survey through 2020; spring surveys through 2019; population estimates through 2020; 2021 terminal survivor parameters",
     "NAFO SCR Doc. 21/035, Tables 20–29, pp. 27–39"),
   add_assumption(historical_id, "population", "assessment_ages", "Ages 5–14 and terminal age 15+",
     "NAFO SCR Doc. 21/035, Tables 23–29, pp. 33–39"),
@@ -226,7 +227,36 @@ for (line in parameter_rows) {
     notes = "ADAPT terminal survivor parameter before bias adjustment; its SE is not an SE for the bias-adjusted historical N-at-age series. The authors caution against interpreting the model's absolute population estimates as reliable."
   )
 }
-outputs_new <- do.call(rbind, output_rows)
+source("data-raw/scripts/nafo_american_plaice_3lno/plaice_base_series.R")
+series <- plaice_base_series(dirname(pdf_path))
+base_output <- function(type, measure, unit, first, panel, calibration, age = NA_real_,
+                        age_group = "", interpretation) {
+  ref <- ifelse(series$year < first,
+    paste("NAFO SCR 21/035", panel, "coincident curves, checked against SCR 21/025 Figure 3, p. 14."),
+    paste("NAFO SCR 21/025 Figure 3, p. 14,", calibration, "solid black BASE."))
+  rows <- add_output(historical_id, type, measure, series[[measure]], unit, age = age,
+    source_reference = ref,
+    notes = paste("Digitized fields: value. ADAPT base run, trends only.",
+      interpretation, "No intervals. See source review for checks and reading precision."))
+  rows$year <- series$year
+  rows$source_type <- "digitized"
+  rows$age_group <- age_group
+  rows
+}
+outputs_new <- rbind(do.call(rbind, output_rows),
+  base_output("biomass", "SSB", "kt", 1995, "Figure 19 upper, p. 58,", "SSB panel,",
+    interpretation = "January 1 biomass at ages 5+ times the female maturity ogive. Rounded to 0.1 kt."),
+  base_output("recruitment", "recruitment", "million fish", 1993,
+    "Figure 20 upper, p. 59,", "recruitment panel,", age = 5,
+    interpretation = "January 1 age 5. Figure 20 thousands divided by 1000. Rounded to 0.1 million fish."),
+  base_output("population", "total_numbers", "million fish", 1995,
+    "Figure 20 lower, p. 59,", "abundance panel,", age_group = "5+",
+    interpretation = paste("January 1 ages 5+. Figure 20 says thousands but the axis represents millions,",
+      "confirmed by Table 29 survivors, catches and Figure 3. Rounded to one million fish.")),
+  base_output("mortality", "Fbar", "per year", 1997,
+    "Figure 19 lower, p. 58,", "average F panel,", age_group = "9-14",
+    interpretation = "Average instantaneous F over ages 9-14. Consistent with an arithmetic mean. Rounded to 0.001 per year.")
+)
 
 stock_new <- data.frame(stock_id = stock_id, charbonneau_id = "", authority = "NAFO",
   authority_stock_id = "american_plaice.3LNO", scientific_name = "Hippoglossoides platessoides",
@@ -266,10 +296,7 @@ candidate_path <- file.path(root, "database/candidates.csv")
 stocks <- read_csv(stocks_path)
 assessments <- read_csv(assessments_path)
 candidates <- read_csv(candidate_path)
-if (stock_id %in% stocks$stock_id || any(assessments_new$assessment_id %in% assessments$assessment_id)) stop("Stock or assessment already exists; inspect before importing.", call. = FALSE)
-candidate_row <- which(candidates$candidate_id == candidate_id)
-if (length(candidate_row) != 1L || candidates$candidate_unit_id[candidate_row] != stock_id) stop("Expected exactly one matching 3LNO American plaice candidate.", call. = FALSE)
-if (nrow(assumptions_new) != 9L || nrow(inputs_new) != 3614L || nrow(outputs_new) != 10L) stop("Unexpected plaice extraction row counts.", call. = FALSE)
+if (nrow(assumptions_new) != 9L || nrow(inputs_new) != 3614L || nrow(outputs_new) != 254L) stop("Unexpected plaice extraction row counts.", call. = FALSE)
 if (any(!is.finite(inputs_new$value) & !is.na(inputs_new$value)) || any(!is.finite(outputs_new$value))) stop("Non-finite plaice source values.", call. = FALSE)
 
 if (identical(Sys.getenv("SAIO_NAFO_IMPORT_DRY_RUN"), "1")) {
@@ -278,6 +305,9 @@ if (identical(Sys.getenv("SAIO_NAFO_IMPORT_DRY_RUN"), "1")) {
   quit(save = "no", status = 0L)
 }
 
+if (stock_id %in% stocks$stock_id || any(assessments_new$assessment_id %in% assessments$assessment_id)) stop("Stock or assessment already exists; inspect before importing.", call. = FALSE)
+candidate_row <- which(candidates$candidate_id == candidate_id)
+if (length(candidate_row) != 1L || candidates$candidate_unit_id[candidate_row] != stock_id) stop("Expected exactly one matching 3LNO American plaice candidate.", call. = FALSE)
 has_assessment <- function(path, ids) {
   con <- file(path, open = "r"); on.exit(close(con), add = TRUE)
   prefixes <- paste0("\"", ids, "\",\"")

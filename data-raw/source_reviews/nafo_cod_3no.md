@@ -14,7 +14,7 @@ Cached source URLs, retrieval dates and SHA-256 checksums are in `data-raw/prove
 
 ## Inputs and assumptions
 
-Table 4 reports commercial catch numbers-at-age for ages 2–12 from 1959–2019 in thousands of fish. Table 5 reports catch weights-at-age for ages 3–12 over the same years in kg/fish. These scanned tables were digitized from the report; source values and year/age coverage are preserved.
+Table 4 reports commercial catch numbers-at-age for ages 2–12 from 1959–2019 in thousands of fish. Table 5 reports catch weights-at-age for ages 3–12 over the same years in kg/fish. The printed numbers were transcribed from scanned tables. SAIO labels these cells and Table 25 as `official_table`. The OCR and manual checks are documented below.
 
 An independent reading of the 300 dpi scans checked all 1,857 imported cells from Tables 4, 5, 16 and 17. The importer now uses verified transcriptions for 32 commercial catches, nine catch weights and one spring survey value that OCR misread. For example, Table 4 gives 5,883 thousand fish for age 7 in 1972 and Table 16 gives 1.35 fish per tow for age 2 in 1996. Neither blank survey years nor the blank 2020 catch row are treated as zeros.
 

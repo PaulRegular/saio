@@ -21,7 +21,7 @@ add_input <- function(year, value) data.frame(
   notes = "Estimated beaked redfish catch based on observed species proportions; not the age-specific catch-at-age series used by XSA.",
   observation_id = NA_character_, length_bin = NA_character_,
   length_bin_lower = NA_real_, length_bin_upper = NA_real_, sample_size = NA_real_,
-  age_error = NA_character_, partition = NA_character_, stringsAsFactors = FALSE
+  age_error = NA_character_, partition = NA_character_, weight_bin = NA_character_, stringsAsFactors = FALSE
 )
 
 assumptions <- list()
@@ -142,7 +142,10 @@ inputs_new <- do.call(rbind, lapply(2015:2023, function(year) {
   values <- c(5.2, 6.2, 6.9, 10.3, 10.2, 8.7, 8.3, 9.4, 9.4)
   add_input(year, values[[year - 2014L]])
 }))
-outputs_new <- do.call(rbind, outputs)
+source("data-raw/scripts/nafo_redfish_3m/redfish_xsa_history.R")
+history <- redfish_xsa_history(file.path("source_cache", stock_id, assessment_id,
+  "nafo_scs24_16rev_report.pdf"))
+outputs_new <- rbind(do.call(rbind, outputs), history)
 
 stock_new <- data.frame(
   stock_id = stock_id, charbonneau_id = "", authority = "NAFO",
@@ -180,7 +183,7 @@ candidates <- read_csv(candidate_path)
 if (!identical(Sys.getenv("SAIO_NAFO_IMPORT_DRY_RUN"), "1") && (stock_id %in% stocks$stock_id || assessment_id %in% assessments$assessment_id)) stop("Stock or assessment already exists; inspect before importing.", call. = FALSE)
 candidate_row <- which(candidates$candidate_id == candidate_id)
 if (length(candidate_row) != 1L || candidates$candidate_unit_id[candidate_row] != stock_id) stop("Expected one candidate matching the NAFO 3M beaked-redfish unit.", call. = FALSE)
-if (nrow(assumptions_new) != 18L || nrow(inputs_new) != 9L || nrow(outputs_new) != 46L) stop("Unexpected redfish extraction row counts.", call. = FALSE)
+if (nrow(assumptions_new) != 18L || nrow(inputs_new) != 9L || nrow(outputs_new) != 221L) stop("Unexpected redfish extraction row counts.", call. = FALSE)
 if (any(!is.finite(inputs_new$value)) || any(!is.finite(outputs_new$value)) || any(outputs_new$lwr > outputs_new$upr, na.rm = TRUE)) stop("Non-finite or invalid redfish values.", call. = FALSE)
 
 if (identical(Sys.getenv("SAIO_NAFO_IMPORT_DRY_RUN"), "1")) {
