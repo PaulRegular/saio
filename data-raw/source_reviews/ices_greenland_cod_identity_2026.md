@@ -13,8 +13,8 @@ The Greenland cod units are distinct from the ICES cod stocks already represente
 
 ## Screening and curation status
 
-- **West Greenland offshore (cod.21.1.osc): partially curated.** The 2026 report identifies the analytical SAM run NWWG26_WOSC_v1 for 2000-2025, with commercial catch-at-age, age-specific bottom-trawl indices, a gillnet CPUE index, age-specific weights and maturity, and fixed M=0.2. Table 13.3.1 provides recruitment at age 2, SSB, total catch, and Fbar ages 5-8 with 95% intervals. Only those historical summary outputs and documented assumptions are imported; the numeric input arrays and fitted age surfaces were not recovered.
-- **West Greenland inshore (cod.21.1.isc): partially curated.** The 2026 report retains the analytical SAM assessment for N-WISC (cod.21.1a-c); it says the updated S-WISC model (cod.21.1d-f) was not used for advice and the stock receives Category 5 catch-based advice. This import records only N-WISC summary outputs. It does not treat S-WISC as a separate stock or add model results that were not used for official advice.
+- **West Greenland offshore (cod.21.1.osc): partially curated.** The 2026 report identifies the analytical SAM run NWWG26_WOSC_v1 for 2000-2025, with commercial catch-at-age, age-specific bottom-trawl indices, a gillnet CPUE index, age-specific weights and maturity, and fixed M=0.2. Table 13.3.1 provides recruitment at age 2, SSB, total catch, and Fbar ages 5-8 with 95% intervals. These numerical summaries provide checks on the fitted object below.
+- **West Greenland inshore (cod.21.1.isc): partially curated.** The 2026 report retains the analytical SAM assessment for N-WISC (cod.21.1a-c); it says the updated S-WISC model (cod.21.1d-f) was not used for advice and the stock receives Category 5 catch-based advice. This import covers N-WISC only. It does not treat S-WISC as a separate stock or add model results that were not used for official advice.
 - **East Greenland-Iceland offshore (cod.21.27.1.14): not eligible for the age-based comparison batch at present.** The 2026 report says the SAM model failed to fit observed catches for some ages (up to 92%) and was not a robust basis for advice. ICES used Category 5 catch-based advice; no comparable official population or F outputs were identified.
 
 ## West Greenland run and data checks
@@ -25,7 +25,7 @@ The inshore chapter reports fitted years 2000-2025 and names the SAM run NWWG25_
 
 The public ICES SAG source-data page for assessment key 20951 is labelled assessment year 2025. Its latest reported values differ from Table 15.3.1 in the 2026 report (2025 recruitment 6795 and SSB 9242 on the SAG page, versus recruitment 7294 and SSB 10112 in the 2026 report). Key 20951 is therefore retained as a separate earlier published summary and was not mixed into the 2026 record.
 
-A `stockassessment::fitfromweb()` retrieval was attempted for NWWG25_N-WISC, using its public `run/model.RData` URL. The host reset the connection from this environment, so the model object and its data arrays could not be cached or inspected. The source record is partial: it contains only the report's verified historical summary outputs and documented assumptions. There are no canonical age-specific input rows, N-at-age outputs, F-at-age outputs, or estimated-M outputs.
+The earlier run named in the chapter ends in 2024. Its results are excluded.
 
 ### Offshore
 
@@ -33,7 +33,7 @@ The offshore chapter describes commercial catch-at-age, yearly catch weights, st
 
 Table 13.3.1, pages 176-177, reports 2000-2025 recruitment at age 2, SSB, total catch, and Fbar ages 5-8 with 95% confidence intervals for recruitment, SSB, and Fbar. Catch is blank for 2001 because no commercial sampling was available; no value was imputed. The 2026 fitted series is retained separately from the public ICES SAG key 19562, which is labelled assessment year 2025. The SAG page gives 2025 recruitment of 8,601 thousand and SSB of 19,666 tonnes, whereas the 2026 report gives 7,554 thousand and 23,227 tonnes; the 2025 values were not mixed into the 2026 record.
 
-The public stockassessment.org listing includes the NWWG26_WOSC_v1 run directory, but a `stockassessment::fitfromweb()` retrieval of its `run/model.RData` failed because the host reset the connection. No WOSC age-specific input arrays were recovered. The canonical record therefore contains only the report's historical summary outputs and documented assumptions; no N-at-age, F-at-age, or estimated-M outputs are reported.
+The archived 2026 run supplies the missing observation and state arrays.
 
 ## Cached sources
 
@@ -49,6 +49,22 @@ With `stockassessment` installed, `fitfromweb()` was tried again for the named
 `NWWG26_WOSC_v1` and `NWWG25_N-WISC` runs. Both failed while receiving the
 `run/model.RData` response from the source host. The attempted URLs and failure
 messages are cached in `sam_retrieval_2026_11_03.csv` alongside the existing
-sources. This access failure does not establish that the native objects lack
-the required arrays; their contents remain unverified and no values or
-completeness statuses were changed.
+sources. The later retrieval supersedes these access limitations.
+
+## Matched SAM runs, 2026-12-23
+
+The [inshore fit](https://stockassessment.org/datadisk/stockassessment/userdirs/user3/NWWG26_N-WISC_v1/run/model.RData) and [offshore fit](https://stockassessment.org/datadisk/stockassessment/userdirs/user3/NWWG26_WOSC_v1/run/model.RData) reproduce all 26 annual values and limits in Tables 15.3.1 and 13.3.1 for recruitment, January SSB and Fbar. Checks allow 0.501 in the published SSB and recruitment units and 0.0055 per year for Fbar to allow for rounding. Both fits pass the gradient and Hessian checks. Each run has its own checksum manifest.
+
+Observations are the exponentiated SAM log inputs. Missing values, including the 2001 stock allocation, stay missing. The gillnet survey is at 0.55 of the year and the offshore trawl at 0.615. Both use ages 2 to 10+ for population states. Inshore fishing starts at 3. A single F state represents 9 and 10+. Both models fix M at 0.2. The model configuration records observation groups and recruitment changes. The N-WISC recruitment breakpoint follows the fitted 2010 split.
+
+Stock and catch weight measurements remain separate from fitted weight surfaces. January N times fitted stock weights and supplied maturity reproduces SSB in every year. Fitted values have delta-method SEs and log-Wald intervals. Extra years of weight states, the unsampled commercial allocation and the underlying genetic and spatial input processing are outside this extraction.
+
+The 102 missing catch and index cells agree with the two fitted objects.
+In 2000 both runs include catches of 0.0001 thousand fish at ages 9 and 10+,
+and the offshore run also includes one at age 2. These are the values supplied
+to SAM. We could not establish how they were assigned before modelling.
+
+For northern inshore cod, multiplying available catch numbers in thousands
+by catch weights in kg gives 1,506.19 t in 2005 and 1,824.36 t in 2006.
+Older ages are missing in those years. The reported totals of 1,508 and
+1,826 t are retained separately.

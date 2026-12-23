@@ -2,6 +2,7 @@ source("data-raw/scripts/shared/candidate_reports.R", local = TRUE)
 
 root <- "."
 import_env <- new.env(parent = globalenv())
+import_env$verify_only <- TRUE
 source(file.path(root, "data-raw/scripts/ices_her_27_nirs/549_import_ices_irish_sea_herring_2026.R"),
   local = import_env
 )
@@ -85,7 +86,16 @@ stopifnot(
   identical(mortality$value[match(1:8, mortality$age)],
     c(0.787, 0.380, 0.353, 0.335, 0.315, 0.311, 0.304, 0.304)),
   all(is.na(x$sampling_time)),
-  all(x$year_basis[!is.na(x$year)] == "model_year")
+  sum(x$year_basis == "calendar_year") == 1739L,
+  all(x$year_basis[!is.na(x$year)] == "calendar_year"),
+  all(mortality$year_basis == ""),
+  import_env$assessment$framework_url == "https://doi.org/10.17895/ices.pub.32168451",
+  import_env$assessment$model_version == "stockassessment 0.12.0 in R 4.5.1",
+  grepl("1 January to September", a$notes[a$setting == "model_years"], fixed = TRUE),
+  grepl("8.7.1.1", a$source_reference[a$setting == "model_years"], fixed = TRUE),
+  grepl("0.90 of F and 0.75 of M before spawning", a$value[a$setting == "SSB_timing"], fixed = TRUE),
+  grepl("Table 8.5.6 labels", a$notes[a$setting == "SSB_timing"], fixed = TRUE),
+  grepl("AR(1)", a$notes[a$setting == "observation_error_weights"], fixed = TRUE)
 )
 
 recruitment <- output("recruitment")
@@ -109,7 +119,8 @@ stopifnot(
   ssb$upr[ssb$year == 2025] == 21190,
   biomass$value[biomass$year == 2025] == 28932.34,
   fbar$value[fbar$year == 2025] == 0.342,
-  fbar$age_group[fbar$year == 2025] == "2-4",
+  identical(fbar$year, 1980:2025),
+  all(fbar$unit == "per year", fbar$age_group == "2-4"),
   total_catch$value[total_catch$year == 2025] == 5359,
   landings$value[landings$year == 2025] == 5359,
   all(is.na(total_catch$lwr)),
@@ -119,6 +130,23 @@ stopifnot(
   all(biomass$lwr < biomass$value & biomass$value < biomass$upr),
   all(fbar$lwr < fbar$value & fbar$value < fbar$upr)
 )
+
+# HAWG Table 8.7.1.1 ends each historical row with low F, mean F and high F.
+summary_rows <- trimws(c(import_env$page_text(450L), import_env$page_text(451L)))
+summary_rows <- grep("^(19[89][0-9]|20[012][0-9]) +.*[.][0-9]+$", summary_rows, value = TRUE)
+reported <- vapply(strsplit(summary_rows, " +"), function(row) {
+  as.numeric(c(row[1], tail(row, 3)))
+}, numeric(4))
+stopifnot(all(dim(reported) == c(4, 46)),
+          all(reported == rbind(fbar$year, fbar$lwr, fbar$value, fbar$upr)))
+
+# Keep the published total even when numbers times weights give a different result.
+by_age <- merge(catch[c("year", "age", "value")], catch_weight[c("year", "age", "value")],
+                by = c("year", "age"), suffixes = c("_thousands", "_kg"))
+tonnes <- with(by_age, tapply(value_thousands * value_kg, year, sum))
+stopifnot(all(catch_weight$unit == "kg per fish", total_catch$unit == "tonnes"),
+          abs(tonnes["2021"] - 6345.128) < 1e-8,
+          total_catch$value[total_catch$year == 2021] == 7208)
 
 database <- file.path(root, "database")
 stocks <- utils::read.csv(file.path(database, "stocks.csv"), stringsAsFactors = FALSE,

@@ -240,24 +240,22 @@ assessment <- pacific_database_row(
   estimate_terminal_year = 2025L,
   assessment_type = "annual_assessment",
   model_family = "SAM",
-  model_version = "NWWG26_WOSC_v1 run reported in the 2026 NWWG assessment",
+  model_version = "NWWG26_WOSC_v1",
   is_current = TRUE, is_applied = TRUE, framework_year = 2023L,
   assessment_url = report_url,
   framework_url = "https://doi.org/10.17895/ices.pub.22683151",
-  data_url = paste0(
-    "https://stockassessment.org/datadisk/stockassessment/userdirs/user3/",
-    "NWWG26_WOSC_v1/data/"
-  ),
+  data_url = run_url,
   model_url = run_url, repository_url = "",
   assumptions_status = "partial", inputs_status = "partial",
   outputs_status = "partial",
-  notes = paste(
-    "The 2026 NWWG report identifies NWWG26_WOSC_v1 and reports fitted years 2000-2025.",
-    "Table 13.3.1 supplies historical summary outputs only; no numerical age-specific inputs were recovered.",
-    "A fitfromweb retrieval of the named run failed because the host reset the connection.",
-    "ICES SAG key 19562 is the distinct 2025 assessment and was not mixed into this 2026 record."
-  )
+  notes = "NWWG26_WOSC_v1 reproduces all 26 years of reported SSB, recruitment and Fbar within printing precision. SAM supplies catch and survey age arrays, weights, maturity, fixed M and N and F estimates. Fitted weight surfaces are separate from measured weights. ICES SAG key 19562 is a separate 2025 assessment."
 )
+
+source("data-raw/scripts/shared/ices_cod_states.R")
+native <- greenland_cod(assessment, assumptions, outputs)
+inputs <- native$inputs
+outputs <- native$outputs
+assumptions <- native$assumptions
 
 replace_table_row <- function(path, row_index, row, key_column, key) {
   if (nrow(row) != 1L) stop("Expected one register row.", call. = FALSE)
@@ -315,7 +313,7 @@ assessment_row_count <- sum(assessments_existing$assessment_id == assessment_id,
 if (stock_row_count == 0L && assessment_row_count == 0L) {
   append_pacific_case(
     stock, assessment, assumptions,
-    inputs = pacific_database_row("inputs", n = 0L), outputs = outputs
+    inputs = inputs, outputs = outputs
   )
 } else {
   if (stock_row_count != 1L || assessment_row_count != 1L) {
@@ -324,7 +322,7 @@ if (stock_row_count == 0L && assessment_row_count == 0L) {
   inputs_existing <- utils::read.csv(file.path(database, "inputs.csv"), stringsAsFactors = FALSE)
   assumptions_existing <- utils::read.csv(file.path(database, "assumptions.csv"), stringsAsFactors = FALSE)
   outputs_existing <- utils::read.csv(file.path(database, "outputs.csv"), stringsAsFactors = FALSE)
-  if (sum(inputs_existing$assessment_id == assessment_id, na.rm = TRUE) != 0L ||
+  if (sum(inputs_existing$assessment_id == assessment_id, na.rm = TRUE) != nrow(inputs) ||
       sum(assumptions_existing$assessment_id == assessment_id, na.rm = TRUE) != nrow(assumptions) ||
       sum(outputs_existing$assessment_id == assessment_id, na.rm = TRUE) != nrow(outputs)) {
     stop("Existing Greenland offshore cod rows do not match the verified import; refusing to append duplicates.", call. = FALSE)
@@ -340,36 +338,14 @@ candidates <- utils::read.csv(
 candidate_row <- which(candidates$candidate_id == candidate_id)
 if (length(candidate_row) != 1L) stop("Expected one offshore cod candidate row.", call. = FALSE)
 candidates$import_status[candidate_row] <- "partial"
-candidates$catch_age_evidence[candidate_row] <- paste(
-  "The 2026 report confirms annual catch-at-age calculated from commercial catches,",
-  "but values and exact age coverage are in unrecovered NWWG WD05."
-)
-candidates$survey_age_evidence[candidate_row] <- paste(
-  "The report describes age-specific INLA indices from Greenland and German bottom-trawl surveys,",
-  "plus WOSC gillnet CPUE for 2002-2025; numeric arrays and timing were not recovered."
-)
-candidates$weights_evidence[candidate_row] <- paste(
-  "Catch weights are calculated from commercial catches and stock weights from the Greenland bottom-trawl survey.",
-  "Numeric age-specific values were not recovered."
-)
-candidates$maturity_evidence[candidate_row] <- paste(
-  "Maturity-at-age is fixed between years; numeric values were not recovered."
-)
-candidates$mortality_evidence[candidate_row] <- paste(
-  "Natural mortality is fixed at 0.2 per year for all ages (Table 13.7.1)."
-)
-candidates$timing_evidence[candidate_row] <- paste(
-  "The report identifies summer-autumn surveys but no fractional-year timing; none was inferred."
-)
-candidates$output_evidence[candidate_row] <- paste(
-  "Table 13.3.1 reports age-2 recruitment, SSB, total catch, and Fbar ages 5-8 for 2000-2025.",
-  "Recruitment, SSB, and Fbar include 95% intervals; catch is absent in 2001."
-)
-candidates$notes[candidate_row] <- paste(
-  "The current 2026 cod.21.1.osc assessment is the distinct West Greenland offshore spawning stock.",
-  "The named NWWG26_WOSC_v1 run is documented in the report; only historical summary outputs are imported.",
-  "The older 2025 ICES SAG key 19562 was not mixed into the 2026 source record."
-)
+candidates$catch_age_evidence[candidate_row] <- "NWWG26_WOSC_v1 catch in thousand fish at ages 2-10+. Missing stock allocation in 2001."
+candidates$survey_age_evidence[candidate_row] <- "Trawl ages 2-7 and gillnet ages 2-6. SAM likelihood inputs in native index units."
+candidates$weights_evidence[candidate_row] <- "Measured and fitted stock and catch weights retained separately."
+candidates$maturity_evidence[candidate_row] <- "Annual SAM maturity proportions for ages 2-10+."
+candidates$mortality_evidence[candidate_row] <- "Fixed M = 0.2 per year at all ages."
+candidates$timing_evidence[candidate_row] <- "TrawlSurveyIndexWG 0.615, GillnetSurveyIndex 0.55"
+candidates$output_evidence[candidate_row] <- "Reported summaries plus SAM N, F and fitted weight surfaces with uncertainty."
+candidates$notes[candidate_row] <- "NWWG26_WOSC_v1 reproduces all 26 years of reported SSB, recruitment and Fbar within printing precision. SAM supplies catch and survey age arrays, weights, maturity, fixed M and N and F estimates. Fitted weight surfaces are separate from measured weights. ICES SAG key 19562 is a separate 2025 assessment."
 replace_candidate_register_row(candidate_path, candidate_row, candidates[candidate_row, , drop = FALSE], candidate_id)
 
 

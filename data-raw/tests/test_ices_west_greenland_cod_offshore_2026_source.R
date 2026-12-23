@@ -1,9 +1,39 @@
 source("data-raw/scripts/shared/read_curation_database.R")
 
-database <- read_database()
+database <- read_database("database", assessment_id = "ices_cod_west_greenland_offshore_2026")
 x <- read_assessment("ices_cod_west_greenland_offshore_2026", database)
 inputs <- x$inputs
-outputs <- x$outputs
+outputs <- subset(x$outputs, source_type == "official_table")
+states <- subset(x$outputs, source_type == "native_model")
+source("data-raw/scripts/shared/pacific_tables.R")
+source("data-raw/scripts/shared/ices_cod_states.R")
+actual <- greenland_cod(x$assessment, head(x$assumptions, 12L), outputs)
+# Check the observation mask and the small entries supplied to SAM in 2000.
+removals <- subset(inputs, type == "catch")
+small <- subset(removals, abs(value - 0.0001) < 1e-12)
+stopifnot(all(removals$unit == "thousand fish"),
+          sum(is.na(removals$value)) == 22L,
+          sum(is.na(inputs$value[inputs$type == "index"])) == 30L,
+          all(small$year == 2000), setequal(small$age, c(2, 9, 10)))
+stopifnot(
+  nrow(inputs) == nrow(actual$inputs),
+  sum(inputs$type == "catch" & inputs$year == 2001) == 9L,
+  all(inputs$sampling_time[inputs$type == "index" & inputs$survey == "GillnetSurveyIndex"] == .55),
+  isTRUE(all.equal(inputs$year, actual$inputs$year)),
+  isTRUE(all.equal(inputs$age, actual$inputs$age)),
+  isTRUE(all.equal(inputs$sampling_time, actual$inputs$sampling_time)),
+  all(inputs$source_reference == x$assessment$model_url),
+  all(inputs$value[inputs$type == "M"] == 0.2),
+  all(is.na(inputs$value[inputs$type == "catch" & inputs$year == 2001])),
+  isTRUE(all.equal(inputs$value, actual$inputs$value)),
+  isTRUE(all.equal(x$outputs$value, actual$outputs$value)),
+  isTRUE(all.equal(x$outputs$se, actual$outputs$se)),
+  isTRUE(all.equal(x$outputs$lwr, actual$outputs$lwr)),
+  isTRUE(all.equal(x$outputs$upr, actual$outputs$upr)),
+  sum(states$measure == "numbers_at_age") == 234L,
+  sum(states$age_group == "9-10+", na.rm = TRUE) == 26L,
+  all(states$lwr <= states$value & states$value <= states$upr)
+)
 
 stopifnot(
   x$stocks$stock_id == "ices_cod_west_greenland_offshore",
@@ -20,8 +50,7 @@ stopifnot(
   x$assessment$is_current,
   x$assessment$is_applied,
   all(x$assessment[c("assumptions_status", "inputs_status", "outputs_status")] == "partial"),
-  nrow(inputs) == 0L,
-  nrow(x$assumptions) == 12L,
+  nrow(x$assumptions) == 23L,
   nrow(outputs) == 103L,
   all(outputs$source_type == "official_table"),
   all(grepl("Table 13.3.1", outputs$source_reference, fixed = TRUE))
@@ -75,7 +104,7 @@ stopifnot(
   nrow(fixed_m) == 1L,
   fixed_m$value == "Fixed M = 0.2 per year for all ages",
   nrow(survey_time) == 1L,
-  survey_time$value == "unknown"
+  survey_time$value == "TrawlSurveyIndexWG 0.615, GillnetSurveyIndex 0.55"
 )
 
 candidate <- read.csv(
@@ -90,7 +119,7 @@ stopifnot(
   nrow(candidate) == 1L,
   candidate$import_status == "partial",
   any(grepl("offshore key 19562", review, fixed = TRUE)),
-  any(grepl("no wosc age-specific input arrays were recovered", tolower(review), fixed = TRUE))
+  any(grepl("nwwg26_wosc_v1", tolower(review), fixed = TRUE))
 )
 
 cat("West Greenland offshore cod partial source coverage, units, provenance, and reported outputs passed.\n")

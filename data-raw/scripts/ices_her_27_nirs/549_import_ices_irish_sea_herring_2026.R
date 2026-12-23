@@ -8,6 +8,7 @@ stock_id <- candidate_unit_id
 assessment_id <- "ices_her_27_nirs_2026"
 report_url <- "https://doi.org/10.17895/ices.pub.31424315"
 source_data_url <- "https://standardgraphs.ices.dk/ViewSourceData.aspx?key=21319"
+annex_url <- "https://doi.org/10.17895/ices.pub.32168451"
 report_reference <- paste(
   "ICES HAWG 2026, section 8; Tables 8.2.1.2, 8.3.1-8.3.2,",
   "8.5.1-8.5.4, and 8.7.1.1"
@@ -33,6 +34,7 @@ sag_path <- file.path(cache, "ices_sag_source_data_2026_her_27_nirs.html")
 manifest <- utils::read.csv(file.path(cache, "sources.csv"), stringsAsFactors = FALSE)
 report_manifest <- utils::read.csv(file.path(shared_cache, "sources.csv"), stringsAsFactors = FALSE)
 expected_hashes <- c(
+  annex = "726048665ad4ed6e9a290313756c1c2d6212f025ee64c94ba3fa313db56f3cfe",
   report = "a0c3928fde2693cbbcc176abfb7450e7f426e47898d2020529e1fb563542bb66",
   tables = "de7738dee94eb4da1dd73877345035fc3aaeeccb43d88f44e9fb01b7ebc7eada",
   sag = "a26f71caa8becf6bc07252f1aed2a6395ff56bbac7030d632c054a265b494078"
@@ -43,6 +45,7 @@ if (nrow(report_row) != 1L || nrow(sag_row) != 1L ||
     tolower(report_row$sha256) != expected_hashes[["report"]] ||
     tolower(sag_row$sha256) != expected_hashes[["sag"]] ||
     report_row$retrieved_on != "2026-10-29" || sag_row$retrieved_on != "2026-10-29" ||
+    sha256_file(file.path(cache, "nirs_2026.pdf")) != expected_hashes[["annex"]] ||
     sha256_file(report_path) != expected_hashes[["report"]] ||
     sha256_file(tables_path) != expected_hashes[["tables"]] ||
     sha256_file(sag_path) != expected_hashes[["sag"]]) {
@@ -245,7 +248,7 @@ input_rows <- function(data, type, measure, basis, unit, source_reference,
     "inputs", n = nrow(data), assessment_id = assessment_id,
     type = type, measure = measure, basis = basis,
     fleet = "", survey = survey, sex = "", region = "Irish Sea", season = season,
-    year = data$year, year_basis = ifelse(is.na(data$year), "", "model_year"),
+    year = data$year, year_basis = ifelse(is.na(data$year), "", "calendar_year"),
     age = data$age, value = data$value, unit = unit, sampling_time = NA_real_,
     source_type = source_type, source_reference = source_reference,
     transformation = transformation, notes = notes
@@ -344,7 +347,7 @@ outputs <- do.call(rbind, list(
       "The SAG Catches and Landings values are identical in the published source table."
     )),
   output_rows("mortality", "Fbar", sag$Fbar, output_years,
-    "ratio", sag$F_low, sag$F_high, age_group = "2-4")
+    "per year", sag$F_low, sag$F_high, age_group = "2-4")
 ))
 
 assumption_rows <- function(component, setting, value, source_reference, notes = "",
@@ -358,8 +361,9 @@ assumption_rows <- function(component, setting, value, source_reference, notes =
 }
 
 assumptions <- do.call(rbind, list(
-  assumption_rows("population", "model_years", "1980-2025", report_reference,
-    "The annual assessment/model year runs 1 April through 31 March."),
+  assumption_rows("population", "model_years", "1980-2025",
+    "ICES HAWG 2026, section 8, Tables 8.2.1.2, 8.2.2 and 8.7.1.1",
+    "Calendar years. The Irish Sea assessment accounts for fishing from 1 January to September spawning."),
   assumption_rows("population", "model_age_range", "1-8+ winter rings", report_reference,
     "Age 8 is the reported plus group."),
   assumption_rows("recruitment", "recruitment_age", "1 winter ring",
@@ -391,15 +395,18 @@ assumptions <- do.call(rbind, list(
     "Values are borrowed from North Sea herring and are not estimated for this stock."),
   assumption_rows("mortality", "Fbar_ages", "2-4 winter rings",
     "ICES HAWG 2026, Table 8.7.1.1, pp. 441-442"),
-  assumption_rows("biomass", "SSB_timing", "September spawning time",
-    "ICES HAWG 2026, Table 8.7.1.1 footnote, p. 442",
-    "The assessment notes January-to-spawning fisheries affect autumn SSB."),
-  assumption_rows("model", "software", "SAM; HAWG 2026 production assessment",
-    "ICES HAWG 2026, section 8",
-    "The public source set does not include the applied 2026 fitted object or exact software build."),
+  assumption_rows("biomass", "SSB_timing", "September spawning, with 0.90 of F and 0.75 of M before spawning",
+    "ICES HAWG 2026, Tables 8.5.5-8.5.6 and 8.7.1.1. Irish Sea stock annex, sections 2.2.2, 3.1.2 and 4.1.",
+    paste("The annex identifies constant pre-spawning fractions and gives both values for forecasts.",
+      "Table 8.5.6 labels 0.75 as harvest after spawning. That conflicts with 0.90 before spawning.",
+      "The interpretation as M before spawning follows the annex.")),
+  assumption_rows("model", "software", "SAM, stockassessment 0.12.0 in R 4.5.1",
+    "ICES HAWG 2026, section 8.7.1, pp. 419-420",
+    "The production fitted object was not recovered."),
   assumption_rows("model", "observation_error_weights", "unknown",
-    "ICES HAWG 2026, section 8 and cached public source files",
-    "The raw model data/run bundle needed to verify the exact fitted likelihood weights was not recovered."),
+    "ICES 2026 Irish Sea stock annex, section 3.1.3, keyVarObs, obsCorStruct and keyCorObs",
+    paste("Catch and ISAS each have separate variances for age 1 and ages 2-8. ISSS has its own variance.",
+      "Only ISAS has AR(1) observation errors across ages. Fitted weights were not recovered.")),
   assumption_rows("assessment_output", "confidence_intervals", "95% confidence intervals",
     "ICES HAWG 2026, Table 8.7.1.1 and ICES SAG key 21319",
     "Intervals are available for recruitment, total biomass, SSB and Fbar; not for catch or landings."),
@@ -420,9 +427,9 @@ assessment <- pacific_database_row(
   "assessments", assessment_id = assessment_id, stock_id = stock_id,
   assessment_year = 2026L, terminal_year = 2025L, estimate_terminal_year = 2025L,
   assessment_type = "annual_assessment", model_family = "SAM",
-  model_version = "2026 HAWG applied production run; exact build unavailable",
+  model_version = "stockassessment 0.12.0 in R 4.5.1",
   is_current = TRUE, is_applied = TRUE, framework_year = NA_integer_,
-  assessment_url = report_url, framework_url = report_url,
+  assessment_url = report_url, framework_url = annex_url,
   data_url = source_data_url, model_url = "", repository_url = "",
   assumptions_status = "partial", inputs_status = "partial", outputs_status = "partial",
   notes = paste(
@@ -433,6 +440,8 @@ assessment <- pacific_database_row(
   )
 )
 
+# Source tests rebuild the rows from cached documents without modifying the database.
+if (!isTRUE(get0("verify_only", inherits = FALSE))) {
 existing_stocks <- utils::read.csv(file.path(database, "stocks.csv"), stringsAsFactors = FALSE,
   na.strings = c("", "NA"), check.names = FALSE)
 existing_assessments <- utils::read.csv(file.path(database, "assessments.csv"), stringsAsFactors = FALSE,
@@ -523,3 +532,4 @@ replace_candidate_register_row(candidate_path, candidate_row, candidates[candida
 
 cat("Imported partial Irish Sea herring source records:", nrow(inputs), "inputs,",
     nrow(assumptions), "assumptions, and", nrow(outputs), "outputs.\n")
+}

@@ -12,7 +12,7 @@ report_ref <- paste0(
 )
 run_url <- paste0(
   "https://stockassessment.org/datadisk/stockassessment/userdirs/user3/",
-  "NWWG25_N-WISC/run/model.RData"
+  "NWWG26_N-WISC_v1/run/model.RData"
 )
 
 if (!dir.exists(cache)) stop("The reviewed Greenland cod source cache is missing.", call. = FALSE)
@@ -250,24 +250,22 @@ assessment <- pacific_database_row(
   estimate_terminal_year = 2025L,
   assessment_type = "annual_assessment",
   model_family = "SAM",
-  model_version = "NWWG25_N-WISC run reported in the 2026 NWWG assessment",
+  model_version = "NWWG26_N-WISC_v1",
   is_current = TRUE, is_applied = TRUE, framework_year = 2023L,
   assessment_url = report_url,
   framework_url = "https://doi.org/10.17895/ices.pub.22683151",
-  data_url = paste0(
-    "https://stockassessment.org/datadisk/stockassessment/userdirs/user3/",
-    "NWWG25_N-WISC/data/"
-  ),
+  data_url = run_url,
   model_url = run_url, repository_url = "",
   assumptions_status = "partial", inputs_status = "partial",
   outputs_status = "partial",
-  notes = paste(
-    "The 2026 NWWG report names NWWG25_N-WISC as the run and reports fitted years 2000-2025.",
-    "Only N-WISC summary outputs are imported; the combined advice unit also includes S-WISC, which was not modeled for official advice in 2026.",
-    "Numeric catch-at-age, age-index, weight, and maturity arrays were not recovered. A fitfromweb retrieval of the named run failed because the host reset the connection.",
-    "The ICES SAG 2025 key 20951 is a distinct earlier summary and disagrees with the 2026 report's 2025 estimates; it was not mixed into this record."
-  )
+  notes = "NWWG26_N-WISC_v1 reproduces all 26 years of reported SSB, recruitment and Fbar within printing precision. SAM supplies catch and survey age arrays, weights, maturity, fixed M and N and F estimates. Fitted weight surfaces are separate from measured weights. The chapter names the earlier NWWG25_N-WISC. Only the 2026 N-WISC analytical component is included. S-WISC and SAG key 20951 are excluded."
 )
+
+source("data-raw/scripts/shared/ices_cod_states.R")
+native <- greenland_cod(assessment, assumptions, outputs)
+inputs <- native$inputs
+outputs <- native$outputs
+assumptions <- native$assumptions
 
 replace_table_row <- function(path, row_index, row, key_column, key) {
   if (nrow(row) != 1L) stop("Expected one discovery register row.", call. = FALSE)
@@ -338,7 +336,7 @@ assessment_row_count <- sum(assessments_existing$assessment_id == assessment_id,
 if (stock_row_count == 0L && assessment_row_count == 0L) {
   append_pacific_case(
     stock, assessment, assumptions,
-    inputs = pacific_database_row("inputs", n = 0L), outputs
+    inputs = inputs, outputs
   )
 } else {
   if (stock_row_count != 1L || assessment_row_count != 1L) {
@@ -356,7 +354,7 @@ if (stock_row_count == 0L && assessment_row_count == 0L) {
     file.path(database, "outputs.csv"), stringsAsFactors = FALSE,
     check.names = FALSE
   )
-  if (sum(inputs_existing$assessment_id == assessment_id, na.rm = TRUE) != 0L ||
+  if (sum(inputs_existing$assessment_id == assessment_id, na.rm = TRUE) != nrow(inputs) ||
       sum(assumptions_existing$assessment_id == assessment_id, na.rm = TRUE) != nrow(assumptions) ||
       sum(outputs_existing$assessment_id == assessment_id, na.rm = TRUE) != nrow(outputs)) {
     stop("Existing Greenland inshore cod rows do not match the verified import; refusing to append duplicates.", call. = FALSE)
@@ -378,36 +376,14 @@ candidates <- utils::read.csv(
 candidate_row <- which(candidates$candidate_id == candidate_id)
 if (length(candidate_row) != 1L) stop("Expected one inshore cod candidate row.", call. = FALSE)
 candidates$import_status[candidate_row] <- "partial"
-candidates$catch_age_evidence[candidate_row] <- paste(
-  "The 2026 report confirms annual catch-at-age from commercial catches for N-WISC,",
-  "but the numeric array and exact age range are not printed. Retrieval of the named SAM run failed."
-)
-candidates$survey_age_evidence[candidate_row] <- paste(
-  "The report describes an annual multimesh gillnet survey in NAFO 1B targeting ages 2-3",
-  "and an area 1B CPUE index for 2002-2024. Numeric index values and sampling time are unavailable."
-)
-candidates$weights_evidence[candidate_row] <- paste(
-  "Catch weights use commercial and gillnet samples; stock weights use the Greenland gillnet survey.",
-  "Numeric annual age arrays are not present in the cached chapter."
-)
-candidates$maturity_evidence[candidate_row] <- paste(
-  "The report states maturity-at-age is fixed between years, but does not print numeric values."
-)
-candidates$mortality_evidence[candidate_row] <- paste(
-  "Natural mortality is fixed at 0.2 per year for all ages (Table 15.7.1)."
-)
-candidates$timing_evidence[candidate_row] <- paste(
-  "The report does not specify a fractional-year survey timing; none was inferred."
-)
-candidates$output_evidence[candidate_row] <- paste(
-  "Table 15.3.1 reports age-2 recruitment, SSB, total catch, and Fbar ages 5-8 for 2000-2025.",
-  "Recruitment, SSB, and Fbar include 95% limits; catch is absent in 2001. No N- or F-at-age surface is tabulated."
-)
-candidates$notes[candidate_row] <- paste(
-  "2026 advice-unit code cod.21.1.isc has N-WISC and S-WISC components.",
-  "Only N-WISC is represented by the imported SAM summary; S-WISC did not have a model used for official advice in 2026.",
-  "The report identifies run NWWG25_N-WISC. ICES SAG key 20951 is a different 2025 summary and was excluded because its latest estimates do not match the 2026 report."
-)
+candidates$catch_age_evidence[candidate_row] <- "NWWG26_N-WISC_v1 catch in thousand fish at ages 3-10+. Missing stock allocation in 2001."
+candidates$survey_age_evidence[candidate_row] <- "Gillnet ages 2-8. SAM likelihood inputs in native index units."
+candidates$weights_evidence[candidate_row] <- "Measured and fitted stock and catch weights retained separately."
+candidates$maturity_evidence[candidate_row] <- "Annual SAM maturity proportions for ages 2-10+."
+candidates$mortality_evidence[candidate_row] <- "Fixed M = 0.2 per year at all ages."
+candidates$timing_evidence[candidate_row] <- "GillnetSurveyIndex 0.55"
+candidates$output_evidence[candidate_row] <- "Reported summaries plus SAM N, F and fitted weight surfaces with uncertainty."
+candidates$notes[candidate_row] <- "NWWG26_N-WISC_v1 reproduces all 26 years of reported SSB, recruitment and Fbar within printing precision. SAM supplies catch and survey age arrays, weights, maturity, fixed M and N and F estimates. Fitted weight surfaces are separate from measured weights. The chapter names the earlier NWWG25_N-WISC. Only the 2026 N-WISC analytical component is included. S-WISC and SAG key 20951 are excluded."
 replace_candidate_register_row(candidate_path, candidate_row, candidates[candidate_row, , drop = FALSE], candidate_id)
 
 
