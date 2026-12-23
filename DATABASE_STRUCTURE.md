@@ -643,7 +643,17 @@ charbonneau_seed
 
 Use `official_document` for values stated in an official report's prose when
 they are not presented in a numerical table. Use `official_table` for values
-transcribed from tables and `digitized` for values recovered from figures.
+transcribed from tables, including scanned tables read with optical character
+recognition (OCR). Use `digitized` when the point estimate was read from a
+figure. Cite the page and figure, name the panel and series, and describe the
+reading precision in `notes` or the stock review.
+
+When only the limits came from a graph, keep the numerical source type for
+`value` and begin `notes` with `Digitized fields: lwr, upr.` List only the
+fields actually read from the figure. Cite both sources. For an estimate
+calculated from digitized values, retain the applicable derived or reconstructed
+source type and identify the figure-derived components in the notes. Reading
+error is separate from reported uncertainty.
 
 `reconstructed_source_input` means that the actual official-model input was not directly available but was reconstructed from authoritative source quantities. Record the reconstruction in `transformation`.
 
@@ -1035,6 +1045,15 @@ corresponding annual fleet mortality coefficient before selectivity; it is
 neither total F-at-age nor Fbar. A reconstructed total F surface must be
 labelled `derived_source_output` and retain the source equation and rounding
 limitations in notes.
+
+Stock Synthesis can generate biological schedules internally. Keep fitted
+`weight_at_age` (January), `midyear_weight_at_age`, `catch_weight_at_age`,
+`survey_weight_at_age` and `maturity_fecundity_at_age` in outputs with
+`type = biology`. Identify the fleet or survey and the units. For Gulf of
+Alaska cod, the reproductive weight precedes the female fraction. The growth
+parameters `length_at_age_1_5_parameter` and `asymptotic_length` follow the
+control file. `growth_sd_young` and `growth_sd_old` describe the spread of
+lengths in cm at each endpoint. Their uncertainty is recorded separately.
 
 ## Uncertainty and estimate definitions
 

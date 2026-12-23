@@ -51,13 +51,13 @@ The starter names those exact data/control files and has retro_yr=0. The data sp
 
 Native inputs include length compositions and conditional age-at-length observations. Do not collapse these into age-only catches or infer an age composition from model predictions. A faithful representation will need to retain conditioning length bins and native weighting, with a narrow schema extension if required.
 
-The control uses estimated natural mortality with a temporal block including 2014. Its parameter starting values are not estimated M outputs and must not be exported as fixed M inputs. Maturity is length-logistic in the control; do not substitute a guessed age-maturity vector. Detailed parameter, temperature-covariate, biology, survey timing and uncertainty interpretation remains pending.
+The control uses estimated natural mortality with a temporal block including 2014. Its parameter starting values are not estimated M outputs and must not be exported as fixed M inputs. Maturity is length-logistic in the control; do not substitute a guessed age-maturity vector. The historical weights and the production growth parameterization are described below.
 
 An older author repository, https://github.com/pete-hulson/goa_pcod at facf41573f9a0b609d0096611bc9302aaab43abe, was inspected initially; the current report's directly linked repository is preferred. Earlier 2024 numerical files are context only, not substitutes for the current official run.
 
 ## Reconstructed native age-specific outputs
 
-The report-linked January archive at `e632807e4947686c16caf99b864bfe8466f8dbca` supplies the Model 24.0 data and control files. The saved management-run `ss3.par` at `facf41573f9a0b609d0096611bc9302aaab43abe` matches the current report's objective (2108.97949000959) and maximum gradient (6.44551037822919e-06; reported as 6.45e-6). Using the official Stock Synthesis 3.30.22.1 executable, the archived files and saved parameters reproduced `Report.sso` with a single parameter evaluation (`-maxfn 0 -phase 50 -nohess`); this did not refit or change the saved estimates. The native inputs, parameter file, executable and generated report are cached locally and listed with checksums in `source_cache/afsc_cod_goa/afsc_cod_goa_2026/manifest.csv`.
+The report-linked January archive at `e632807e4947686c16caf99b864bfe8466f8dbca` supplies the Model 24.0 data and control files. The saved management-run `ss3.par` at `facf41573f9a0b609d0096611bc9302aaab43abe` matches the current report's objective (2108.97949000959) and maximum gradient (6.44551037822919e-06; reported as 6.45e-6). Using the official Stock Synthesis 3.30.22.1 executable, the archived files and saved parameters reproduced `Report.sso` with a single parameter evaluation (`-maxfn 0 -phase 50 -nohess`); this did not refit or change the saved estimates. The native inputs, parameter file, executable and generated report are cached locally and listed with checksums in [the run manifest](../provenance/afsc_cod_goa_2026/sources.csv).
 
 `NUMBERS_AT_AGE report:35` supplies beginning-of-year N for ages 0–10 (age 10 is the plus group) in 1977–2025. `F_AT_AGE report:39` supplies annual F at ages 0–10 for the three removal fleets, FshTrawl, FshLL and FshPot, over the same years. The canonical outputs now retain all three fleet surfaces and their age-specific sum. N is recorded in thousand fish and F in per year. The summed F is a derived common surface; it is not the annual Sum Apical F reported in Table 2.9. The native age surfaces have no age-specific SE because uncertainty estimation was not run. No uncertainty has been inferred.
 
@@ -100,16 +100,15 @@ The composition schema validator checks finite numeric dimensions, non-negative 
 
 ## Canonical coverage and validation
 
-Assessment afsc_cod_goa_2026 contains 12,689 input cells: 147 catch totals, 52 index observations, 52 index log SDs, 46 environmental covariates, 3,822 length-proportion cells and 8,570 conditional-age-proportion cells. The 1,039 composition observations retain supplied sample sizes, native length labels/conditioning bounds, age-error codes and partitions. The outputs table contains 147 historical biomass/recruitment summaries, 539 repeated year/age representations of two shared M estimates, 49 annual sum apical-F estimates, five growth-parameter estimates, and two published baseline-q estimates (742 output rows total). The assessment has 34 documented assumptions.
+Assessment afsc_cod_goa_2026 contains 12,689 input cells: 147 catch totals, 52 index observations, 52 index log SDs, 46 environmental covariates, 3,822 length-proportion cells and 8,570 conditional-age-proportion cells. The 1,039 composition observations retain supplied sample sizes, native length labels/conditioning bounds, age-error codes and partitions. The 8,827 output rows include 147 historical biomass and recruitment summaries, 539 representations of two shared M estimates, 49 annual sum apical-F estimates, five growth parameters, two baseline q estimates, 2,695 N and F values and 5,390 biological weights. The assessment has 35 documented assumptions.
 
-The source-specific validator checks each composition cell against the cached native data, verifies observation counts, sample sizes and timing, and confirms that adding optional composition dimensions leaves all earlier input values unchanged. These checks and full database structural validation pass. All completeness statuses remain partial. Equilibrium inputs, selectivity details, interpretation of environmental-covariate units and age-specific uncertainty still require work. Published baseline q estimates and source ageing-error vectors are recorded; they do not complete the assessment.
+The source-specific validator checks each composition cell against the cached native data, verifies observation counts, sample sizes and timing, and confirms that adding optional composition dimensions leaves all earlier input values unchanged. These checks and full database structural validation pass. All completeness statuses remain partial. Selectivity details, environmental-covariate units and age-specific uncertainty still require work. Published baseline q estimates and source ageing-error vectors are recorded; they do not complete the assessment.
 ## Additional material input review
 
 The control links longline catchability to environmental variable 1 (env_var&link=101). All 46 supplied annual temperature-covariate values, 1979–2024, are now represented verbatim as environmental covariates, including negative values. Native scaling units remain unresolved; no restandardization was applied. Source-specific validation checks every year/value against the data section.
 
 All 16 mean-size-at-age observations have negative fleet code -4 and therefore no fitted likelihood contribution. Their absence from canonical fitted observations is intentional; source records remain cached. Three initial-equilibrium catch values and their supplied SEs are retained in fleet-specific assumptions because native year -999 is not a calendar year. The two ageing-error mean/SD definitions (age 0 through age 10) are retained once as numerical assumption vectors. Definition 2's -1 mean flags must not be interpreted as measured negative ages or an empirical misclassification matrix.
 
-Pacific cod coverage is now 12,689 input cells, 3,437 outputs and 34 assumptions. Structural and source-specific validation pass. Selectivity details, covariate units and age-specific uncertainty remain incomplete; all statuses remain partial. The earlier gap list is superseded for temperature, equilibrium catches, source ageing-error vectors and N/F-at-age surfaces.
 ## Annual apical fishing mortality
 
 Table 2.9 reports annual Sum Apical F and SD[F] for 1977–2025. These rounded
@@ -125,7 +124,6 @@ Table 2.6 reports estimated M=0.50 (SD 0.023) outside the 2014–2016 block and 
 
 Fixed weight-length coefficient/exponent, maturity length/slope, stock-recruit steepness and recruitment sigma are retained as numerical assumptions from negative-phase control parameters. The native stock-recruit code 3 selects the standard Beverton-Holt relationship, now recorded in the assumptions table. They are input parameters, not estimated age-specific biological surfaces. The compact ss3.rep does not contain N-at-age or F-at-age surfaces; those surfaces have now been recovered from a full Report.sso generated from the run-matched native inputs and saved fitted parameters. Table 2.6 supplies age-constant M estimates with a 2014–2016 block; the database repeats these shared estimates over year and age to match the canonical mortality surface, not as independent age-year estimates.
 
-Coverage is now 12,689 input cells, 3,437 outputs and 34 assumptions. Source validation verifies the M block/year/age mapping and absence of invented intervals, alongside native composition/covariate checks; full structural validation passes. Selectivity interpretation and age-specific uncertainty still require work. Status remains partial.
 
 ## Active-survey catchability controls
 
@@ -137,9 +135,36 @@ Table 2.6 supplies bottom-trawl baseline q=1.28 (SD 0.123) and longline baseline
 
 The current report explicitly states that CFSR was discontinued and no 2025 value was available. SS3 uses a zero environmental effect in that year; this model rule is now an assumption, not an observed-zero input. The 46 supplied covariates remain 1979–2024. Physical anomaly units remain unresolved.
 
-## Published growth parameters
+## Corrected growth labels and biological outputs
 
-Table 2.6 of the January 2026 assessment reports estimates and standard deviations for beginning-year length at ages 1 and 10, the von Bertalanffy growth rate, and length-at-age standard deviation at ages 1 and 10. These five estimates are now recorded in `outputs.csv` with their reported natural-scale standard deviations. The official control specifies one von Bertalanffy growth pattern and length-at-age standard deviation as a function of mean length. These parameters describe growth; they are not direct annual weight-at-age or maturity-at-age input tables. The recovered abundance-at-age surface is now recorded, but the overall output inventory, selectivity interpretation and age-specific uncertainty remain incomplete.
+Table 2.6 of the January 2026 report describes the lengths 17.64 and 99.46 cm
+as beginning-year estimates for ages 1 and 10. The control file assigns L1 to
+age **1.5** and sets the L2 age to **999**, the code for asymptotic length.
+The corresponding Model 24.0 parameter estimates are 17.6378 and 99.4609 cm.
+The January means in `Report.sso` section 47 are 11.9252 and 88.2707 cm
+at ages 1 and 10+. SAIO retains all five published growth estimates and their
+reported SDs with the corrected parameter definitions. The two length SDs
+describe the young and old ends of the length-dependent SD function.
+
+The [biology importer](../scripts/afsc_cod_goa/052_import_afsc_cod_goa_growth_parameters.R)
+reads `wtatage.ss_new` generated alongside the verified `Report.sso`.
+Empirical weights were disabled. These kg-per-fish values are model outputs.
+SAIO retains each year from 1977 through 2025 for the combined sexes,
+one area and one annual season, with ages 0–10+. Codes 0 and −1 identify
+January and midyear population weights. Code −2 gives maturity times fecundity.
+The first mature age is 1. Fecundity equals body weight at each length.
+The single-sex model's spawning output is halved for reported female SSB.
+Fleet codes 1–3 identify selected fishery weights and 4–7 identify the survey
+weights. ADFG and Seine weights do not imply fitted observations.
+
+The [biology checks](../tests/test_afsc_cod_goa_biology.R) compare annual
+January weights with section 48 and terminal weights with section 47.
+Multiplying SS3 dead-catch numbers from section 40 by the appropriate fleet
+weights reproduces all 147 historical catches within 0.055 t. January N
+times population weights reproduces annual biomass within 0.98 t. Multiplying
+January N by the spawning weights and dividing by two reproduces female SSB
+within 0.79 t. These differences reflect rounding in the native report and
+published tables. No age-specific SEs were available.
 
 ## Cached fitted-object check
 

@@ -1,4 +1,4 @@
-source("data-raw/scripts/shared/pacific_tables.R")
+source("data-raw/scripts/dfo_pop_bc/bc_pop_historical_outputs.R")
 source("data-raw/scripts/shared/pacific_ss.R")
 id <- "dfo_pop_bc_2023"
 cache <- "source_cache/dfo_pop_bc/dfo_pop_bc_2023"
@@ -71,6 +71,7 @@ for(sex in c("female","male")) {
     rep(1935:2023,61),rep(0:60,each=89),sex=sex,lwr=v[2],upr=v[3],
     notes="Table F.4 posterior median estimated sex-specific constant M, shared across areas. Limits are native 90% credible interval (5%-95%); no natural-scale SE or 95% interval inferred. Source normal prior mean .06 SD .018; no fixed-M input.")
 }
+outputs[[length(outputs)+1L]] <- bc_pop_historical_outputs(cache)
 assume <- function(component,setting,value) pacific_database_row("assumptions",assessment_id=id,
   component=component,setting=setting,value=value,source_reference=paste(native,";",report))
 assumptions <- do.call(rbind,list(
@@ -84,7 +85,7 @@ assumptions <- do.call(rbind,list(
   assume("catch","observation_model","Retained catch tonnes by area and joint-sex number compositions with supplied N and Francis multipliers 2.7923,3.1274,2.8821,.5744,1.0766,1.2071,.7348,.4874 for fleets1-8. Do not replace N with raw otolith totals."),
   assume("biology","inputs","Original sex-specific von Bertalanffy growth, CV and allometry fixed (negative phases); no supplied empirical weight matrix. Source length variation integrated by matching SS3 to recover fixed population weights. Original female maturity vector retained."),
   assume("biology","reporting_caution","Public control fecundity option2 with coefficients1,0 and First_Mature_Age9.492 reads as9; SS3 reproductive output differs from mature biomass. Report calls B2024 female biomass in tonnes. Final joint posterior output unavailable to resolve this; do not silently equate reproductive output with mature biomass."),
-  assume("source","estimate_convention","Official advice uses posterior medians and 90% credible intervals. Reported January2024 SSB retained as projection-boundary context; historical posterior N/F/recruitment/SSB draws or numerical trajectories not publicly recovered.")
+  assume("source","estimate_convention","Posterior medians and 90% credible intervals. Historical coastwide SSB and age-0 recruitment from Figures F.30 and F.31, with two medians from p. 226. January 2024 boundary SSB from Table F.5. No historical N/F surfaces or joint posterior draws recovered.")
 ))
 stock <- pacific_database_row("stocks",stock_id="dfo_pop_bc",authority="DFO",authority_stock_id="Coastwide Pacific ocean perch",
   scientific_name="Sebastes alutus",common_name="British Columbia Pacific ocean perch",area="5ABC; 3CD; 5DE",
@@ -94,5 +95,5 @@ assessment <- pacific_database_row("assessments",assessment_id=id,stock_id=stock
   model_family="Stock Synthesis",model_version="R21v3 / 21.01, SS3.30.20",is_current=TRUE,is_applied=TRUE,
   assessment_url=report,framework_url=report,data_url=native,model_url=native,
   repository_url="https://github.com/pbs-software/pbs-synth",assumptions_status="partial",inputs_status="partial",outputs_status="partial",
-  notes="Detailed 2023 production assessment published 2025. Original three-area/sex observations and fixed biology recovered; native age-error matrices retained in cache but not fully transcribed. Posterior annual N/F/R/SSB unavailable numerically; reported 2024 boundary SSB and estimated sex-specific M retained with native 90% limits. Source biomass/reproductive-output definition unresolved.")
+  notes="Detailed 2023 production assessment published 2025. Original three-area/sex observations and fixed biology recovered; native age-error matrices retained in cache but not fully transcribed. Coastwide SSB and age-0 recruitment digitized from Figures F.30 and F.31 with 90% limits. Recruitment medians overlap in 1972-75. Annual N/F unavailable. Table F.5 supplies 2024 boundary SSB. Source biomass/reproductive-output definition unresolved.")
 append_pacific_case(stock,assessment,assumptions,do.call(rbind,inputs),do.call(rbind,outputs))

@@ -89,7 +89,7 @@ check_bc <- function(k, i, o) {
             all(m$unit == "per year"))
   if (k == 2) {
     ssb <- subset(o, measure == "SSB")
-    coast <- subset(ssb, region == "BC coast")
+    coast <- subset(ssb, region == "BC coast" & year == 2024)
     stopifnot(identical(c(coast$lwr, coast$value, coast$upr), c(44390, 61965, 90825)))
     for (area in c("3CD", "5DE", "5ABC")) {
       path <- file.path(folder, "reporting", paste0("subarea", area, ".csv"))

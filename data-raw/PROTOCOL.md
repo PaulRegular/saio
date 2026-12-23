@@ -136,7 +136,8 @@ After identifying the stock, seek evidence approximately in this order:
 4. official machine-readable assessment tables;
 5. official assessment or framework tables and appendices;
 6. documented reconstruction from authoritative source information;
-7. Charbonneau–Keith extracted values when they are the best available source or a useful cross-check.
+7. legible figures from the official report, when the same quantities cannot be recovered numerically,
+8. Charbonneau–Keith extracted values when they are the best available source or a useful cross-check.
 
 Prefer the original input structure actually consumed by the official model.
 
@@ -395,6 +396,31 @@ Keep raw observations, model inputs, transformed inputs, fitted values, outputs,
 When the native assessment object or input files are found, preserve their provenance and use them as the preferred basis for populating the database. Report tables should generally be used as a cross-check or fallback when native inputs are available.
 
 ------------------------------------------------------------------------
+
+## 2.4 Reading values from published figures
+
+Check for accompanying data, native results, tables, appendices and values in the
+text first. Confirm the production run, panel, series, years, ages, sex, area,
+units and estimate definition. Separate observations from predictions and
+historical estimates from projections. A fitted age distribution cannot supply
+missing survey observations.
+
+1. Cache the report and record its checksum. Cite the page, figure and panel
+   in `source_reference`. Record the calibration, year positions, axis
+   transformations, series identification and rounding in the stock's R code.
+   Prefer plotted vector coordinates, then the original embedded image.
+2. Check the first and last years, peaks and intermediate years independently.
+   Compare with numerical anchors or a second panel where possible. Record
+   precision in source units and explain discrepancies in the review. For an
+   input, check that reading error is small enough to preserve the observation
+   and its scale. Leave indistinguishable points and bounds missing. Never
+   interpolate, infer a zero, or complete a series from another run.
+3. Follow the [source labels](../DATABASE_STRUCTURE.md#source_type) for points
+   and limits. Keep the reported interval level and type. Reading precision
+   belongs in the notes, never in the assessment's uncertainty columns.
+4. Test coverage, anchors, gaps and labels. Update the review register and
+   retain the original numerical values wherever they exist. Record unresolved
+   gaps even when a usable part of the series has been recovered.
 
 # 3. Identify the official assessment and inventory the model
 

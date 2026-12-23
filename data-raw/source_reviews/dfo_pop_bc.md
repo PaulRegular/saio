@@ -2,7 +2,10 @@
 
 ## Production source
 
-**Source coverage (2026-10-17): partial.** A complete matching historical population series has not been recovered. A subsequent search found regional biomass draws for 3CD and 5DE, but not the matching 5ABC series (see the follow-up below). The source record remains in the database.
+**Source coverage for `dfo_pop_bc_2023` (2026-12-23) remains partial.**
+The report provides historical coastwide spawning biomass and recruitment
+in figures. Annual numbers and fishing mortality at age and a complete set
+of regional posterior draws remain unavailable.
 
 The detailed 2023 assessment was published as
 [Research Document 2025/004](https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41282565.pdf).
@@ -60,19 +63,50 @@ Table F.5 reports January 2024 female spawning biomass 61,965 t with 90%
 limits 44,390–90,825 t. Native subarea CSV medians and limits are retained
 separately; marginal component medians/limits are not summed into coastwide
 quantiles. January 2024 is a projection boundary, not historical 2023.
-Historical posterior N/F/recruitment/SSB trajectories were not recovered
-numerically; figures and initial-state evaluation output do not fill that gap.
 
 A definition issue needs confirmation from final native posterior files or
 the assessment authors. The public R21v3 control specifies fecundity option 2
 with coefficients 1/0 and first mature age 9.49256964. Matching SS3 reads the
-latter as integer 9 and calculates reproductive output separately from mature
-biomass. Its code explicitly stores both `SSB_yr` and `SSB_B_yr`. The public
-reporting code also handles `SpawnBio`, while the paper tables label B in
-tonnes. Without the final posterior extraction, do not silently equate those
-quantities or "repair" the official assessment. Published values are retained as reported; the native spawning-output definition remains unresolved.
+latter as integer 9. In `framework/SS_biofxn.tpl`, option 2 uses length
+raised to the power zero, multiplied by one. In the fixed evaluation,
+`echoinput.sso` shows zero reproductive weight through age 8 and the
+female maturity proportions from age 9 onward. The native report code
+(`framework/SS_write_report.tpl`) distinguishes `SpawnBio` (`SSB_yr`) from
+`mature_bio` (`SSB_B_yr`). The public reporting code also handles
+`SpawnBio`, while the paper tables label B in tonnes. SAIO preserves
+the published labels. The exact posterior series used for those figures
+remains unresolved.
 
-## Available historical outputs
+## Historical coastwide outputs
+
+The [figure reader](../scripts/dfo_pop_bc/bc_pop_historical_outputs.R)
+uses the upper panels of Figures F.30 and F.31 (printed pp. 234–235,
+PDF pp. 241–242). Both show the coastwide base run. The historical series are
+female spawning biomass in tonnes for 1935–2023 and age-0 recruitment in
+thousands of fish for 1935–2023 except 1972–1975. Overlapping box edges
+obscure the recruitment medians in those four years. No values were
+interpolated. Figure 5 identifies 2015–2023 as the late recruitment period.
+The red forecast boxes are excluded. The lower panel of Figure F.30 shows
+exploitation rates, which cannot supply annual instantaneous F at age.
+
+The reader verifies the PDF checksum and reads both embedded 3,200 × 2,400
+pixel images at native resolution. It calibrates years and values from
+the axis ticks and measures the median bar and the ends of the whiskers
+(5th and 95th percentiles). A pixel corresponds to about 103 t or 285,000
+fish. Values are rounded to 100 t or 100,000 fish. The stroke width and
+pixel resolution limit precision, especially for small cohorts. These
+limits on reading the graph are separate from posterior uncertainty.
+
+The 1935 spawning biomass median (106,053 t) and 1952 recruitment median
+(401 million fish) come from the text on printed p. 226. The intervals
+for these two estimates come from the figures. Table F.5 separately
+reports 106,054 t at unfished equilibrium. The figure reader checks the
+two text medians and the 2024 Table F.5 biomass median and limits within
+about two pixels before omitting the 2024 box. The [source test](../tests/test_bc_pop_source.R)
+also checks selected historical medians against the coastwide panels of
+Figures 5 and 6 (printed pp. 20–21).
+
+### Search for numerical trajectories
 
 Rechecked the complete, non-truncated repository inventory at the same
 `16f1d4368ad7d3e854219ca1c2d9d6353252c861` revision: 1,447 entries and 196
@@ -93,14 +127,9 @@ branch/release responses and supporting files are cached in
 `source_cache/dfo_pop_bc/dfo_pop_bc_2023/output_search/`, with URLs, revisions, retrieval dates
 and checksums in the existing manifest.
 
-The available constant sex-specific M, 2024 boundary biomass and terminal
-subarea/reference-point summaries cannot support the intended historical
-comparison. Recovering new fitted states from an unverified rerun, mixing
-older assessments or treating graph coordinates as exact tables would not
-resolve that gap. Reopening this case needs matching numerical historical
-outputs from the assessment authors or a public release, plus confirmation of
-the native spawning-output definition. No claim is made that the authors do
-not hold those outputs. No correspondence was sent.
+If matching posterior summaries become available, use them to check and
+replace the approximate figure readings. The native spawning-output
+definition still needs confirmation. No correspondence was sent.
 
 ### Regional biomass coverage
 
@@ -112,10 +141,6 @@ output beyond the original production-directory search. The 5ABC object,
 however, contains 1,000 draws for 1940–2017, despite metadata naming the newer
 assessment. It must not be combined with the other areas as the 2023 result.
 
-Thus the earlier finding of no numerical historical population outputs was
-too broad. Partial regional biomass is available; a complete matching
-coastwide comparison remains blocked. N/F/recruitment, the native biomass
-definition and joint area-pooling conventions remain unresolved. The files,
-processing code and revisions are cached with the
-[BC petrale preflight](dfo_petrale_bc.md); no canonical outputs or fitted model
-have been changed in this follow-up.
+The files, processing code and revisions are cached with the
+[BC petrale preflight](dfo_petrale_bc.md). The coastwide estimates above
+come directly from the report and require no pooling of regional draws.

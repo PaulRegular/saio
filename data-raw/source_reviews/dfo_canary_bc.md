@@ -94,11 +94,33 @@ limits. The known constant M parameter is expanded over its modeled age/year
 grid by sex; its repeated values and limits are not independent annual
 estimates. January 2023 is the boundary after 2022 catches.
 
-No numerical official N-at-age, F-at-age or annual recruitment series was
-recovered. Their report figures are not invented as precise output tables.
-The full SSB posterior and numeric ageing-error definition transcription remain
-missing. All completeness fields remain **partial**; the current detailed
-record and its applied-production status are distinct from those fields.
+### Recruitment from the base-run figure
+
+The public posterior file contains biomass but lacks annual recruitment.
+For 1935–2022 the database records the posterior median and equal-tail 90%
+credible limits of age-0 recruits of both sexes in thousands of fish.
+These are **digitized** estimates from the top panel of Figure F.26 (printed
+p. 244). Figure 5 (p. 20) identifies the boxplot quantiles. The equations
+define recruitment at age 0 (p. 192). The age-1 caption in the sensitivity
+comparison (Figure F.35) conflicts with both base-run figures. The series
+ends with the final data year because 2023 is the first SS3 forecast (p. 205).
+
+`bc_canary_recruitment.R` reads the 3200 × 2400 image embedded in the
+checksum-verified report. The 1940 and 2020 ticks locate the years. The
+vertical scale is linear, with 619 pixels per 5,000 thousand fish. The code
+reads each median line and the two whisker tips, allowing for stroke width.
+One pixel corresponds to about 8,100 fish. Estimates are rounded to the
+nearest 10,000 fish. The credible limits describe posterior uncertainty.
+They do not measure digitization error.
+
+All 264 readings agreed with a separate extraction from the lower-resolution
+Figure 5 to within one Figure 5 pixel (about 14,850 fish). The four highest
+medians occur in 2010, 2003, 2014 and 2006, as reported on p. 234.
+The two figures depict the same output, so this checks calibration and
+alignment only. No annual numerical table or recruitment draws were found.
+
+N-at-age, F-at-age, the full SSB posterior and numeric ageing-error definition
+transcription remain missing. All completeness fields remain **partial**.
 
 ## Cache and validation
 
@@ -112,4 +134,5 @@ Routine fitting reads canonical records and never invokes either script.
 
 Source tests check fleet and survey coverage, composition normalization, sex
 dimensions, timing, units, the effective maturity cutoff, provisional catches,
-subset/published uncertainty and absence of fabricated population outputs.
+subset/published uncertainty, digitized recruitment and remaining gaps in
+population outputs.

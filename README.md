@@ -108,6 +108,7 @@ Pass `database_dir` to `read_database()` or `list_assessments()` if you stored t
 - **Keep the source dimensions.** Fleets, surveys, sexes, regions and seasons may represent separate observations or populations. A terminal age can represent a plus group; check `age_group` and the notes. `sampling_time` records the within-year fraction where known, with approximations identified in the notes.
 - **Treat missing values as missing.** A blank value is not zero. Blank years or ages can also indicate a time-invariant or aggregate quantity. The `year_basis` field identifies calendar-year, model-year or cohort indexing for inputs.
 - **Check output definitions and uncertainty.** Recruitment age, spawning time, sex convention and the age range used for mean F can differ among assessments. `se` is a standard error; its scale is documented in the notes. `lwr` and `upr` retain available interval limits, with their level and construction described where known. Missing uncertainty has not been filled in.
+- **Identify values read from graphs.** `source_type == "digitized"` means the point estimate was read from a figure. If only the interval limits were read from the graph, `notes` identifies those fields. The limits describe assessment uncertainty. The precision of a graph reading is documented separately.
 
 Use `source_reference`, `source_type`, `transformation` and `notes` to trace a record to its source and understand any reconstruction. Detailed column definitions are in the [data dictionary](DATABASE_STRUCTURE.md).
 

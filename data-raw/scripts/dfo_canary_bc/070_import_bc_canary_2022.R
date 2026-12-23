@@ -1,6 +1,8 @@
 source("data-raw/scripts/shared/pacific_tables.R")
 source("data-raw/scripts/shared/pacific_sources.R")
 source("data-raw/scripts/shared/pacific_ss.R")
+source("data-raw/scripts/shared/pacific_figure.R")
+source("data-raw/scripts/dfo_canary_bc/bc_canary_recruitment.R")
 
 id <- "dfo_canary_bc_2022"
 stock_id <- "dfo_canary_bc"
@@ -10,19 +12,20 @@ base <- paste0("https://raw.githubusercontent.com/pbs-software/pbs-synth/", revi
 native <- sub("raw.githubusercontent.com", "github.com", base, fixed = TRUE)
 native <- sub(paste0("/", revision, "/"), paste0("/tree/", revision, "/"), native, fixed = TRUE)
 report <- "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41218875.pdf"
-cache <- file.path("source_cache/dfo_canary_bc/supporting_sources")
-cache_pacific_source(stock_id, report, "research_2023_070.pdf")
-cache_pacific_source(stock_id, "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41097312.pdf",
+collection <- file.path(stock_id, "supporting_sources")
+cache <- file.path("source_cache", collection)
+report_file <- cache_pacific_source(collection, report, "research_2023_070.pdf")
+cache_pacific_source(collection, "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41097312.pdf",
                      "advice_2023_002.pdf")
 for (file in c("data.24.01.ss", "control.24.01.ss", "starter.ss", "forecast.ss")) {
-  cache_pacific_source(stock_id, paste0(base, file), paste0("native/", file), revision)
+  cache_pacific_source(collection, paste0(base, file), paste0("native/", file), revision)
 }
 posterior_revision <- "7f1c59b8cc3895a3477204ac16da6cf15e2466c6"
 posterior_url <- paste0("https://raw.githubusercontent.com/pbs-assess/gftrends/",
                         posterior_revision, "/data-raw/canary-bc-mcmc.rds")
-posterior_file <- cache_pacific_source(stock_id, posterior_url,
+posterior_file <- cache_pacific_source(collection, posterior_url,
   "posterior/canary-bc-mcmc.rds", posterior_revision)
-cache_pacific_source(stock_id, paste0("https://raw.githubusercontent.com/pbs-assess/gftrends/",
+cache_pacific_source(collection, paste0("https://raw.githubusercontent.com/pbs-assess/gftrends/",
   posterior_revision, "/data-raw/process-raw-data.R"), "posterior/process-raw-data.R", posterior_revision)
 
 dat <- r4ss::SS_readdat(file.path(cache, "native/data.24.01.ss"), verbose = FALSE)
@@ -104,6 +107,7 @@ outputs <- list(output("biomass", "SSB", ssb[, 2], "t", as.integer(rownames(ssb)
     notes = "Research Document Table 2: official full-posterior median B2023 and 90% credible limits (5%-95%). Kept separate from the public subset summaries."),
   output("biomass", "Bmsy", 3580, "t", 2023, lwr = 2149, upr = 5964,
     notes = "Research Document Table 2: official posterior median and 90% credible limits (5%-95%). Assessment reference value, not a time-varying BMSY series."))
+outputs[[length(outputs) + 1L]] <- bc_canary_recruitment(report_file)
 for (sex in c("female", "male")) {
   m <- if (sex == "female") c(.09329, .08094, .1063) else c(.06543, .05471, .07748)
   outputs[[length(outputs) + 1L]] <- output("mortality", "natural_mortality_at_age",
@@ -136,7 +140,7 @@ assumptions <- list(
   assume("biology", "maturity", "Original female maturity-option3 vector retained. First_Mature_Age=10.6 is read as age10 by executable, removing spawning contributions below10 despite positive supplied maturity at4-9. Effective maturity-fecundity weights retained separately."),
   assume("biology", "spawning_time", "January 1 (month1, fraction0); female mature biomass in tonnes. Fecundity option1, alpha1, beta0. Population beginning-year weights distinct from midyear catch weights."),
   assume("index", "cpue", "Standardized bottom-trawl relative biomass CPUE, 1996-2021, month6 (5/12); lognormal, added process CV .178. Aggregate-only series without a matching independent age composition.", survey = "TRAWL_CPUE"),
-  assume("source", "estimate_convention", "Official advice uses 2000 posterior draws, medians and 90% equal-tail intervals. gftrends publicly retains 500 randomly sampled joint SSB/BMSY trajectories; derived 95% limits are labelled separately. Annual N/F/recruitment numerical outputs not recovered."),
+  assume("source", "estimate_convention", "Official advice uses 2000 posterior draws, medians and 90% equal-tail intervals. gftrends publicly retains 500 randomly sampled joint SSB/BMSY trajectories; derived 95% limits are labelled separately. Annual age-0 recruitment medians and 90% credible limits digitized from Figure F.26. N and F at age remain unavailable."),
   assume("source", "missing_material", "Joint posterior N/F/recruitment and exact full SSB posterior absent publicly. Native ageing-error definition vectors remain in pinned files but are not transcribed into numerical canonical rows; inputs_status remains partial.")
 )
 for (survey in dat$fleetnames[3:8]) {
@@ -162,5 +166,5 @@ assessment <- pacific_database_row("assessments", assessment_id = id, stock_id =
   assessment_url = report, framework_url = report, data_url = native, model_url = native,
   repository_url = "https://github.com/pbs-software/pbs-synth",
   inputs_status = "partial", outputs_status = "partial", assumptions_status = "partial",
-  notes = "Official detailed 2022 assessment published 2023. Native fleet/sex observations, fixed biology, source configuration and 500-draw annual female SSB subset recovered; source-estimated constant M has native 90% intervals. Posterior N/F/recruitment and full ageing-error transcription missing. Newest detailed assessment located; no output used as an observation.")
+  notes = "Official detailed 2022 assessment published 2023. Native fleet/sex observations, fixed biology, source configuration and 500-draw annual female SSB subset recovered; source-estimated constant M has native 90% intervals. Age-0 recruitment digitized from Figure F.26 for 1935-2022. Joint posterior draws and full ageing-error transcription missing. Newest detailed assessment located; no output used as an observation.")
 append_pacific_case(stock, assessment, do.call(rbind, assumptions), do.call(rbind, inputs), do.call(rbind, outputs))
