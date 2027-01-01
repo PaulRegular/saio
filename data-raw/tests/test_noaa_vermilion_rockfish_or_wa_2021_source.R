@@ -26,6 +26,8 @@ stock_id <- "noaa_vermilion_rockfish_or_wa"
 stocks <- read_table("database/stocks.csv")
 assessments <- read_table("database/assessments.csv")
 inputs <- read_assessment_rows("database/inputs.csv", ids)
+# This test checks the original import. See test_us_archived_inputs.R for the subsequent native records.
+inputs <- inputs[!startsWith(as.character(inputs$source_reference), "PFMC SS3 ageing key. "), , drop = FALSE]
 outputs <- read_assessment_rows("database/outputs.csv", ids)
 assumptions_all <- read_table("database/assumptions.csv")
 assumptions <- assumptions_all[assumptions_all$assessment_id %in% ids, , drop = FALSE]
@@ -49,7 +51,7 @@ one_output <- function(id, measure, year, age = NA_integer_, sex = NA_character_
 or_id <- ids[1L]
 wa_id <- ids[2L]
 candidate_rows <- candidates[candidates$candidate_id %in% c("NOAA:15338", "NOAA:15339"), , drop = FALSE]
-inventory_row <- inventory[inventory$unit_key == paste0("candidate:", stock_id), , drop = FALSE]
+inventory_row <- inventory[inventory$unit_key == paste0("stock:", stock_id), , drop = FALSE]
 or_inputs <- inputs[inputs$assessment_id == or_id, , drop = FALSE]
 wa_inputs <- inputs[inputs$assessment_id == wa_id, , drop = FALSE]
 or_outputs <- outputs[outputs$assessment_id == or_id, , drop = FALSE]
@@ -140,4 +142,3 @@ stopifnot(
 )
 
 cat("NOAA Vermilion rockfish OR/WA source import checks passed.\n")
-

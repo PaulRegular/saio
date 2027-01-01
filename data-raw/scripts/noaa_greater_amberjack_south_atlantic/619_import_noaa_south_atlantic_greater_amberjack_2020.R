@@ -305,7 +305,7 @@ assumptions <- do.call(rbind, list(
   assumption("assessment", "run_identity", "SEDAR 59 final South Atlantic greater amberjack assessment; data through 2017.",
     "SEDAR 59 final SAR, report summary and Table 1"),
   assumption("model", "model_family", "Beaufort Assessment Model (BAM)",
-    "SEDAR 59 final SAR, Section 2.2", "No native fitted BAM object was located in the reviewed public sources."),
+    "SEDAR 59 final SAR, Section 2.2", "The bamExtras SEDAR 59 artifact matches the printed N, F and spawning histories. See shared/us_archived_inputs.md."),
   assumption("population", "years_ages_and_sexes", "1980-2017 fitted data; ages 1-10+; both-sex abundance and female spawning biomass.",
     "SEDAR 59 final SAR, Sections 2.2.6-2.2.7 and Tables 1, 6-8", "Age 10 is the accumulation plus group."),
   assumption("catch", "fleet_structure", "Commercial and general recreational landings and discards.",
@@ -315,7 +315,7 @@ assumptions <- do.call(rbind, list(
   assumption("composition", "commercial_age_bins", "Weighted commercial handline age compositions are available for 1998-2004 and 2007-2017 in source bins 1-15.",
     "SEDAR59-WP05, Table 3", "The model uses ages 1-10+; the canonical inputs retain the published 1-15 bins. 2016 and 2017 did not meet stated minimum sample-size thresholds, but the report describes their inclusion as a sensitivity; the table values are preserved as published."),
   assumption("composition", "recreational_age_bins", "Weighted recreational age compositions are plotted but not tabulated.",
-    "SEDAR59-WP11, Figures 3-4; SEDAR 59 final SAR, Figure 3", "Numeric values are not imported or digitized."),
+    "SEDAR59-WP11, Figures 3-4; SEDAR 59 final SAR, Figure 3", "The separate BAM supplement reads observed recreational ages from the matching model file."),
   assumption("index", "abundance_series", "Headboat 1980-2017, commercial handline 1993-2017, and SERFS video 2011-2017 annual relative indices with CVs.",
     "SEDAR 59 final SAR, Table 4", "The annual table does not specify a single within-year observation fraction."),
   assumption("biology", "weight_maturity_sex_ratio", "Mid-year whole weight, female maturity and female fraction by age are fixed inputs.",
@@ -350,8 +350,8 @@ assessment <- pacific_database_row("assessments", assessment_id = assessment_id,
   assumptions_status = "partial", inputs_status = "partial", outputs_status = "partial",
   notes = paste("Latest completed detailed assessment located for NOAA:10208.",
     "Tables 1-4 and WP05 commercial compositions, plus Tables 6-8 and 11, are captured.",
-    "Recreational age-composition vectors and age-specific discards remain unavailable;",
-    "no model object or tabulated output uncertainty was found."))
+    "The separate BAM supplement adds recreational age vectors.",
+    "Age-specific discards and tabulated output uncertainty remain incomplete."))
 
 existing_stocks <- read.csv(file.path(root, "database", "stocks.csv"),
   stringsAsFactors = FALSE, na.strings = c("", "NA"), check.names = FALSE)

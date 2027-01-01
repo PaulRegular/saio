@@ -61,7 +61,7 @@ stopifnot(
   assessment$inputs_status == "partial",
   assessment$outputs_status == "partial",
   nrow(assumptions) == 13L,
-  nrow(inputs) == 4724L,
+  nrow(inputs) == 4762L,
   nrow(outputs) == 2938L,
   nrow(age_comps) == 936L,
   nrow(length_comps) == 2852L,
@@ -69,7 +69,7 @@ stopifnot(
   all(age_comps$unit == "proportion"),
   all(length_comps$unit == "proportion"),
   all(age_comps$age[age_comps$age == "12"] == "12"),
-  all(grepl("sample_size is left blank", length_comps$notes[is.na(length_comps$sample_size)], fixed = TRUE)),
+  all(age_comps$sample_size > 0), all(length_comps$sample_size > 0),
   nrow(age_error) == 144L,
   setequal(unique(age_error$age), as.character(1:12)),
   setequal(unique(age_error$age_error), as.character(1:12)),
@@ -88,11 +88,41 @@ stopifnot(
   candidate$match_status == "matched",
   candidate$eligibility == "eligible",
   candidate$import_status == "partial",
-  nrow(manifest) == 9L,
+  nrow(manifest) == 10L,
   !anyDuplicated(manifest$file),
   all(grepl("^[[:xdigit:]]{64}$", manifest$sha256)),
   all(!is.na(inputs$source_reference) & nzchar(inputs$source_reference)),
   all(!is.na(outputs$source_reference) & nzchar(outputs$source_reference))
 )
 
+source("data-raw/scripts/noaa_vermilion_snapper_south_atlantic/sedar55_counts.R", local = TRUE)
+checked <- function(name) {
+  path <- file.path("source_cache", stock_id, assessment_id, name)
+  row <- manifest[manifest$file == name, ]
+  stopifnot(nrow(row) == 1L, file.size(path) == row$bytes,
+    digest::digest(readBin(path, "raw", file.size(path)), algo = "sha256",
+      serialize = FALSE) == tolower(row$sha256))
+  path
+}
+model <- dget(checked("VermilionSnapper.rdat"))
+blocks <- sedar55_counts(model, checked("dat_VermilionSnapper.RData"))
+counts <- inputs[inputs$measure == "composition_sample_count", ]
+comp <- rbind(age_comps, length_comps)
+stopifnot(nrow(counts) == 140L, !anyDuplicated(counts$observation_id),
+  setequal(counts$observation_id, comp$observation_id),
+  sum(grepl("Excluded from the likelihood", comp$notes)) == 1748L,
+  sum(grepl("imputed the 1992 trip", comp$notes)) == 12L)
+for (key in names(blocks)) {
+  block <- blocks[[key]]
+  M <- model$comp.mats[[key]]
+  ids <- paste0(key, "_", block$years)
+  idx <- match(ids, counts$observation_id)
+  stopifnot(all(counts$value[idx] == block$fish), all(counts$year[idx] == block$years))
+  obs <- comp[comp$observation_id %in% ids, ]
+  i <- match(obs$observation_id, ids)
+  j <- match(if (startsWith(key, "a")) obs$age else obs$length_bin, colnames(M))
+  stopifnot(nrow(obs) == length(M), !anyDuplicated(cbind(i, j), MARGIN = 1L),
+    all(obs$year == block$years[i]), all(obs$sample_size == block$trips[i]),
+    all(obs$value == M[cbind(i, j)]))
+}
 cat("NOAA South Atlantic vermilion snapper SEDAR 55 inputs, outputs, units, and provenance passed.\n")

@@ -15,7 +15,10 @@ candidates <- read_csv("database/candidates.csv")
 s <- stocks[stocks$stock_id == stock_id, , drop = FALSE]
 a <- assessments[assessments$assessment_id == assessment_id, , drop = FALSE]
 i <- inputs[inputs$assessment_id == assessment_id, , drop = FALSE]
+# This test checks the original import. See test_us_archived_inputs.R for the subsequent native records.
+i <- i[!startsWith(as.character(i$source_reference), "https://github.com/nikolaifish/bamExtras/blob/c3e80505343e8f8bc1881d23afb68db54aed362c/data/"), , drop = FALSE]
 o <- outputs[outputs$assessment_id == assessment_id, , drop = FALSE]
+o <- o[!startsWith(as.character(o$source_reference), "https://github.com/nikolaifish/bamExtras/blob/c3e80505343e8f8bc1881d23afb68db54aed362c/data/"), , drop = FALSE]
 h <- assumptions[assumptions$assessment_id == assessment_id, , drop = FALSE]
 c <- candidates[candidates$candidate_id == candidate_id, , drop = FALSE]
 

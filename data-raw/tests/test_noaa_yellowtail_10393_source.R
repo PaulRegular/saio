@@ -25,6 +25,8 @@ stopifnot(nrow(stock)==1L,stock$authority=="NOAA-NWFSC",
   event$model_url=="https://www.pcouncil.org/documents/yellowtail-rockfish-2025-model-files-zip-file/",
   event$inputs_status=="partial",event$outputs_status=="partial")
 inputs <- read_assessment_rows("database/inputs.csv",assessment_id)
+# This test checks the original import. See test_us_archived_inputs.R for the subsequent native records.
+inputs <- inputs[!startsWith(as.character(inputs$source_reference), "PFMC SS3 ageing key. "), , drop = FALSE]
 stopifnot(nrow(inputs)==35293L,
   sum(inputs$measure=="catch_biomass")==408L,
   sum(inputs$measure=="catch_se")==408L,
@@ -87,7 +89,7 @@ candidate <- read.csv("database/candidates.csv",stringsAsFactors=FALSE,
   na.strings=c("","NA"),check.names=FALSE)
 candidate <- candidate[candidate$candidate_id=="NOAA:10393",]
 inventory <- candidate_units()
-inventory <- inventory[inventory$unit_key=="candidate:noaa_stocksmart_10393",]
+inventory <- inventory[inventory$unit_key=="stock:noaa_yellowtail_rockfish_north",]
 stopifnot(
   nrow(candidate)==1L,
   candidate$match_status=="matched",

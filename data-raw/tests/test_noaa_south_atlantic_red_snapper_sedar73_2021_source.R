@@ -15,6 +15,8 @@ read_assessment_rows <- function(path, assessment_id) {
 assessments <- read.csv("database/assessments.csv", stringsAsFactors = FALSE,
   na.strings = c("", "NA"), check.names = FALSE)
 inputs <- read_assessment_rows("database/inputs.csv", assessment_id)
+# This test checks the original import. See test_us_archived_inputs.R for the subsequent native records.
+inputs <- inputs[!startsWith(as.character(inputs$source_reference), "https://github.com/nikolaifish/bamExtras/blob/c3e80505343e8f8bc1881d23afb68db54aed362c/data/"), , drop = FALSE]
 outputs <- read_assessment_rows("database/outputs.csv", assessment_id)
 assumptions <- read_assessment_rows("database/assumptions.csv", assessment_id)
 assessment <- assessments[assessments$assessment_id == assessment_id, , drop = FALSE]

@@ -157,6 +157,8 @@ for (spec in index_specs) {
     notes = "Source-reported coefficient of variation for the matching aggregate relative index.")
 }
 
+source("data-raw/scripts/noaa_vermilion_snapper_south_atlantic/sedar55_counts.R", local = TRUE)
+counts <- sedar55_counts(model, verify_source("dat_VermilionSnapper.RData"))
 composition_mats <- model$comp.mats
 for (name in names(composition_mats)) {
   if (!endsWith(name, ".ob")) next
@@ -171,12 +173,9 @@ for (name in names(composition_mats)) {
   ts_rows <- match(comp_years, years)
   if (anyNA(ts_rows)) stop("Composition years do not match t.series: ", name, call. = FALSE)
   ts_prefix <- paste(family, code, sep = ".")
-  raw_count <- as.numeric(model$t.series[[paste0(ts_prefix, ".nfish")]][ts_rows])
-  effective_n <- as.numeric(model$t.series[[paste0(ts_prefix, ".neff")]][ts_rows])
-  if (length(raw_count) != nrow(mat)) raw_count <- rep(NA_real_, nrow(mat))
-  if (length(effective_n) != nrow(mat)) effective_n <- rep(NA_real_, nrow(mat))
-  raw_count[!is.finite(raw_count) | raw_count <= 0 | raw_count == -99999] <- NA_real_
-  effective_n[!is.finite(effective_n) | effective_n <= 0 | effective_n == -99999 | effective_n == -49999] <- NA_real_
+  block <- counts[[name]]
+  raw_count <- block$fish
+  supplied_n <- block$trips
   observation_id <- paste0(name, "_", comp_years)
   is_age <- family == "acomp"
   is_survey <- code == "sTV" || code == "sFT"
@@ -192,30 +191,32 @@ for (name in names(composition_mats)) {
   if (anyNA(bins)) stop("Could not parse composition bins in ", name, call. = FALSE)
   values <- as.vector(t(mat))
   if (any(values < 0 | values > 1)) stop("Composition proportions fall outside [0,1]: ", name, call. = FALSE)
-  bin_notes <- if (is_age)
-    "Model-ready age composition; age 12 is the 12+ group. sample_size is the effective sample size used by the assessment; raw aged-fish counts are recorded separately when present." else
-    "Model-ready length composition; numeric bins are retained as supplied in millimetres. sample_size is the effective sample size used by the assessment when reported."
-  missing_sample <- is.na(rep(effective_n, each = ncol(mat)))
-  if (any(missing_sample)) bin_notes <- paste(bin_notes,
-    "sample_size is left blank because a positive effective sample size is not reported for this composition.")
+  info <- if (is_age) "Age 12 is the plus group." else "Length bin midpoints are in mm."
+  if (block$excluded) info <- paste(info,
+    "Excluded from the likelihood by the 99999 trip threshold in dat lines 663 and 666.")
+  bin_notes <- rep(paste(info, "sample_size is supplied trips. Fish counts are separate."), nrow(mat))
+  if (name == "acomp.cHL.ob") bin_notes[comp_years == 1992L] <-
+    paste(bin_notes[comp_years == 1992L], "The assessment imputed the 1992 trip count.")
   add_input(type, measure, "proportion_numbers", values, "proportion",
     year = rep(comp_years, each = ncol(mat)), year_basis = "calendar_year",
     age = if (is_age) rep(bins, times = nrow(mat)) else NA_integer_,
     fleet = fleet, survey = survey,
-    sample_size = rep(effective_n, each = ncol(mat)),
+    sample_size = rep(supplied_n, each = ncol(mat)),
     observation_id = rep(observation_id, each = ncol(mat)),
     length_bin = if (is_age) NA_real_ else rep(bins, times = nrow(mat)),
     source_reference = paste0(model_reference, "; comp.mats$", name,
-      "; model-ready fitted input; source papers SEDAR55-WP06 and WP09"),
-    notes = bin_notes)
+      ". Trip and fish counts from ", block$reference),
+    notes = rep(bin_notes, each = ncol(mat)))
   if (any(!is.na(raw_count))) {
     count_keep <- !is.na(raw_count)
     add_input("biology", "composition_sample_count", "numbers", raw_count[count_keep],
       "fish", year = comp_years[count_keep], year_basis = "calendar_year",
       fleet = fleet, survey = survey, observation_id = observation_id[count_keep],
-      source_reference = paste0(model_reference, "; t.series$", ts_prefix,
-        ".nfish"),
-      notes = "Raw number of fish represented by the composition; kept separate from the model effective sample size stored on composition rows.")
+      source_reference = if (block$excluded) block$reference else
+        paste0(model_reference, "; t.series$", ts_prefix, ".nfish"),
+      notes = if (block$excluded) "Fish sampled for length. Excluded by the 99999 trip threshold." else
+        "Raw fish count, recorded separately from the supplied trip count.")
+    if (block$excluded) input_rows[[length(input_rows)]]$source_type <- "native_model"
   }
 }
 
@@ -333,7 +334,7 @@ assumptions <- do.call(rbind, list(
     "Commercial landings are 1000 lb whole weight; recreational landings and all discard series are 1000 fish. Discard mortality is applied after the reported live-and-dead release series."),
   assumption("composition", "age_length_compositions", "Observed age compositions for commercial handline, recreational headboat, general recreational, and SERFS trap/video; length compositions retained for the supplied fleets and survey.",
     paste0(model_reference, "; comp.mats; SEDAR55-WP06 and WP09"),
-    "The working-paper addenda show final compositions as figures; exact model-ready values are available in the pinned BAM artifact. Effective sample sizes are retained in sample_size; raw fish counts are separate when available. Some length-composition sample sizes are absent from the artifact and remain blank."),
+    "sample_size records trips from dat_VermilionSnapper.RData. Fish counts are separate. Commercial other and Florida snapper trap lengths did not reach the 99999 trip threshold. The model imputed commercial handline age trips for 1992."),
   assumption("index", "abundance_series", "Five aggregate relative indices with source CVs: commercial handline, headboat, general recreational, SERFS CVID, and MARMAP Florida snapper trap.",
     paste(report_reference, "Table 3; SEDAR55-WP02 and WP07"),
     "The SERFS survey also has an age composition, but no age-specific abundance index is reported. Within-year index timing is not specified as a single annual fraction."),
@@ -380,7 +381,7 @@ assessment <- pacific_database_row("assessments", assessment_id = assessment_id,
   assumptions_status = "partial", inputs_status = "partial", outputs_status = "partial",
   notes = paste("Latest accepted full assessment located for this current stock unit; fitted data end in 2016 and estimates extend through 2017.",
     "A later interim analysis did not replace SEDAR 55 for advice; a future update was scheduled after this assessment.",
-    "The pinned machine-readable artifact supplies the final model-ready compositions and point estimates, but not the original code, some composition sample sizes, or output uncertainty."))
+    "The pinned model and input data supply compositions, sample counts and point estimates. Age-specific output uncertainty remains unavailable."))
 
 existing_stocks <- read.csv(file.path(root, "database/stocks.csv"),
   stringsAsFactors = FALSE, na.strings = c("", "NA"), check.names = FALSE)

@@ -33,6 +33,8 @@ stopifnot(benchmark$assessment_year == 2023L,
     projection$outputs_status, projection$assumptions_status) == "partial"))
 
 i <- inputs[inputs$assessment_id == assessment_id, ]
+# This test checks the original import. See test_us_archived_inputs.R for the subsequent native records.
+i <- i[!startsWith(as.character(i$source_reference), "PFMC SS3 ageing key. "), , drop = FALSE]
 ip <- inputs[inputs$assessment_id == projection_id, ]
 stopifnot(nrow(i) == 25334L, nrow(ip) == 8L,
   sum(i$measure == "catch_biomass") == 274L,
@@ -128,7 +130,7 @@ candidate <- read.csv("database/candidates.csv", stringsAsFactors = FALSE,
   na.strings = c("", "NA"), check.names = FALSE)
 candidate <- candidate[candidate$candidate_id == "NOAA:10011", ]
 inventory <- candidate_units()
-inventory <- inventory[inventory$unit_key == "candidate:noaa_stocksmart_10011", ]
+inventory <- inventory[inventory$unit_key == "stock:noaa_petrale_sole_pacific_coast", ]
 stopifnot(
   nrow(candidate) == 1L,
   candidate$import_status == "partial",

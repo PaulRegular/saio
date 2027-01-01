@@ -28,6 +28,8 @@ root <- "."
 assessment_id <- "noaa_pacific_coast_longnose_skate_2019"
 stock_id <- "noaa_pacific_coast_longnose_skate"
 inputs <- read_assessment_rows(file.path(root, "database/inputs.csv"), assessment_id)
+# This test checks the original import. See test_us_archived_inputs.R for the subsequent native records.
+inputs <- inputs[!startsWith(as.character(inputs$source_reference), "PFMC SS3 ageing key. "), , drop = FALSE]
 outputs <- read_assessment_rows(file.path(root, "database/outputs.csv"), assessment_id)
 assumptions <- read_assessment_rows(file.path(root, "database/assumptions.csv"), assessment_id)
 stocks <- read_columns(file.path(root, "database/stocks.csv"), c("stock_id",

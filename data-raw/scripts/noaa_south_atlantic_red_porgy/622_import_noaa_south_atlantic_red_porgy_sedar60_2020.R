@@ -177,7 +177,7 @@ assumptions <- do.call(rbind, list(
   pacific_database_row("assumptions", assessment_id = assessment_id, component = "composition",
     setting = "age_composition_data", value = "Handline, headboat and SERFS chevron trap age compositions were fitted; numeric age proportions are shown in figures rather than tabulated.",
     source_reference = "SEDAR 60 Stock Assessment Report, Tables 12-13 and Figures 4-13",
-    notes = "Table 12 trip counts and Table 13 fish sample counts are imported; composition proportions remain unavailable as machine-readable source rows."),
+    notes = "Table 12 trip counts and Table 13 fish sample counts are imported; the separate BAM supplement reads composition proportions directly from the matching model input."),
   pacific_database_row("assumptions", assessment_id = assessment_id, component = "index",
     setting = "abundance_indices", value = "Aggregate recreational headboat and SERFS chevron trap/video indices were fitted.",
     source_reference = "SEDAR 60 Stock Assessment Report, Table 14",

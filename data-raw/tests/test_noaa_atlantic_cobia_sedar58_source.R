@@ -16,6 +16,8 @@ read_assessment_rows <- function(path, assessment_id) {
 assessment_id <- "noaa_atlantic_cobia_sedar58_2020"
 stock_id <- "noaa_atlantic_cobia"
 inputs <- read_assessment_rows("database/inputs.csv", assessment_id)
+# This test checks the original import. See test_us_archived_inputs.R for the subsequent native records.
+inputs <- inputs[!startsWith(as.character(inputs$source_reference), "https://github.com/nikolaifish/bamExtras/blob/c3e80505343e8f8bc1881d23afb68db54aed362c/data/"), , drop = FALSE]
 outputs <- read_assessment_rows("database/outputs.csv", assessment_id)
 assessments <- read.csv("database/assessments.csv", stringsAsFactors = FALSE,
   check.names = FALSE)
@@ -92,4 +94,3 @@ stopifnot(
 )
 
 cat("NOAA Atlantic cobia SEDAR 58 source records and limitations passed.\n")
-

@@ -12,7 +12,10 @@ read_rows <- function(path, id) {
 stock <- read.csv("database/stocks.csv",na.strings=c("","NA"),check.names=FALSE)
 assessment <- read.csv("database/assessments.csv",na.strings=c("","NA"),check.names=FALSE)
 inputs <- read_rows("database/inputs.csv",assessment_id)
+# This test checks the original import. See test_us_archived_inputs.R for the subsequent native records.
+inputs <- inputs[!startsWith(as.character(inputs$source_reference), "https://github.com/nikolaifish/bamExtras/blob/c3e80505343e8f8bc1881d23afb68db54aed362c/data/"), , drop = FALSE]
 outputs <- read_rows("database/outputs.csv",assessment_id)
+outputs <- outputs[!startsWith(as.character(outputs$source_reference), "https://github.com/nikolaifish/bamExtras/blob/c3e80505343e8f8bc1881d23afb68db54aed362c/data/"), , drop = FALSE]
 assumptions <- read_rows("database/assumptions.csv",assessment_id)
 candidates <- read.csv("database/candidates.csv",na.strings=c("","NA"),check.names=FALSE)
 manifest <- read.csv("data-raw/provenance/noaa_red_grouper_south_atlantic_sedar53_2017/sources.csv",check.names=FALSE)

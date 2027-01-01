@@ -236,7 +236,7 @@ assessment_row <- make_row(assessment_fields, list(
   assessment_url = "https://sedarweb.org/documents/sedar-78-stock-assessment-report-south-atlantic-spanish-mackerel-revised-july-2022/",
   framework_url = "", data_url = "", model_url = "", repository_url = "",
   assumptions_status = "partial", inputs_status = "partial", outputs_status = "partial",
-  notes = "Production assessment completed in 2022 and applied for 2023 catch advice. The fitted period ends in 2020; Tables 9-11 also print selected 2021 interim estimates. The final report provides numerical tables but no native fitted model files were located."
+  notes = "Production assessment completed in 2022 and applied for 2023 catch advice. The fitted period ends in 2020; Tables 9-11 also print selected 2021 interim estimates. The native fit in the BAM supplement agrees with all 825 printed age proportions."
 ))
 
 assumptions <- list(

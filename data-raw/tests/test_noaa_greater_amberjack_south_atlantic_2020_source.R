@@ -23,6 +23,8 @@ stock <- read.csv("database/stocks.csv", stringsAsFactors = FALSE,
 assessment <- read.csv("database/assessments.csv", stringsAsFactors = FALSE,
   na.strings = c("", "NA"), check.names = FALSE)
 inputs <- read_assessment_rows("database/inputs.csv", assessment_id)
+# This test checks the original import. See test_us_archived_inputs.R for the subsequent native records.
+inputs <- inputs[!startsWith(as.character(inputs$source_reference), "https://github.com/nikolaifish/bamExtras/blob/c3e80505343e8f8bc1881d23afb68db54aed362c/data/"), , drop = FALSE]
 outputs <- read_assessment_rows("database/outputs.csv", assessment_id)
 assumptions <- read.csv("database/assumptions.csv", stringsAsFactors = FALSE,
   na.strings = c("", "NA"), check.names = FALSE)
@@ -31,8 +33,8 @@ candidates <- read.csv("database/candidates.csv", stringsAsFactors = FALSE,
   na.strings = c("", "NA"), check.names = FALSE)
 candidate <- candidates[candidates$candidate_id == "NOAA:10208", , drop = FALSE]
 inventory <- candidate_units()
-inventory <- inventory[!is.na(inventory$candidate_unit_id) &
-  inventory$candidate_unit_id == stock_id, , drop = FALSE]
+inventory <- inventory[!is.na(inventory$matched_stock_id) &
+  inventory$matched_stock_id == stock_id, , drop = FALSE]
 manifest <- read.csv("data-raw/provenance/noaa_greater_amberjack_south_atlantic_sedar59_2020/sources.csv",
   stringsAsFactors = FALSE, check.names = FALSE)
 

@@ -13,6 +13,8 @@ read_assessment_rows <- function(table) {
     na.strings = c("", "NA"), check.names = FALSE)
 }
 i <- read_assessment_rows("inputs")
+# This test checks the original import. See test_us_archived_inputs.R for the subsequent native records.
+i <- i[!startsWith(as.character(i$source_reference), "PFMC SS3 ageing key. "), , drop = FALSE]
 o <- read_assessment_rows("outputs")
 stopifnot(nrow(i) == 30072L,
   sum(i$measure == "catch_biomass") == 210L,

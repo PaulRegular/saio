@@ -37,10 +37,15 @@ Tables 6 and 7 after the published unit conversions.
 - Age compositions are captured for commercial handline, headboat, general
   recreational, and SERFS trap/video observations. Length compositions are
   retained for the fleets supplied by the fit object. The age range is 1-12+;
-  age 12 is the plus group. Effective sample sizes are stored on composition
-  rows, with raw fish counts kept separately when available. Some length
-  compositions have no reported positive effective sample size, which remains
-  blank.
+  age 12 is the plus group. The [archived model input](https://github.com/nikolaifish/bamExtras/blob/c3e80505343e8f8bc1881d23afb68db54aed362c/data/dat_VermilionSnapper.RData)
+  agrees with all nine NOAA observed matrices, including 3,788 proportions.
+  The sample_size field gives supplied trips for 140 samples. The model
+  imputed the 1992 commercial handline age trip count. All 140 fish counts
+  are distinct rows. Commercial other lengths (1984-2016) and Florida
+  snapper trap lengths (1983-1987) are below the 99999 trip threshold
+  on lines 663 and 666. NOAA reports missing sizes for those excluded
+  series. Their trips and fish come directly from lines 243-244 and
+  90-91 of the archived input. Estimated effective sizes are excluded.
 - The age-error transition matrix is retained without renormalizing its
   rounded source values. Columns represent true ages and rows represent
   observed ages.
@@ -54,7 +59,7 @@ The fit object supplies N-at-age, biomass-at-age, F-at-age, total abundance,
 age-1 recruitment, total biomass, apical F, and egg-production SSB through
 2017. SSB is reported in 1e12 eggs at mid-year and is not mature biomass in
 tonnes. The output artifact does not provide age-specific standard errors or
-intervals. Some length-composition effective sample sizes, the original model
+intervals. The original model
 code, raw sampling records, and a common index timing fraction were not
 recovered. The assessment remains marked partial to reflect these gaps.
 
