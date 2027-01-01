@@ -37,7 +37,7 @@ on p. 14. No 2017 age table fills a cell in a later assessment.
 
 The 2025 SCA report describes the same fixed maturity assumption.
 Figure 3 provides annual age-3 seine weights as open circles. The lines
-are five-year running means. The [pixel transcription](../../provenance/dfo_pacific_herring_2026/figure3_pixels.csv)
+are five-year running means. The [pixel transcription](../../provenance/dfo_pacific_herring_2026/transcriptions/figure3_pixels.csv)
 uses the embedded 1338 × 1536 raster with origin at the upper left,
 counting from zero. At x = 157 + 14.5867 times years since 1950, locate the
 centre of the dark circular outline of radius about 7 pixels. The 0.05 kg

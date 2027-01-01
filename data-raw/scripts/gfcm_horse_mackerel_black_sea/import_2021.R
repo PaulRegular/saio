@@ -33,7 +33,7 @@ black_sea_horse_mackerel <- function() {
     z$output("biomass", "SSB", 2020, 16848, "t", ref),
     z$output("recruitment", "recruitment", 2020, 7622852, "thousand fish", ref))
   # The terminal table takes precedence over the plotted endpoints.
-  px <- read.csv("data-raw/provenance/gfcm_horse_mackerel_black_sea_2021/figure_pixels.csv")
+  px <- read.csv("data-raw/provenance/gfcm_horse_mackerel_black_sea_2021/transcriptions/figure_pixels.csv")
   ssb <- round((253 - px$SSB) * 800 / 116) * 100
   rec <- round((124.5 - px$R) * 150 / 90) * 100000
   f <- round((511.5 - px$Fbar) * 4 / 115.5, 2)

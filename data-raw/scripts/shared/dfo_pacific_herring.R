@@ -10,7 +10,7 @@ herring_reports <- function() {
     list(url = src$url, pages = pdftools::pdf_text(f))
   }
   list(sca = doc("41329016"), prd = doc("41320414"), framework = doc("4133758x"),
-       old = doc("40944670"), circles = read.csv(file.path(folder, "figure3_pixels.csv")))
+       old = doc("40944670"), circles = read.csv(file.path(folder, "transcriptions/figure3_pixels.csv")))
 }
 
 herring_tables <- function(report, pages) {

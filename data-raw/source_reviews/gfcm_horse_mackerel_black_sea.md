@@ -18,7 +18,7 @@ Retain the table as printed. No independent survey series or precise timing
 is available. Do not infer selectivity at the oldest ages from the duplicate.
 
 Figure 6.1.7.5 identifies the stock biomass series as SSB and supplies
-the units. Use the [transcribed ordinates](../provenance/gfcm_horse_mackerel_black_sea_2021/figure_pixels.csv)
+the units. Use the [transcribed ordinates](../provenance/gfcm_horse_mackerel_black_sea_2021/transcriptions/figure_pixels.csv)
 from its embedded 829 × 555 raster, zero-based from the upper left. At the
 16 evenly spaced years from x = 109.5 to 766.5, take the dark line centre
 over three adjacent pixels. The zero ordinates for recruitment, SSB, catch
