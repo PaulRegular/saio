@@ -401,9 +401,10 @@ weight_cv_inputs <- make_inputs(weight_cv, "weight", "relative_standard_error",
   "FAR 2024/50, Appendix 8, p. 50.",
   "")
 
+source("data-raw/scripts/mpi_snapper_sna8/reaged_and_tagging.R", local = TRUE)
 new_inputs <- rbind(catch_inputs, cpue_inputs, survey_inputs, age_prop_inputs,
-  age_cv_inputs, weight_inputs, weight_cv_inputs)
-if (nrow(new_inputs) != 94L * 5L + 27L + 9L * 4L + 30L * 2L + 28L * 2L) {
+  age_cv_inputs, weight_inputs, weight_cv_inputs, historical_ages, tag_biomass, tag_cv)
+if (nrow(new_inputs) != 94L * 5L + 27L + 9L * 4L + 30L * 2L + 28L * 2L + 637L + 4L) {
   stop("Unexpected SNA 8 input row count.", call. = FALSE)
 }
 
@@ -423,9 +424,9 @@ assessment_row[1, ] <- list(
   "partial", "partial", "partial",
   paste("Latest detailed production assessment identified by the 2025 Plenary.",
     "The model data period extends through model year 2024 (2023/24 fishing year).",
-    "Source records preserve the model catch history, one recent commercial age composition,",
+    "Source records preserve the model catch history, seven commercial age compositions, tagging biomass,",
     "age-specific survey abundance, selected biology observations, CPUE, and Table 10 outputs.",
-    "Older fitted composition vectors, BPT CPUE observations, tagging indices, recreational",
+    "Other composition vectors, BPT CPUE observations, recreational",
     "length compositions, and annual numerical population surfaces remain unimported.")
 )
 
@@ -496,7 +497,7 @@ assumptions <- list(
     "FAR 2024/49, pp. 31-33.",
     "The 2022 calendar-year survey is mapped to model year 2023.")
 )
-new_assumptions <- do.call(rbind, assumptions)
+new_assumptions <- rbind(do.call(rbind, assumptions), tag_model)
 
 output_rows <- list()
 add_output <- function(type, measure, value, unit, lwr = "", upr = "",
@@ -575,8 +576,8 @@ for (table in names(records)) {
 cat("SNA 8 source import prepared: 1 stock, 1 assessment, ",
   nrow(new_assumptions), " assumptions, ", nrow(new_inputs), " inputs, ",
   nrow(new_outputs), " outputs.\n", sep = "")
-cat("Inputs preserve 1931-2024 model catch history, combined BT CPUE, 2022-23 BT age proportions, age-specific survey numbers, and empirical sample weights.\n")
-cat("Import remains partial: older fitted age compositions, BPT CPUE, tag indices, recreational length compositions, numerical survey CVs, and annual population outputs remain unresolved.\n")
+cat("Inputs preserve 1931-2024 model catch history, combined BT CPUE, re-aged trawl samples, 2022-23 BT ages, tagging biomass, age-specific survey numbers, and empirical sample weights.\n")
+cat("Import remains partial: remaining age compositions, BPT CPUE, recreational length compositions, numerical survey CVs, and annual population outputs remain unresolved.\n")
 
 if (!write_mode) {
   cat("Dry run only. Re-run with --write to append the source records.\n")
@@ -599,11 +600,12 @@ if (!write_mode) {
   candidates$matched_stock_id[candidate_index] <- stock_id
   candidates$match_status[candidate_index] <- "matched"
   candidates$import_status[candidate_index] <- "partial"
-  candidates$catch_age_evidence[candidate_index] <- "FAR 2024/49 Table A3 model catch histories are imported by fleet for 1931-2024; observed north BT 2022-23 proportions-at-age and bootstrap CVs are imported separately. No catch numbers-at-age are reconstructed."
-  candidates$survey_age_evidence[candidate_index] <- "FAR 2024/49 Table 5 values are imported for model ages 2-5 across nine survey years; numerical CVs are not tabulated. The report also has a fitted age-specific survey likelihood."
+  candidates$catch_age_evidence[candidate_index] <- "FAR 2024/49 Table A3 model catch histories are imported by fleet for 1931-2024. Tables A6 and A7 provide six re-aged samples at ages 1-65 and their reported CVs. The 2022-23 north BT sample is separate. No catch numbers-at-age are reconstructed."
+  candidates$survey_age_evidence[candidate_index] <- "FAR 2024/49 Table 5 values are imported for model ages 2-5 across nine survey years. Survey CVs are not tabulated individually. Section 3.6 and Table 7 give absolute age 3+ tagging biomass and CVs in 1990 and 2002."
   candidates$weights_evidence[candidate_index] <- "Empirical north BT sampled-landings mean weight-at-age and CVs for 2022-23 are imported from FAR 2024/50 Appendix 8; they are distinct from the assessment's fixed length-weight and growth relationships."
   candidates$output_evidence[candidate_index] <- "FAR 2024/49 Table 10 Base_Frec outputs are imported for 2023-24 SSB and F/FSB40, plus probability, target yield, and vulnerable biomass. Annual population trajectories are figures, not full numerical tables."
-  candidates$decision_reason[candidate_index] <- "Partial source import completed from the latest detailed assessment and companion age-composition report. Canonical data preserve model catch histories, CPUE, survey abundance, age proportions, empirical sampled weights, assumptions, and current summary outputs; several fitted likelihood series and annual population outputs remain unimported."
+  candidates$review_date[candidate_index] <- "2027-01-01"
+  candidates$decision_reason[candidate_index] <- "Partial source import completed from the latest detailed assessment and companion age-composition report. Canonical data preserve model catch histories, CPUE, survey abundance, tagging biomass, seven trawl compositions, empirical sampled weights and status outputs. Other compositions and annual population outputs remain unresolved."
   candidates$notes[candidate_index] <- "SNA 8 is one stock unit; north/south and gear-specific rows are observation dimensions. Catch proportions remain distinct from catch numbers-at-age. The 2024 model uses the full QMA catch history while most observational data are from north of Cape Egmont."
   candidate_path <- "database/candidates.csv"
   candidate_lines <- readLines(candidate_path, warn = FALSE, encoding = "UTF-8")
