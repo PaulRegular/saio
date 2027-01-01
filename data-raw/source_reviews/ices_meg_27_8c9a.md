@@ -1,0 +1,20 @@
+# Megrim in the Cantabrian Sea and Atlantic Iberian waters
+
+## ices_meg_27_8c9a_2026
+
+ICES assesses *Lepidorhombus whiffiagonis* in divisions 8.c and 9.a (meg.27.8c9a) separately from *L. boscii*, although the two share a TAC. [Advice 7175](https://asd.ices.dk/viewAdvice/7175), published on 30 June 2026 for 2027, identifies [SAG assessment 22577](https://standardgraphs.ices.dk/ViewSourceData.aspx?key=22577). The [November 2026 WGBIE report](https://doi.org/10.17895/ices.pub.32790321.v2) covers this unit in section 6.3. Section 6.4 covers four-spot megrim. The public ICES repositories did not yield run-matched data or an a4a object.
+
+[Source files](../provenance/ices_meg_27_8c9a_2026/sources.csv), [stock annex](https://doi.org/10.17895/ices.pub.23261081.v1), [shared annex provenance](../provenance/ices_wgbie_2026/sources.csv) and [importer](../scripts/ices_meg_27_8c9a/import_2026.R).
+
+### Catches and surveys
+
+- Preserve total catches, landings and discards in tonnes for 1986-2025 from SAG. Table 6.3.5 agrees to rounding. Retain its fitted catch separately. Table 6.3.2a provides Spanish onboard discard ratios by mass and number. Interpret the CV row below the mass ratio as percentages and divide by 100. The last eight CVs are blank. Table 6.3.2b gives Spanish discards at ages 1-7 in thousands of fish. Early values include imputation. Repeated entries and zeros are transcribed as printed.
+- Figures 6.3.5 and 6.3.6 present total catch by age in **millions of fish** and **kilotonnes**. The latter panel is labelled catch weight in kt. It describes mass in each age class. Do not interpret it as mean weight per fish. The importer reads the top border of the stack in each original 1758 by 879 pixel image, at 20.82 pixels per million and 29.31 pixels per 100 t. Readings below 1.5 pixels are unresolved. Leave 37 number cells and eight mass cells missing. Keep ages 1 through 7+, including the annual grids for review. No allocation or renormalization is performed.
+- The five clearest conflicts occur when tabulated Spanish discards exceed the total catch bar by over one pixel (50,000 fish). They are 1996 age 3, 2000 age 2, 2011 ages 2 and 3 and 2012 age 2. For example, 2011 age-2 discards are 2,044 thousand and the catch bar is about 1.08 million. The source does not establish how to reconcile them. Keep the table and figure readings separate. The sum of visible mass bars also differs from the tabulated total, by as much as 42 t in 1988. These discrepancies preclude recovering reliable individual weights by division. Table 6.3.3b gives only an annual mean weight across landed fish.
+- Table 6.3.4 gives G2784 annual biomass, abundance and ages 0 and 1 per 30-minute haul for 1983-2025, with no survey in 1987. Treat the aggregate and age-0 values as context. The [advice sheet](https://doi.org/10.17895/ices.advice.30932150.v1) specifies 1988-2025 excluding 2003 and 2013. Section 6.3.2.3 identifies ages 1-6 and Q4. No exact timing fraction was verified. The age 2-6 matrix was unavailable. Figure 6.3.8 shows standardized log values. The assessment excludes both Portuguese surveys.
+
+### Biology and estimates
+
+WGBIE 6.3.2.2 refers to the stock annex for fixed biology. Annex B.2.3 specifies M of 0.2, confirmed by the advice. Apply its B.2.4 female maturity ogive to ages 1-7+, repeating 5+ for all older ages. The current report says catch weights are used as stock weights while the earlier annex mentions landed weights. No annual individual weight arrays were verified.
+
+The historical series ends in 2025. Preserve annual age-1 recruitment in thousands, total biomass and SSB in tonnes and Fbar at ages 2-4 from SAG. They agree with Table 6.3.5 within rounding. Keep SAG's published 90% limits where supplied and the table's separate CVs. Age-specific N and F series remain unavailable. The interim 2026 recruitment in SAG (4,030.178 thousand) disagrees with the advice and Table 6.3.6 (4,351 thousand based on 1998-2023). Retain both under distinct scenarios. The 2027 forecast uses the advice assumption.

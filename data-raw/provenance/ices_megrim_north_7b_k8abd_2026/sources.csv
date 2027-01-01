@@ -1,0 +1,6 @@
+"file","url","revision","retrieved_on","sha256","bytes","notes"
+"wgbie_megrim_north_2026.pdf","https://ndownloader.figshare.com/files/71084106","ICES 2026, 10.17895/ices.pub.32790321.v2","2026-12-31","f1156073be10a0e410028922074ab91102babf11cc98d07953a45a2c9f4a4585",3538904,"Section 5, November 2026."
+"advice_2026.pdf","https://ndownloader.figshare.com/files/70909557","ICES 2026, 10.17895/ices.advice.30932147.v1","2026-12-31","c35ef466e3769b4a71b613bcb8fb409c574a5afc5c76db824c3305c62fbf2b2f",711977,"Published 30 October 2026, 2027 advice."
+"sag_26024.xml","https://sag.ices.dk/SAG_API/StockXmlDownload/26024","SAG 26024","2026-12-31","54474eac86017f24c392f77a454f7f6635934173abbd59f1e3f0755e05f639e0",81363,"2026 stock assessment series."
+"advice_7267.html","https://asd.ices.dk/viewAdvice/7267","ASD 7267","2026-12-31","9bd00c21ac2a8ff41a1f34f251d416769949c6736f07e2feecbda2707d25b218",75765,"2027 advice, links SAG run 26024."
+"taf_2026.zip","https://codeload.github.com/ices-advice/2026_meg.27.7b-k8abd/zip/d8cb2985dbeb7999aff4d04c13d27b62b580481c","d8cb2985dbeb7999aff4d04c13d27b62b580481c","2026-12-31","906f747e398e96f722eee3713578edc606454bc7eb06b5c206cfb09c36214921",26125,"Public ICES assessment code including bootstrap files and October fit."

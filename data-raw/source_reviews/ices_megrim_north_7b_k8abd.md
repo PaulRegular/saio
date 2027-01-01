@@ -1,0 +1,18 @@
+# Megrim west and southwest of Ireland and in the Bay of Biscay
+
+## ices_megrim_north_7b_k8abd_2026
+
+The stock is *Lepidorhombus whiffiagonis* in ICES divisions 7.b-k, 8.a-b and 8.d (meg.27.7b-k8abd, RAM MEGVII-VIIIabd). The [30 October 2026 advice](https://asd.ices.dk/viewAdvice/7267) links the 2027 catch advice to [assessment 26024](https://standardgraphs.ices.dk/ViewSourceData.aspx?key=26024). Both appeared after the October 29 screening. This stock is separate from megrim in 8.c and 9.a and from four-spot megrim.
+
+The [November WGBIE report](https://doi.org/10.17895/ices.pub.32790321.v2), section 5.2, and [ICES October assessment code](https://github.com/ices-advice/2026_meg.27.7b-k8abd/tree/d8cb2985dbeb7999aff4d04c13d27b62b580481c/2026_meg.27.7b-k8abd_assessment) document the revised a4a run. Age 7 is now the plus group. The single published code revision contains no input workbooks or fitted objects. The 2025 review of corrections to the earlier model does not describe this run. [Exact sources](../provenance/ices_megrim_north_7b_k8abd_2026/sources.csv) and [importer](../scripts/ices_megrim_north_7b_k8abd/import_2026.R).
+
+### Observations and biological inputs
+
+- Retain catch, landings and discards in tonnes as reported by SAG and Table 5.2.2 for 1984-2025. Each field agrees across the two sources. The fitted catch is separate. The table's TAC covers additional areas and a second species. Table 5.2.4 gives rounded discards as a percentage of catch weight.
+- Figure 5.2.1 provides combined landings and discards by age in **millions of fish** for 1990-2025. Read the upper edge of the full stack from the original 1817 by 1186 pixel image. Tick marks are 29.84 pixels per ten million fish, or about 0.34 million per pixel. Unresolved bars below 1.5 pixels remain missing (age 1 in 2000 and 2021). The 2004 age-3 peak is about 54 million. No annual scaling or allocation of total tonnes is applied. Catch age 1 through 2000 is excluded in the official fit. The original numerical series in thousands of fish, including 1984-89, is unavailable.
+- Keep the original age grids from Tables 5.2.7a-b. The combined French-Irish G9527_G7212 survey covers ages 1-10 from 2003, missing 2017. The Spanish Porcupine G5768 survey covers ages 1-8 from 2001. Use fish per ten hours for the former, as the table and fitting script agree despite different units in the bootstrap description and Figure 5.2.3. Use fish per 30-minute haul for the latter. The TAF scripts pool ages 7+, convert raw zero cells to missing before pooling and exclude ages 1-3 in both surveys in 2015-21. They specify intervals 0.75-1 and 0.50-0.75 respectively. No survey midpoint is assigned. Table 5.2.8 aggregate indices are contextual, with the table header's kg/h for the combined survey. Its caption instead mentions 30 minutes.
+- M is 0.2. The model reads catch weights and a fixed maturity ogive from Inputdata_MEGRIM_a4a_WGBIE2026_afterChecking.xlsx. It uses survey weights from MegIndexMeanLen.xlsx for stock weights and averages 2003-05 for preceding years. Neither workbook is public in the pinned repository. The previous annex, dated 2018, cannot establish the revised inputs.
+
+### Estimates
+
+The [advice sheet](https://doi.org/10.17895/ices.advice.30932147.v1) confirms tonnes, age-1 recruitment in thousands, Fbar ages 3-6 and 90% limits. Keep SAG's point estimates and bounds. Recruitment in 2025 is an assumption of 158,226 thousand fish, the 2011-24 geometric mean, also used in 2026-27. Annual N and F by age and the posterior draws were unavailable. Table 5.2.10a supplies interim and forecast assumptions. Keep projections separate from the historical data through 2025.
