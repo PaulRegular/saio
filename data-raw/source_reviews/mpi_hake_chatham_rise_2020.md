@@ -23,11 +23,9 @@ current assessment. The 2026 catch-at-age update is a monitoring report.
   mortality in the first time step, which includes 0.42 of annual natural
   mortality and all fishing mortality. This is a model setting rather than
   a fractional calendar sampling date.
-- FAR 2021/15 Table 7 gives expanded January 2020 survey numbers-at-age
-  and CVs by sex. FAR 2019/12 gives corresponding values for 2018. The
-  historical fitted age proportions are shown in figures. The full
-  numerical commercial and survey age arrays and native CASAL files were
-  not located in the reviewed public sources.
+- Annual companion reports provide commercial and survey estimates
+  by sex. The pooled model observations are only partly readable. Native
+  CASAL inputs and the full numerical age arrays remain unresolved.
 - FAR 2021/22 Table 10 reports base-case terminal spawning biomass of
   18,150 t, with a 95% Bayesian credible interval of 13,204–27,258 t.
   The report plots historical biomass, relative year-class strength and
@@ -58,7 +56,7 @@ The primary records are `mpi_hake_chatham_rise` and `mpi_hake_chatham_rise_2020`
   proportion. These are partial compositions across 54 panels. A blank
   cannot establish absence and each panel must retain its original scale.
   Table 6 lists the initial and adjusted sizes in the assumptions.
-- For a check only, pool printed male and female survey numbers at each
+- For a comparison, pool printed male and female survey numbers at each
   age in Table 7 of FAR 2019/12 and FAR 2021/15. The 2018 age-8 count of
   40,162 among 280,224 gives 0.143. The 2020 age-8 count of 33,990 among
   182,795 gives 0.186. The corresponding plotted values are about 0.14
@@ -71,6 +69,81 @@ The primary records are `mpi_hake_chatham_rise` and `mpi_hake_chatham_rise_2020`
   specify its interval definition. Table 13 supplies the three current
   status probabilities. No forecast values are in the historical series.
 
+## Annual companion estimates
+
+The [companion importer](../scripts/mpi_hake_chatham_rise/age_sources.R)
+reads numerical tables from 12 English reports. These are expanded catch
+or survey estimates by sex, supporting the original pooled observations.
+They do not represent additional independent samples. Each observation
+ID beginning with `HAK4_` distinguishes the series, year and sex. Do
+not add these values to the pooled figure readings.
+
+- Commercial trawls are split at 178.1° E (FAR 2021/22 section 2.4).
+  Sampling spans October–April. The year is the year ending that period.
+  These numbers describe the sampled fishery and differ from the model's
+  September–August catch in tonnes. Table 2 in FAR 2010/30, 2012/03,
+  2013/19, 2015/58 and 2017/41 covers West in 2009, 2010, 2011, 2014
+  and 2016 respectively. FAR 2017/21 Table 2 covers East in 2015.
+  The 2007 Area 404 and 2008 west-deep estimates in FAR 2008/60 and
+  2009/41 cover narrower areas. Use the later consolidated figures for
+  these years. Where a table also includes the Sub-Antarctic, read only
+  the left block and stop at its last printed age.
+- The January Tangaroa series uses only the 200–800 m core strata.
+  Table 7 of FAR 2008/60, 2009/41, 2010/30, 2012/03, 2013/19,
+  2014/06 and 2014/39 covers 2008–14. FAR 2017/21 Table 8 covers
+  2016. FAR 2019/12 and 2021/15 Table 7 cover 2018 and 2020.
+- Retain the 616 printed numbers at age and 508 reported CVs as ratios.
+  The table headings give no numerical multiplier. Keep the printed
+  scale and distinguish the survey estimates from absolute abundance.
+  A dash or absent age is missing. Keep a printed zero even when a
+  nonzero CV accompanies it (2020 survey male age 23, CV 14.81).
+  The 2013 survey skips ages 21–22. The 2018 table includes 518 females
+  at age 26. Annual weighted CVs in FAR 2019/12 Table 1 are distinct
+  from sex-specific cell CVs. Some exceed the 30% criterion described
+  in the assessment, including 34.3% for West in 2011. Use the explicit
+  panel selection in FAR 2021/22 Table 6 and Appendix B.
+
+For the remaining 22 commercial and 16 survey panels, use the positive
+bars in FAR 2019/12 Figures A1, A2 and A5 (PDF pp. 39–41 and 48–50).
+The assessment cites this source for the historical ages. Omit the 1989
+survey. Male and female panels use the same vertical scale. The vector
+fills have age centres 7.38 points apart, starting near 111.6 and 325.95
+points. Divide each bar height by its panel axis span and multiply by
+the labelled maximum (West 0.20, East 0.14 or survey 0.08 million fish).
+The 698 commercial bars are proportions of both sexes combined. The 567
+survey bars are scaled numbers in millions. Rounding to 0.001 retains the
+available chart detail. The drawing resolution limits precision to about
+0.004 in proportion and 0.002 million for survey bars. Unresolved small
+bars are missing, with no zero filling or rescaling.
+
+## Checks and limits
+
+- The source test checks male and female column totals and CV sums for
+  all 16 numerical panels and individual cells from each figure page.
+  In overlapping years, the commercial chart proportions agree with
+  printed numbers divided by both-sex totals to within 0.004. Reading
+  survey table values as individual fish also gives close agreement in
+  2008–13 and 2018. In 2014 and 2016 the chart totals are about 0.197
+  and 0.309 million, while the printed numbers sum to 320,937 and
+  455,065. No multiplier is inferred. Prefer the printed tables and
+  exclude overlapping chart records.
+- Compare ages 3 and older after combining sexes and pooling ages 19+
+  for this check alone. All 20 West, 8 East and 26 survey panels have
+  support. Of 286 original pooled tips, 285 have comparable cells.
+  Maximum absolute discrepancies are below 0.012 for tables and 0.025
+  for chart readings. The 2015 East table ends at age 17 and cannot
+  resolve the plotted 19+ tip. The earlier pooled values remain intact.
+  At 144 dpi, antialiasing changes whether seven borderline tips appear
+  covered by a fitted line. Exclude these points consistently and keep
+  the original 0.12 reading at survey age 6 in 2003, where a one-pixel
+  difference can round to 0.11.
+- The companion sources retain their own ages and sex definitions.
+  The composition-sum screen flags 61 vectors. This reflects incomplete
+  pooled bars and drawing resolution in the new series. Joint commercial
+  chart sums range from 0.972 to 1.068 across the 22 panels.
+  Complete pooled likelihood vectors and annual age-specific population
+  estimates remain unavailable. Input and output coverage remain partial.
+
 ## Sources
 
 - [May 2026 Fisheries Assessment Plenary, Volume 1](https://fs.fish.govt.nz/Page.aspx?dk=26241&pk=113), Hake section 4.2.
@@ -79,5 +152,5 @@ The primary records are `mpi_hake_chatham_rise` and `mpi_hake_chatham_rise_2020`
 - [FAR 2019/12](https://www.mpi.govt.nz/dmsdocument/34305/direct), 2018 survey ages.
 - [FAR 2026/45](https://www.mpi.govt.nz/dmsdocument/72980/sitemap), later monitoring data.
 
-The cached Plenary and assessment PDFs are listed in the
+The Plenary, assessment and all twelve companion reports are listed in the
 [provenance manifest](../provenance/mpi_hake_chatham_rise/sources.csv).

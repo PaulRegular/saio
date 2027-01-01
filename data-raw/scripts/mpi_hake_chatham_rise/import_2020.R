@@ -3,7 +3,8 @@ stock <- "mpi_hake_chatham_rise"
 id <- paste0(stock, "_2020")
 manifest <- read.csv("data-raw/provenance/mpi_hake_chatham_rise/sources.csv")
 for (i in seq_len(nrow(manifest))) {
-  stopifnot(digest::digest(readBin(manifest$file[i], "raw", n = manifest$bytes[i]), algo = "sha256", serialize = FALSE) == manifest$sha256[i])
+  stopifnot(file.size(manifest$file[i]) == manifest$bytes[i],
+            digest::digest(readBin(manifest$file[i], "raw", n = manifest$bytes[i]), algo = "sha256", serialize = FALSE) == manifest$sha256[i])
 }
 report <- manifest$file[2]
 pages <- pdftools::pdf_text(report)
@@ -161,7 +162,19 @@ age_data <- rbind(
   bars(45, "B6", "West", c(1992,1994:2006,2008:2011,2014,2016),
        c(203.4,401.4,599.9),9.69,c(282.8,406,528.9,651.5,774.9,897.7,1020.9),226,87))
 age_data <- subset(age_data, year >= 1992)
+# Across renderers, seven stem tips switch between a fitted line and
+# a dark endpoint. Keep the conservative set from the original reading.
+occluded <- c("B1_1998 14", "B1_2012 19", "B3_1992 17", "B3_1997 13",
+              "B6_1994 17", "B6_2005 18", "B6_2011 9")
+age_data <- age_data[!paste(age_data$observation_id, age_data$age) %in% occluded, ]
+# A one-pixel difference at the 2003 survey age-6 tip can round to 0.11
+# or 0.12. Preserve the initial 144 dpi reading within that tolerance.
+tip <- which(age_data$observation_id == "B1_2003" & age_data$age == 6)
+stopifnot(nrow(age_data) == 286L, length(tip) == 1L,
+          age_data$value[tip] %in% c(.11, .12))
+age_data$value[tip] <- .12
 inputs <- rbind(inputs, age_data)
+source("data-raw/scripts/mpi_hake_chatham_rise/age_sources.R", local = TRUE)
 
 
 # Base MCMC history in the two panels on p. 28. Annual lines run from
