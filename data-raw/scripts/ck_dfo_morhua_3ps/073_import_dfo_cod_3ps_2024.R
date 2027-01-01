@@ -357,7 +357,9 @@ outputs <- outputs[outputs$assessment_id != assessment_id, , drop = FALSE]
 assessments <- rbind(assessments, new_assessment)
 assumptions <- rbind(assumptions, assumption_rows)
 inputs <- rbind(inputs_old, inputs)
-outputs <- rbind(outputs, output_rows)
+source("data-raw/scripts/ck_dfo_morhua_3ps/cod_3ps_figures.R")
+output_rows$scenario <- ""
+outputs <- rbind(outputs, output_rows, cod_3ps_figures(source_file))
 write_csv(stocks, "stocks.csv")
 write_csv(assessments, "assessments.csv")
 write_csv(assumptions, "assumptions.csv")

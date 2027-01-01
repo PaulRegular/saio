@@ -278,7 +278,11 @@ update_outputs <- rbind(update_outputs, output_rows(
   survey = "Southern Gulf September RV survey", source_type = "official_table",
   notes = "Scaled USR for the >=25 cm survey biomass indicator; not a population-scale SSB reference point."
 ))
-outputs <- rbind(main_outputs, update_outputs)
+source("data-raw/scripts/dfo_sgsl_winter_flounder_4t/winter_figure.R")
+figure_f <- winter_figure(file.path(
+  "source_cache/dfo_sgsl_winter_flounder_4t/dfo_4t_winter_flounder_2019",
+  "dfo_2019_026_winter_flounder_assessment.pdf"))
+outputs <- rbind(main_outputs, update_outputs, figure_f)
 
 append_pacific_case(stocks, assessments, assumptions, inputs, outputs)
 

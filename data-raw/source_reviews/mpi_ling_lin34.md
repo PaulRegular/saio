@@ -24,7 +24,7 @@ FAR 2025/48 Table 9 reports Bayesian medians and 95% credible intervals for B0 (
 
 Table 10 reports B2030, B2030/B0, B2030/B2025, and the two reference-point probabilities for four catch and recruitment scenarios. Each result is stored with a distinct `scenario` value and the source scenario in its output note. Table 8's selected base-run MPD estimates for Mavg and Mdiff are also retained. No uncertainty interval for those M parameters is tabulated there.
 
-The report shows annual biomass, exploitation, and year-class-strength trajectories as figures, but does not provide numerical annual N-at-age, F-at-age, or M-at-age arrays. Those values have not been digitized from plots.
+The upper panel of Figure 14 (printed p. 21) supplies the 1972–2024 model-year median SSB and outer 95% credible limits. These are digitized from the embedded raster, read in thousands of tonnes and rounded to 100 t. The starting biomass is about 114,300 t, consistent with Table 9 at 114,384 t. The 1978 trough, the peak near 1990 and the low around 2001 match the second, relative-biomass panel. Reading 2025 gives 66,694 t (50,708–94,671 t). Table 9 gives 66,638 t (50,671–94,693 t), which is retained. Precision is roughly 200 t and lower at steep changes. The exploitation and year-class strength figures do not directly give annual F or recruitment numbers. Numerical annual N, F and M by age remain unavailable.
 
 ## Source gaps and status
 

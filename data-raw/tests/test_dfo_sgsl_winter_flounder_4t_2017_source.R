@@ -101,6 +101,7 @@ stopifnot(
   y$value[y$measure == 'total_abundance' & y$year == 2016] == 3.05,
   all(y$unit[y$measure %in% c('total_abundance', 'recruitment')] == 'billion fish'),
   identical(sort(y$age[y$measure == 'recruitment']), c(2L, 3L)),
+  sum(y$measure == "fully_selected_fishing_mortality") == 44L,
   all(y$se[!is.na(y$se)] >= 0),
   all(is.na(y$se) & is.na(y$lwr) & is.na(y$upr)),
   !any(y$measure %in% c('numbers_at_age', 'fishing_mortality_at_age',

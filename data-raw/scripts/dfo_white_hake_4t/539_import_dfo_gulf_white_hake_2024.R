@@ -380,6 +380,9 @@ outputs$notes <- paste(
   "The report describes median estimates from MCMC samples."
 )
 
+source("data-raw/scripts/dfo_white_hake_4t/white_hake_figures.R")
+outputs <- rbind(outputs, white_hake_figures(pdf_path))
+
 update_candidate_line <- function(path, row) {
   new_line <- paste(capture.output(utils::write.table(
     row, file = "", sep = ",", quote = TRUE, row.names = FALSE,

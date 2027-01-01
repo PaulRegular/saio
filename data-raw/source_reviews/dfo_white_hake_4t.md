@@ -64,18 +64,13 @@ recovered source files.
 
 ## Imported outputs
 
-The report prose provides rounded SSB estimates for 2000, 2014, and 2022; M
-values for selected years in each estimated age group; and selected F values
-for ages 4-5 and 6+. Those reported values are stored with `official_document`
-provenance. The report describes plotted estimates as posterior medians, but
-numeric uncertainty for these points is not included in the prose. The figures
-show full trajectories and intervals, but no full annual N/F/M arrays or
-numerical interval series were recovered or digitized.
+The 14 values stated in the text retain their original precision. The additional estimates below come from the original plotted rasters in Research Document 2025/008. The solid lines are medians and the outer bands are the reported 95% intervals from MCMC sampling. These records are marked `digitized`.
 
-Accordingly, `assumptions_status`, `inputs_status`, and `outputs_status` remain
-`partial`. The current record is useful for source review and preserves
-verified quantities, but the grouped catch bins and missing native survey
-inputs do not yet support a faithful.
+- Figure 4.5 gives SSB in kt. Readings at the start, 1980 peak, 2000, 2014 low and 2022 match the text within 0.25 kt. The text supplies the final three of those five checks in the database. Reading precision is approximately 0.2 kt, lower on steep slopes.
+- Figure 4.7 gives the number of age-2 recruits in millions. Retain the plotted year as reported. The 1978–97 and 1998–2022 readings average 49.10 and 56.54 million, against 49.11 and 56.6 in the narrative. Reading precision is roughly half a million fish.
+- Figure 4.6 gives M for ages 2–3, 4–5 and 6+. All eight numerical anchors agree within 0.03 per year. The red channel separates black M from red F. The overlapping 6+ strokes in 1980–81 and the 6+ limits are omitted. Do not infer zero F from a line that coincides with the axis.
+
+The fitted age grids, complete F history, commercial weights and the original survey likelihood inputs remain partial. No grouped catch observation has been reassigned to a single age.
 
 ## Validation
 

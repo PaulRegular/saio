@@ -21,7 +21,9 @@ The reported September survey timing is 0.71 of the annual step. Natural mortali
 
 ## Outputs recovered and gaps
 
-The report gives the following Model 2 estimates in prose, without numeric uncertainty: 2016 SSB of 76,270 tonnes, total abundance of 3.05 billion fish for ages 2-12+, age-2 recruitment of 1.8 billion fish, and age-3 recruitment of 0.7 billion fish. It reports a Model 2 survey catchability estimate of 0.232. Annual population abundance, F, M, and SSB are shown in figures but are not tabulated as numeric time series in the report, and no fitted model object was located. Outputs remain partial; no uncertainty has been inferred.
+Model 2 is the source of the reported 2016 SSB (76,270 t), numbers at ages 2–12+ (3.05 billion), recruitment at ages 2 and 3 (1.8 and 0.7 billion) and q (0.232). Figure 47 provides a separate annual fully recruited F series for 1973–2016. Its 44 bar tops are read from ticks at 0 and 0.05 per year to about 0.0001 per year. The 1984 minimum and 1991 maximum match the plotted bars. The 1991 height is about 0.0492 per year. The text reports a maximum at ages 8+ of 0.051. Fully recruited F is distinct from an average over ages.
+
+The bars in Figures 46, 48 and 49 disagree with the text. Their 2016 heights are about 3.23 billion fish, 79,100 t, 1.89 billion age-2 fish and 0.78 billion age-3 fish. The discrepancy is larger than the pixel spacing. The mean plotted SSB for 1975–94 is about 377,300 t compared with 356,100 t reported in the text. The text does not resolve the differences. The annual population curves remain outside the database pending clarification. The original numerical 2016 estimates remain unchanged.
 
 The 2025 interim update reports a three-year moving average of 1.38 kg/tow for commercial-size fish (at least 25 cm), assigned to 2024, and scaled survey-index reference points of 3.82 kg/tow (LRP) and 7.64 kg/tow (USR). These are separate from the 2017 population-model outputs and are not SSB reference points.
 

@@ -84,7 +84,7 @@ assumption_key <- do.call(paste, c(lapply(assumptions[assumption_key_fields], fu
 }), sep = "\r"))
 stopifnot(nrow(assumptions) == 225L, !anyDuplicated(assumption_key), nrow(timing) == 1L,
   grepl("S1", timing$value, fixed = TRUE), grepl("step 2", timing$value, fixed = TRUE),
-  nrow(outputs) == 27L, nrow(mavg) == 1L, as.numeric(mavg$value) == 0.150,
+  nrow(outputs) == 80L, sum(outputs$source_type == "digitized") == 53L, nrow(mavg) == 1L, as.numeric(mavg$value) == 0.150,
   nrow(mdiff) == 1L, as.numeric(mdiff$value) == -0.007,
   nrow(b0) == 1L, as.numeric(b0$value) == 114384,
   nrow(ssb) == 1L, as.numeric(ssb$value) == 66638,

@@ -469,8 +469,9 @@ for (i in seq_len(nrow(projection_scenarios))) {
 
 inputs <- do.call(rbind, input_rows)
 assumptions <- do.call(rbind, assumption_rows)
-outputs <- do.call(rbind, output_rows)
-if (nrow(inputs) != 2540L || nrow(assumptions) != 225L || nrow(outputs) != 27L || maturity_inputs != 26L) {
+source("data-raw/scripts/mpi_ling_lin34/ling_34_figures.R")
+outputs <- rbind(do.call(rbind, output_rows), ling_34_figures(assessment_pdf))
+if (nrow(inputs) != 2540L || nrow(assumptions) != 225L || nrow(outputs) != 80L || maturity_inputs != 26L) {
   stop("Unexpected LIN 3&4 import dimensions: ", nrow(inputs), " inputs, ", nrow(assumptions),
     " assumptions, ", nrow(outputs), " outputs, and ", maturity_inputs, " maturity values.", call. = FALSE)
 }
