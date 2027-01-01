@@ -1,0 +1,11 @@
+stock,year,fishable_t,SE_summary_t,SE_section7_t,harvest_fraction,egg_percent_pristine
+SG/WCS,2005,5244,103,104,,
+SG/WCS,2019,,,,0.45,
+SG/WCS,2020,469,53,53,,
+SG/WCS,2021,,,,0,
+SG/WCS,2022,543,65,65,,2
+GSVS,2011,4300,104,104,,
+GSVS,2019,,,,0.74,
+GSVS,2020,343,67,67,,
+GSVS,2021,,,,0,
+GSVS,2022,368,79,,,2
