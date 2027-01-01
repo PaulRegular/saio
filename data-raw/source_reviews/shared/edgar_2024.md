@@ -36,3 +36,10 @@ observation coverage before deciding what to extract.
 
 Use `Rscript data-raw/tests/test_edgar_2024.R` to check the crosswalk
 and, when available, the [archived list](../../provenance/shared/edgar_2024/sources.csv).
+
+For Australian jackass morwong, the [western assessment](https://www.afma.gov.au/sites/default/files/2025-02/stock-assessment-for-western-jackass-morwong.pdf)
+and [eastern assessment](https://www.afma.gov.au/sites/default/files/2025-02/stock-assessment-for-eastern-jackass-morwong-2020-21.pdf)
+document ages conditional on length. In particular, the western document
+describes a preliminary base case. Verify the adopted models and paired
+length distributions before interpreting any age samples as annual stock
+or fleet compositions.
