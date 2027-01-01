@@ -48,7 +48,8 @@ verified catalogue match exists. Record batch decisions in the candidate rows. U
 The current controlled basin vocabulary is validated by the database validator.
 When a verified new stock requires another basin, add and document a specific
 label and update validation alongside that import. `Southern Indian Ocean` is
-used for the SIOFA orange roughy assessment area. For example, the SESSF
+used for the SIOFA orange roughy assessment area. Use `Southeast Atlantic` for
+Namibian coastal and offshore waters. For example, the SESSF
 Commonwealth Trawl Sector blue grenadier unit covers waters labelled as the
 Southern Ocean and Tasman Sea; preserve that extent with the documented label Southwest Pacific and Southern Ocean. The
 Australian Hydrographic Office places the Great Australian Bight within the
@@ -105,7 +106,7 @@ One row per biological or management stock.
 | `common_name` | Common name |
 | `area` | Assessment or management area |
 | `region` | Broader geographic region |
-| `ocean` | Regional basin: Northwest Atlantic, Northeast Atlantic, Southwest Atlantic, Northeast Pacific, Northwest Pacific, Southeast Pacific, Southwest Pacific, South Pacific, Southern Indian Ocean, or a documented multi-basin label when the official stock unit spans basins |
+| `ocean` | Regional basin: Northwest Atlantic, Northeast Atlantic, Southwest Atlantic, Southeast Atlantic, Northeast Pacific, Northwest Pacific, Southeast Pacific, Southwest Pacific, South Pacific, Southern Indian Ocean, or a documented multi-basin label when the official stock unit spans basins |
 | `notes` | Stock-identity, boundary, split/merge, or other notes |
 
 Use `Western and Central Pacific` for a stock managed across the WCPFC area;

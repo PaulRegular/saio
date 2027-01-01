@@ -74,7 +74,7 @@ unique_id <- function(x, column, table) {
 unique_id(stocks, "stock_id", "stocks")
 unique_id(assessments, "assessment_id", "assessments")
 ocean_values <- c(
-  "Northwest Atlantic", "Northeast Atlantic", "Southwest Atlantic",
+  "Northwest Atlantic", "Northeast Atlantic", "Southwest Atlantic", "Southeast Atlantic",
   "Northeast Pacific", "Northwest Pacific", "Southeast Pacific", "Southwest Pacific",
   "South Pacific", "Western and Central Pacific", "Southern Indian Ocean", "Southern Ocean",
   "Southwest Pacific and Southern Ocean"
