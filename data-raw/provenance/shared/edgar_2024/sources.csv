@@ -1,0 +1,2 @@
+file,url,revision,retrieved_on,sha256,bytes,notes,cache_folder
+edgar.zip,https://zenodo.org/api/records/12043237/files/cbrown5/fishery-retrospective-analysis-v1.0.2.zip/content,v1.0.2 (822dc2f),2026-12-31,593182f8ac1fa43c4bfe5b0121b70ec8edd68454a2d0213ebc5caa2e6cb4b82e,419067,Historical study units and taxon labels only. Zenodo MD5 a53a9e5e14e0058e46039790ae7f2aed.,shared/edgar_2024

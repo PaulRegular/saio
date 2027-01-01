@@ -1,0 +1,231 @@
+study_stock,reported_taxon,screen,stock_id,candidate_unit_id
+Acadian redfish Gulf of Maine / Georges Bank,Sebastes fasciatus,assessment,noaa_acadian_redfish_gom_gb,
+Alaska plaice Bering Sea and Aleutian Islands,Pleuronectes quadrituberculatus,assessment,afsc_alaska_plaice_bsai,
+Albacore tuna South Pacific Ocean,Thunnus alalunga,assessment,wcpfc_south_pacific_albacore,
+American plaice Gulf of Maine / Georges Bank,Hippoglossoides platessoides,assessment,ck_nefsc_platessoides_5yz,
+Anchovy Bay of Biscay,Engraulis encrasicolus,assessment,ices_bay_biscay_anchovy_8,
+Anchovy South Africa,Engraulis encrasicolus,no_clear_link,,
+Argentine anchoita Northern Argentina,Engraulis anchoita,no_clear_link,,
+Argentine anchoita Southern Argentina,Engraulis anchoita,no_clear_link,,
+Argentine hake Northern Argentina,Merluccius hubbsi,candidate,,argentina_merluccius_hubbsi_north_41s
+Argentine hake Southern Argentina,Merluccius hubbsi,candidate,,argentina_merluccius_hubbsi_south_41s
+Arrowtooth flounder Bering Sea and Aleutian Islands,Atheresthes stomias,assessment,afsc_arrowtooth_flounder_bsai,
+Arrowtooth flounder Gulf of Alaska,Atheresthes stomias,candidate,,noaa_stocksmart_10004
+Arrowtooth flounder Pacific Coast,Atheresthes stomias,candidate,,noaa_stocksmart_10005
+Atka mackerel Bering Sea and Aleutian Islands,Pleurogrammus monopterygius,assessment,afsc_atka_mackerel_bsai,
+Atlantic bluefin tuna Eastern Atlantic,Thunnus thynnus,no_clear_link,,
+Atlantic bluefin tuna Western Atlantic,Thunnus thynnus,candidate,,western_atlantic_bluefin_tuna
+Atlantic butterfish Gulf of Maine / Cape Hatteras,Peprilus triacanthus,assessment,noaa_butterfish_gom_cape_hatteras,
+Atlantic cod Eastern Baltic,Gadus morhua,boundary_check,ck_ices_wgbfas_morhua_bs_25_32,
+Atlantic cod Faroe Plateau,Gadus morhua,assessment,ck_ices_nwwg_morhua_fapl5b1,
+Atlantic cod Georges Bank,Gadus morhua,boundary_check,nefsc_cod_georges_bank,
+Atlantic cod Gulf of Maine,Gadus morhua,boundary_check,ck_nefsc_saw_morhua_gom,
+Atlantic cod Iceland Grounds,Gadus morhua,assessment,ck_ices_nwwg_morhua_ice5a,
+Atlantic cod Irish Sea,Gadus morhua,assessment,ck_ices_wgcse_morhua_is7a,
+Atlantic cod Kattegat,Gadus morhua,candidate,,ices_cod_kattegat_21
+Atlantic cod NAFO 5Zjm,Gadus morhua,boundary_check,ck_nefsc_trac_cert_morhua_gb,
+Atlantic cod North-East Arctic,Gadus morhua,assessment,ices_cod_northeast_arctic,
+Atlantic cod Southern Gulf of St. Lawrence,Gadus morhua,assessment,dfo_cod_4t4vn,
+Atlantic cod Southern Labrador-Eastern Newfoundland,Gadus morhua,assessment,dfo_cod_2j3kl,
+Atlantic cod West of Scotland,Gadus morhua,boundary_check,ck_ices_wgcse_morhua_ns6a,
+Atlantic cod Western Baltic,Gadus morhua,assessment,ck_ices_wgbfas_morhua_bs,
+Atlantic surfclam_Mid-Atlantic Coast,Spisula solidissima,outside_finfish,,
+Atlantic wolffish_Gulf of Maine / Georges Bank,Anarhichas lupus,candidate,,noaa_atlantic_wolffish_us
+Australian salmon New Zealand,Arripis trutta,boundary_check,mpi_kahawai_kah1,
+Big skate_Gulf of Alaska,Raja binoculata,candidate,,noaa_goa_big_skate
+Bigeye tuna Indian Ocean,Thunnus obesus,no_clear_link,,
+Bigeye tuna_Atlantic,Thunnus obesus,candidate,,iccat_atlantic_bigeye_tuna
+Bight_redfish SE Australia,Centroberyx gerrardi,boundary_check,afma_gab_bight_redfish,
+Black sea bass_Mid-Atlantic Coast,Centropristis striata,candidate,,noaa_mid_atlantic_black_sea_bass
+Blackspotted and Rougheye Rockfish Complex_Gulf of Alaska,Sebastes spp.,assessment,noaa_goa_rougheye_blackspotted,
+Blue Grenadier SE Australia,Macruronus novaezelandiae,assessment,afma_blue_grenadier_cts,
+Blue king crab_Pribilof Islands,Paralithodes platypus,outside_finfish,,
+Blue king crab_Saint Matthew Island,Paralithodes platypus,outside_finfish,,
+Blue whiting Northeast Atlantic,Micromesistius poutassou,assessment,ices_bluewhiting_northeast_atlantic,
+Blue_warehou_east SE Australia,Seriolella brama,no_clear_link,,
+Blue_warehou_west SE Australia,Seriolella brama,no_clear_link,,
+Bluefish_Atlantic Coast,Pomatomus saltatrix,assessment,noaa_bluefish_atlantic_coast,
+Bottomfish Multi-species Complex_Guam,Bottomfish Multi-species Complex,candidate,,noaa_guam_bottomfish_complex
+Bottomfish Multi-species Complex_Main Hawaiian Islands Deep 7,Bottomfish Multi-species Complex,candidate,,noaa_mhi_deep7_complex
+Bottomfish Multi-species Complex_Northern Mariana Islands,Bottomfish Multi-species Complex,candidate,,noaa_cnmi_bottomfish_complex
+Brown shrimp_Gulf of Mexico,Farfantepenaeus aztecus,outside_finfish,,
+Cabezon_California,Scorpaenichthys marmoratus,boundary_check,,noaa_cabezon_northern_california_2019|noaa_cabezon_southern_california_2019
+Cabezon_Oregon,Scorpaenichthys marmoratus,assessment,noaa_cabezon_oregon,
+California scorpionfish_Southern California,Scorpaena guttata,assessment,noaa_california_scorpionfish_southern_california,
+Canary rockfish_Pacific Coast,Sebastes pinniger,assessment,noaa_canary_rockfish_pacific_coast,
+Cape horse mackerel South Africa South coast,Trachurus capensis,no_clear_link,,
+Capelin Barents Sea,Mallotus villosus,candidate,,jrn_afwg_barents_capelin
+Chilean jack mackerel Chilean EEZ and offshore,Trachurus murphyi,boundary_check,sprfmo_chilean_jack_mackerel,
+Common sole Celtic Sea,Solea solea,boundary_check,ck_ices_wgsce_solea_cs7f_7g,
+Common sole Eastern English Channel,Solea solea,assessment,ck_ices_wgnssk_solea_ns_7d,
+Common sole Irish Sea,Solea solea,assessment,ices_sol_27_7a,
+Common sole North Sea,Solea solea,assessment,ck_ices_wgnssk_solea_ns_4,
+Common sole Western English Channel,Solea solea,assessment,ck_ices_wgsce_solea_is7e,
+Cowcod_Southern California,Sebastes levis,assessment,noaa_cowcod_southern_california,
+Deep water cape hake South Africa,Merluccius paradoxus,no_clear_link,,
+Deepwater_Flathead SE Australia,Neoplatycephalus conatus,boundary_check,afma_gab_deepwater_flathead,
+Dover sole Pacific Coast,Microstomus pacificus,assessment,noaa_pacific_coast_dover_sole,
+Dover sole_Gulf of Alaska,Microstomus pacificus,candidate,,noaa_stocksmart_10021
+Dusky rockfish_Gulf of Alaska,Sebastes ciliatus,assessment,noaa_goa_dusky_rockfish,
+Eastern_gemfish SE Australia,Rexea solandri,no_clear_link,,
+English sole_Pacific Coast,Parophrys vetulus,candidate,,noaa_stocksmart_10046
+European plaice Celtic Sea,Pleuronectes platessa,boundary_check,ck_ices_wgsce_platessa_cs7f_g,
+European plaice Eastern English Channel,Pleuronectes platessa,assessment,ck_ices_wgnssk_platessa_ns_7d,
+European plaice Irish Sea,Pleuronectes platessa,assessment,ck_ices_wgcse_platessa_is27_7a,
+European plaice North Sea,Pleuronectes platessa,assessment,ices_plaice_north_sea,
+European plaice Western English Channel,Pleuronectes platessa,assessment,ck_ices_wgcse_platessa_is7e,
+Flathead sole_Bering Sea / Aleutian Islands,Hippoglossoides elassodon,assessment,noaa_flathead_sole_bsai,
+Flathead sole_Gulf of Alaska,Hippoglossoides elassodon,candidate,,noaa_stocksmart_10016
+Fourspotted megrim ICES 8c-9a,Lepidorhombus boscii,assessment,ices_four_spot_megrim_8c9a,
+Gag Gulf of Mexico,Mycteroperca microlepis,assessment,noaa_gag_gulf,
+Gag Southern Atlantic coast,Mycteroperca microlepis,assessment,noaa_gag_south_atlantic,
+Golden king crab_Eastern Aleutian Islands,Lithodes aequispina,outside_finfish,,
+Golden king crab_Western Aleutian Islands,Lithodes aequispina,outside_finfish,,
+Golden redfish North-East Arctic,Sebastes norvegicus,assessment,ck_ices_afwg_norvegicus_deep1_2,
+Goosefish_Gulf of Maine / Northern Georges Bank,Lophius americanus,candidate,,noaa_monkfish_north_10500
+Goosefish_Southern Georges Bank / Mid-Atlantic,Lophius americanus,candidate,,noaa_monkfish_south_10501
+Greater amberjack_Gulf of Mexico,Seriola dumerili,candidate,,noaa_gulf_greater_amberjack
+Greenland halibut North-East Arctic,Reinhardtius hippoglossoides,candidate,,ices_greenland_halibut_1_2
+Greenland halibut_Bering Sea / Aleutian Islands,Reinhardtius hippoglossoides,candidate,,noaa_stocksmart_10054
+Gummy shark (BS),Mustelus antarcticus,boundary_check,afma_gummy_shark_sessf,
+Gummy shark (SA),Mustelus antarcticus,boundary_check,afma_gummy_shark_sessf,
+Gummy_shark (TAS),Mustelus antarcticus,boundary_check,afma_gummy_shark_sessf,
+Haddock Faroe Plateau,Melanogrammus aeglefinus,assessment,ck_ices_nwwg_aeglefinus_fa5b,
+Haddock Iceland Grounds,Melanogrammus aeglefinus,assessment,ices_haddock_iceland,
+Haddock Irish Sea,Melanogrammus aeglefinus,assessment,ck_ices_wgcse_aeglefinus_cs7a,
+Haddock North-East Arctic,Melanogrammus aeglefinus,assessment,ck_ices_afwg_aeglefinus_nea_1_2,
+Haddock Rockall Bank,Melanogrammus aeglefinus,assessment,ck_ices_wgcse_aeglefinus_rock6b,
+Haddock West of Scotland,Melanogrammus aeglefinus,boundary_check,ices_haddock_north_sea,
+Haddock_Eastern Georges Bank,Melanogrammus aeglefinus,candidate,,haddock_eastern_georges_bank
+Haddock_Georges Bank,Melanogrammus aeglefinus,assessment,nefsc_haddock_georges_bank,
+Haddock_Gulf of Maine,Melanogrammus aeglefinus,assessment,ck_nefsc_garmiii_aeglefinus_5y,
+Hake ICES 3a-4-6-7-8abd,Merluccius spp.,candidate,,ices_northern_hake
+Hake ICES 8c-9a,Merluccius spp.,candidate,,ices_southern_hake_8c9a
+Herring Bothnian Bay,Clupea harengus,boundary_check,ices_herring_gulf_bothnia,
+Herring Bothnian Sea,Clupea harengus,boundary_check,ices_herring_gulf_bothnia,
+Herring Eastern Baltic,Clupea harengus,assessment,ck_ices_wgbfas_harengus_bs_25_29_32,
+Herring Gulf of Riga East of Gotland,Clupea harengus,assessment,ck_ices_wgbfas_harengus_bs_28_1,
+Herring Iceland (Summer spawners),Clupea harengus,assessment,ck_ices_nwwg_harengus_ice_summer,
+Herring ICES 22-24-3a,Clupea harengus,assessment,ices_herring_western_baltic,
+Herring ICES 5a-7bc,Clupea harengus,boundary_check,ck_ices_hawg_harengus_cs_6a_7b_7c,
+Herring Irish Sea,Clupea harengus,assessment,ices_her_27_irls,
+Herring Northwestern Atlantic Coast,Clupea harengus,boundary_check,noaa_atlantic_herring_gom_georges_bank,
+Herring Southern Gulf of St. Lawrence (Fall spawners),Clupea harengus,assessment,ck_dfo_gsl_harengus_4t_fall,
+Herring Southern Gulf of St. Lawrence (Spring spawners),Clupea harengus,assessment,dfo_herring_4tvn_spring,
+Herring West of Scotland,Clupea harengus,boundary_check,ck_ices_hawg_harengus_cs_6a_n,
+Hoki Eastern New Zealand,Macruronus novaezelandiae,boundary_check,mpi_hoki_hok1,
+Hoki Western New Zealand,Macruronus novaezelandiae,boundary_check,mpi_hoki_hok1,
+Kamchatka flounder_Bering Sea / Aleutian Islands,Atheresthes evermanni,assessment,afsc_kamchatka_flounder_bsai,
+Kelp greenling_Oregon,Hexagrammos decagrammus,assessment,noaa_kelp_greenling_oregon,
+Ling New Zealand Areas LIN 72,Molva molva,no_clear_link,,
+Ling New Zealand Areas LIN 7WC-WCSI,Molva molva,boundary_check,mpi_ling_lin7wc,
+Lingcod_Southern Pacific Coast,Ophiodon elongatus,candidate,,noaa_lingcod_south_pacific_coast_2021
+Longnose skate_Pacific Coast,Beringraja rhina,assessment,noaa_pacific_coast_longnose_skate,
+Longspine thornyhead_Pacific Coast,Sebastolobus altivelis,candidate,,noaa_stocksmart_10460
+Mackerel ICES Northeast Atlantic,Scomber scombrus,candidate,,ices_mac_27_nea
+Mackerel Northwest Atlantic (NAFO Subareas 3 and 4),Scomber scombrus,assessment,ck_dfo_qc_scombrus_4t,
+Megrim ICES 8c-9a,Lepidorhombus whiffiagonis,assessment,ices_meg_27_8c9a,
+Morwong _east,Nemadactylus macropterus,no_clear_link,,
+Morwong_West,Nemadactylus macropterus,no_clear_link,,
+Mutton snapper Southern Atlantic coast and Gulf of Mexico,Lutjanus analis,assessment,noaa_southeastern_us_mutton_snapper,
+Northern rock sole_Bering Sea / Aleutian Islands,Lepidopsetta polyxystra,boundary_check,afsc_northern_rock_sole_ebs,
+Northern rockfish_Bering Sea / Aleutian Islands,Sebastes polyspinis,assessment,noaa_northern_rockfish_bsai,
+Northern rockfish_Western / Central Gulf of Alaska,Sebastes polyspinis,boundary_check,noaa_northern_rockfish_goa,
+Orange roughy New Zealand Mid East Coast,Hoplostethus atlanticus,no_clear_link,,
+Orange Roughy SE Australia,Hoplostethus atlanticus,no_clear_link,,
+Other Flatfish Complex_Bering Sea / Aleutian Islands,Pleuronectiformes,candidate,,noaa_bsai_other_flatfish_complex
+Other Skates Complex_Bering Sea / Aleutian Islands,Rajidae,candidate,,noaa_bsai_other_skates
+Pacific chub mackerel_Pacific Coast,Scomber japonicus,assessment,noaa_pacific_mackerel_pacific_coast,
+Pacific cod_Aleutian Islands,Gadus macrocephalus,assessment,afsc_cod_ai,
+Pacific cod_Bering Sea,Gadus macrocephalus,assessment,afsc_cod_ebs,
+Pacific cod_Gulf of Alaska,Gadus macrocephalus,assessment,afsc_cod_goa,
+Pacific hake_Pacific Coast,Merluccius productus,assessment,joint_hake_coastal,
+Pacific halibut North Pacific,Hippoglossus stenolepis,boundary_check,iphc_pacific_halibut,
+Pacific halibut_Pacific Coast / Alaska,Hippoglossus stenolepis,boundary_check,iphc_pacific_halibut,
+Pacific herring Central Coast,Clupea pallasii,candidate,,dfo_sff_2024_pacific_pacific_herring_central_coast
+Pacific herring Prince Rupert District,Clupea pallasii,candidate,,dfo_sff_2024_pacific_pacific_herring_prince_rupert_district
+Pacific herring Queen Charlotte Islands,Clupea pallasii,candidate,,dfo_sff_2024_pacific_pacific_herring_haida_gwaii
+Pacific herring Strait of Georgia,Clupea pallasii,assessment,dfo_herring_sog,
+Pacific herring West Coast of Vancouver Island,Clupea pallasii,candidate,,dfo_sff_2024_pacific_pacific_herring_west_coast_of_vancouver_island
+Pacific ocean perch_Bering Sea / Aleutian Islands,Sebastes alutus,assessment,afsc_pop_bsai,
+Pacific ocean perch_Gulf of Alaska,Sebastes alutus,assessment,afsc_goa_pacific_ocean_perch,
+Pacific ocean perch_Pacific Coast,Sebastes alutus,candidate,,noaa_pacific_coast_pop_uswc
+Pacific sardine Pacific Coast,Sardinops sagax,boundary_check,,pacific_sardine_northern_subpopulation
+Pacific sardine_Northern Subpopulation,Sardinops sagax,candidate,,pacific_sardine_northern_subpopulation
+Patagonian grenadier Southern Argentina,Macruronus magellanicus,no_clear_link,,
+Patagonian toothfish South Africa Subantarctic Prince Edward Islands,Dissostichus eleginoides,no_clear_link,,
+Paua New Zealand Area PAU 5B (Stewart Island),Haliotis spp.,outside_finfish,,
+Paua New Zealand Area PAU 5D (Otago),Haliotis spp.,outside_finfish,,
+Paua New Zealand Area PAU 7 (Marlborough),Haliotis spp.,outside_finfish,,
+Peruvian anchoveta North-Central Peruvian coast,Engraulis ringens,no_clear_link,,
+Petrale sole_Pacific Coast,Eopsetta jordani,assessment,noaa_petrale_sole_pacific_coast,
+Pink shrimp_Gulf of Mexico,Farfantepenaeus duorarum,outside_finfish,,
+Pink_Ling_East,Genypterus blacodes,no_clear_link,,
+Pink_Ling_West,Genypterus blacodes,no_clear_link,,
+Pollock Faroe Plateau,Pollachius virens,assessment,ck_ices_nwwg_virens_fa5b,
+Pollock North-East Arctic,Pollachius virens,assessment,ck_ices_afwg_virens_nea_1_2,
+Pollock_Gulf of Maine / Georges Bank,Pollachius virens,assessment,ck_nefsc_virens_5yz,
+Red king crab_Bristol Bay,Paralithodes camtschaticus,outside_finfish,,
+Red king crab_Norton Sound,Paralithodes camtschaticus,outside_finfish,,
+Red porgy_Southern Atlantic Coast,Pagrus pagrus,assessment,noaa_south_atlantic_red_porgy,
+Redfish SE Australia,Centroberyx affinis,no_clear_link,,
+Rex sole Gulf of Alaska,Glyptocephalus zachirus,assessment,noaa_goa_rex_sole,
+Rock sole Hecate Strait,Lepidopsetta bilineata,assessment,dfo_rock_sole_5cd,
+Rougheye rockfish Bering Sea and Aleutian Islands,Sebastes aleutianus,boundary_check,noaa_bsai_rougheye_blackspotted,
+Rougheye rockfish Gulf of Alaska,Sebastes aleutianus,boundary_check,noaa_goa_rougheye_blackspotted,
+Sablefish_Eastern Bering Sea / Aleutian Islands / Gulf of Alaska,Anoplopoma fimbria,assessment,noaa_alaska_sablefish,
+Sablefish_Pacific Coast,Anoplopoma fimbria,assessment,noaa_sablefish_pacific_coast,
+Sardine South Africa,Sardinops sagax,no_clear_link,,
+School Whiting SE Australia,Sillago flindersi,assessment,afma_sessf_eastern_school_whiting,
+School_shark SE Australia,Galeorhinus galeus,no_clear_link,,
+Sculpin Complex_Gulf of Alaska,Cottidae ,boundary_check,,noaa_alaska_sculpin_complex
+Scup_Atlantic Coast,Stenotomus chrysops,assessment,ck_nefsc_saw_chrysops_usatl,
+Sea scallop_Northwestern Atlantic Coast,Pectinidae,outside_finfish,,
+Shallow water cape hake South Africa,Merluccius capensis,no_clear_link,,
+Shortraker rockfish_Bering Sea / Aleutian Islands,Sebastes borealis,candidate,,noaa_bsai_shortraker
+Shortspine thornyhead_Gulf of Alaska,Sebastolobus alascanus,candidate,,noaa_stocksmart_10457
+Shortspine thornyhead_Pacific Coast,Sebastolobus alascanus,candidate,,noaa_stocksmart_10458
+Silver_Warehou SE Australia,Seriolella punctata,assessment,afma_sessf_silver_warehou,
+Skipjack tuna Central Western Pacific Ocean,Katsuwonus pelamis,candidate,,wcpfc_wcpo_skipjack
+Smooth oreo Chatham Rise,Pseudocyttus maculatus,no_clear_link,,
+Smooth oreo West end of Chatham Rise,Pseudocyttus maculatus,no_clear_link,,
+Snow crab_Bering Sea,Chionoecetes opilio,outside_finfish,,
+Snowy grouper Southern Atlantic coast,Hyporthodus niveatus,assessment,noaa_snowy_grouper_south_atlantic,
+South African abalone South Africa,Haliotis spp.,outside_finfish,,
+Southern blue whiting Campbell Island Rise,Micromesistius australis,assessment,mpi_sbw_sbw6i,
+Southern blue whiting Southern Argentina,Micromesistius australis,no_clear_link,,
+Southern hake Chatham Rise,Merluccius australis,candidate,,nz_hake_chatham_rise
+Southern hake Sub-Antarctic,Merluccius australis,assessment,mpi_hake_hak1_subantarctic,
+Southern spiny lobster South Africa South coast,Palinurus gilchristi,outside_finfish,,
+Southern Tanner crab_Bering Sea,Chionoecetes bairdi,outside_finfish,,
+Spanish mackerel Southern Atlantic coast,Scomberomorus maculatus,assessment,noaa_south_atlantic_spanish_mackerel,
+Spiny dogfish_Atlantic Coast,Squalus acanthias,candidate,,spiny_dogfish_northwest_atlantic
+Sprat North Sea,Sprattus sprattus,boundary_check,,ices_sprat_3a4
+Striped bass Gulf of Maine / Cape Hatteras,Morone saxatilis,assessment,ck_nefsc_garmiii_saxatilis_gom_chatt,
+Summer flounder_Mid-Atlantic Coast,Paralichthys dentatus,assessment,nefsc_summer_flounder,
+Swordfish_North Atlantic,Xiphias gladius,candidate,,iccat_north_atlantic_swordfish
+Tanner crab Bering Sea and Aleutian Islands,Chionoecetes spp.,outside_finfish,,
+Tiger_flathead SE Australia,Neoplatycephalus richardsoni,no_clear_link,,
+Tilefish_Mid-Atlantic Coast,Lopholatilus chamaeleonticeps,assessment,noaa_golden_tilefish_mid_atlantic,
+Trevally New Zealand Areas TRE 7,Pseudocaranx dentex,assessment,mpi_trevally_tre7,
+Walleye pollock Northern Sea of Okhotsk,Theragra chalcogramma,no_clear_link,,
+Walleye pollock_Aleutian Islands,Theragra chalcogramma,assessment,afsc_pollock_ai,
+Walleye pollock_Bogoslof,Theragra chalcogramma,candidate,,noaa_pollock_bogoslof
+Walleye pollock_Eastern Bering Sea,Theragra chalcogramma,assessment,afsc_pollock_ebs,
+Walleye pollock_Western / Central / West Yakutat Gulf of Alaska,Theragra chalcogramma,assessment,afsc_pollock_goa,
+White hake_Gulf of Maine / Georges Bank,Urophycis tenuis,assessment,ck_nefsc_garmiii_tenuis_gom_gb,
+White shrimp_Gulf of Mexico,Litopenaeus setiferus,outside_finfish,,
+Whiting Celtic Sea,Merlangius merlangus,assessment,ices_whg_27_7b_ce_k,
+Whiting West of Scotland,Merlangius merlangus,assessment,ck_ices_wgsce_merlangus_cs27_6a,
+Widow rockfish_Pacific Coast,Sebastes entomelas,assessment,noaa_west_coast_widow,
+Winter flounder Southern Gulf of St. Lawrence,Pseudopleuronectes americanus,assessment,dfo_sgsl_winter_flounder_4t,
+Winter flounder_Georges Bank,Pseudopleuronectes americanus,assessment,ck_nefsc_americanus_5z,
+Winter flounder_Gulf of Maine,Pseudopleuronectes americanus,candidate,,noaa_stocksmart_10028
+Winter flounder_Southern New England / Mid-Atlantic,Pseudopleuronectes americanus,candidate,,noaa_stocksmart_10030
+Witch flounder_Northwestern Atlantic Coast,Glyptocephalus cynoglossus,assessment,nefsc_witch_flounder_unit,
+Yelloweye rockfish_Pacific Coast,Sebastes ruberrimus,assessment,noaa_west_coast_yelloweye,
+Yellowfin sole_Bering Sea / Aleutian Islands,Limanda aspera,assessment,afsc_yellowfin_sole_ebs,
+Yellowfin tuna Central Western Pacific Ocean,Thunnus albacares,assessment,wcpfc_wcpo_yellowfin,
+Yellowtail flounder_Cape Cod / Gulf of Maine,Limanda ferruginea,candidate,,noaa_stocksmart_10035
+Yellowtail flounder_Georges Bank,Limanda ferruginea,assessment,ck_dfo_nefsc_ferruginea_gb,
+Yellowtail flounder_Southern New England / Mid-Atlantic,Limanda ferruginea,assessment,ck_nefsc_garmiii_ferruginea_sne_ma,
