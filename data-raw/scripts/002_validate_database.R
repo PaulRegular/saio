@@ -426,6 +426,7 @@ for (name in c("inputs", "outputs")) {
     }
     x$measure %in% c(
       "numbers_at_age", "biomass_at_age", "fishing_mortality_at_age",
+      "numbers_at_age_reconstructed", "fishing_mortality_at_age_reconstructed",
       "natural_mortality_at_age", "mature_biomass_at_age",
       "total_mortality_at_age", "total_removals_at_age", "fleet_selectivity_at_age"
     ) & !has_age_group

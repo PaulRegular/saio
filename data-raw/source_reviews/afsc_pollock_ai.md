@@ -55,11 +55,41 @@ more precision and natural-scale SEs in **millions**. SSB and biomass come from
 the 2024 columns of Table 1A.19, with approximate 95% confidence limits. The
 neighboring 2022 columns and 2025 projections are excluded.
 
-Despite Table 1A.23's heading, its footnote defines F as the arithmetic average
-across ages. It is retained as such. Only terminal fishery selectivity is
-available, so terminal F-at-age is derived as mean F × selectivity / mean
-selectivity. No historical F surface is invented from that terminal curve or
-from rounded N. Derived F has no reconstructed uncertainty.
+## Historical fishing mortality reviewed 2027-01-01
+
+Pages 13-14 of the English SAFE describe separable fishing mortality.
+Fishery selectivity has mean one over ages 1-15+, with a common plateau at
+ages 8-15+. The four blocks are 1978-1989, 1990-1998, 1999-2007 and
+2008-2024. Page 17 explicitly identifies the Table 1A.20 fishery row as
+the estimate for 2008-2024. This justifies using it for all 17 historical
+years in that block. The adjacent survey row has a different purpose.
+
+The Table 1A.23 heading refers to full selection. Footnote a identifies
+column 2 as the arithmetic age mean. Preserve it separately. For each year
+multiply that column by the Table 1A.20 fishery row divided by its mean.
+The reconstruction uses neither the catch/biomass column nor forecasts.
+The 15 values for 2024 retain their previous estimates. Their provenance
+has been corrected from official_table to derived_source_output. The
+original import helper used the first of two source_type arguments.
+
+All 255 reconstructed rates reproduce the source age means. The forward
+check uses reported beginning-year N, instantaneous F and constant M.
+Allow half the displayed last digit for each input, 0.0005 billion fish
+for N and 0.0005 in the native scale for mean F, selectivity and M.
+The lower survival bound uses the smallest N and highest Z. The upper
+bound reverses those choices. The maximum F uses the largest annual mean
+and age coefficient with the smallest mean coefficient. Reverse the
+choices for the minimum. Sum survivors from ages 14 and 15 for the plus
+group. All 224 predicted intervals overlap the next year's rounded N.
+The largest absolute residual at point estimates is 0.8431 million fish.
+Rounding ranges describe reading precision only.
+
+The [public repository](https://github.com/afsc-assessments/AI_pollock/tree/a8a9fe35f48c49329ef962962a0aa4ef3380e3ee)
+contains 2022 assessment files only. In SAFE Figure 1A.15, p. 66, the
+young-age markers of the three earlier Model 15.1 curves overlap. The
+contours on p. 71 cannot resolve those coefficients. Without a complete
+curve the normalization is ambiguous. Do not fill 1978-2007 with the
+last curve or invert the rounded N table.
 
 The separate constant population-weight vector for the current run was not
 recovered. Annual survey weights remain original survey inputs; they are not

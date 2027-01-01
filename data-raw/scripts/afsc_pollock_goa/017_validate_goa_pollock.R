@@ -4,7 +4,7 @@ x <- inputs[inputs$assessment_id == id, ]
 y <- outputs[outputs$assessment_id == id, ]
 a <- assessments[assessments$assessment_id == id, ]
 stopifnot(
-  nrow(x) == 5909, nrow(y) == 1134, a$model_version == "23d",
+  nrow(x) == 5909, nrow(y) == 2234, a$model_version == "23d",
   a$inputs_status == "partial", a$outputs_status == "partial",
   grepl("Partial rounded-output F-at-age", a$notes, fixed = TRUE)
 )

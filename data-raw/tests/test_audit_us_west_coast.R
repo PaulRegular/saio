@@ -29,10 +29,10 @@ for (j in 1:3) {
     c("million fish", "thousand t", "percent")[j])
 }
 fit <- readRDS(file.path(cache, "fims_reference/pacific_hake.RDS"))
-for (name in c("SSB", "recruitment", "fishing_mortality_intensity")) {
+for (name in c("SSB", "recruitment", "exploitation_rate")) {
   z <- subset(hake, measure == name)
   expected <- switch(name, SSB = fit$spawning_biomass, recruitment = fit$recruitment,
-    fishing_mortality_intensity = exp(fit$log_Fmort))
+    exploitation_rate = exp(fit$log_Fmort))
   stopifnot(identical(sort(z$year), 1966:2024),
     all(abs(z$value - expected[as.character(z$year)]) < 1e-7))
 }

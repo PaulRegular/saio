@@ -14,8 +14,9 @@ stopifnot(x$stocks$ocean == "Northeast Pacific", x$assessment$model_version == "
   o$lwr[o$measure == "SSB" & o$year == 2024] == 63346,
   o$se[o$measure == "recruitment" & o$year == 2024] == 71.1,
   all(o$value[o$measure == "natural_mortality_at_age"] == .206),
-  all(o$year[o$measure == "fishing_mortality_at_age"] == 2024),
-  abs(mean(o$value[o$measure == "fishing_mortality_at_age"]) - .021) < 1e-12,
+  identical(sort(unique(o$year[o$measure == "fishing_mortality_at_age"])), 2008:2024),
+  all(o$source_type[o$measure == "fishing_mortality_at_age"] == "derived_source_output"),
+  abs(mean(o$value[o$measure == "fishing_mortality_at_age" & o$year == 2024]) - .021) < 1e-12,
   sum(grepl("^age_error_row_", x$assumptions$setting)) == 15)
 n <- o[o$measure == "numbers_at_age", ]
 r <- o[o$measure == "recruitment", ]

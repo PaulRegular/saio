@@ -85,8 +85,6 @@ output <- function(type, measure, value, unit, year, age = NA_integer_, table, .
     source_reference = paste(report, table, sep = "; "), ...)
 }
 nn <- pacific_matrix_long(n)
-fsel <- c(.020,.039,.081,.176,.331,.511,.740,rep(1,8))
-terminal_f <- mean_f[mean_f[,1] == 2024,2] * fsel / mean(fsel)
 outputs <- rbind(
   output("population", "numbers_at_age", nn$value, "billion fish", nn$year, nn$age,
     table = "Table 1A.21", notes = "Begin-year MLE N, rounded to 0.001 billion fish; ages 15+. No state uncertainty supplied."),
@@ -101,11 +99,10 @@ outputs <- rbind(
     rep(1978:2024,15), rep(1:15,each=47), table = "Table 1A.18, Model 15.1 mean M",
     notes = "Estimated constant M, reported to three decimals. Prior mean 0.2 and CV 0.2; not a fixed biological input. The 0.21 row in Table 1A.15 is a coarser rounding."),
   output("mortality", "Fbar", mean_f[,2], "per year", mean_f[,1], table = "Table 1A.23, footnote a",
-    age_group = "1-15+", notes = "Arithmetic average over all model age groups, despite the table heading mentioning full selection. Not population-weighted Fbar."),
-  output("mortality", "fishing_mortality_at_age", terminal_f, "per year", 2024, 1:15,
-    table = "Tables 1A.20 and 1A.23", source_type = "derived_source_output",
-    notes = "2024 arithmetic mean F times terminal fishery selectivity divided by its arithmetic mean. Only terminal selectivity is recovered; no historical F-at-age is invented. Report rounding; no uncertainty reconstructed.")
+    age_group = "1-15+", notes = "Arithmetic average over all model age groups, despite the table heading mentioning full selection. Not population-weighted Fbar.")
 )
+source("data-raw/scripts/afsc_pollock_ai/060_reconstruct_ai_mortality.R")
+outputs <- rbind(outputs, ai_reconstruct_mortality(outputs))
 assume <- function(component, setting, value, notes = "") pacific_database_row("assumptions",
   assessment_id = id, component = component, setting = setting, value = value,
   source_reference = report, notes = notes)
@@ -146,5 +143,5 @@ assessment <- pacific_database_row("assessments", assessment_id = id, stock_id =
   data_url = report, model_url = "https://github.com/afsc-assessments/AI_pollock",
   repository_url = "https://github.com/afsc-assessments/AI_pollock",
   inputs_status = "partial", assumptions_status = "partial", outputs_status = "partial",
-  notes = "Official 2024 Model 15.1, verified against final SSC. Report-precision observations and outputs; native public repository only exposes older fitted runs, not substituted here. Current constant population weights, exact survey fraction and historical F-at-age remain unresolved.")
+  notes = "Official 2024 Model 15.1, verified against final SSC. Report-precision observations and outputs; native public repository only exposes older fitted runs, not substituted here. Current constant population weights, exact survey fraction and F-at-age before 2008 remain unresolved. F-at-age for 2008-2024 uses the documented terminal selectivity block.")
 append_pacific_case(stock, assessment, assumptions, inputs, outputs)

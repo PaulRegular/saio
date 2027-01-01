@@ -73,11 +73,8 @@ Tables 17–19 give historical marginal posterior medians of N-at-age (million
 fish), biomass-at-age (thousand tonnes) and exploitation-at-age (percent).
 They retain ages 0–20+. Table 23 gives native aggregate biomass; Table 24 gives
 95% equal-tail credible intervals, not SEs. The NOAA extraction supplies more
-precise SSB (tonnes), age-0 recruitment (thousand fish), M and annual log-F
-summaries from the same base model. Back-transformed log-median F intensity
-is retained under its own definition; it is not Fbar or F-at-age. Its
-finite-sample median convention can differ slightly from a median computed
-after exponentiating every draw.
+precise SSB (tonnes), age-0 recruitment (thousand fish), M and exploitation
+medians from the same base model.
 
 No instantaneous F-at-age posterior is recovered. Neither the median
 exploitation fraction nor products of marginal selectivity/F medians can be
@@ -94,3 +91,26 @@ quantities refer to the 2025 production base, not a FIMS demonstration or the
 ## Observation and comparison definitions
 
 Native percentages are normalized in the source. All supplied weights and fecundity products are identical across ages 15–20+. The supplied fecundity product divided by population weight gives maturity; first mature age 2, female fraction 0.5 and January 1 spawning timing are distinct source settings.
+
+## Correction to the annual fishing metric, 2027-01-01
+
+The 2025 starter.ss sets the summary biomass threshold to age 2,
+F_std_units to 1 and F_std_basis to 0. In
+[Stock Synthesis 3.30.23.1](https://github.com/nmfs-ost/ss3-source-code/blob/v3.30.23.1/SS_popdyn.tpl#L1718-L1720)
+these settings give dead catch biomass divided by beginning-year age-2+
+biomass on its unscaled proportion scale. The column is named F_YYYY.
+The [NOAA extraction](https://github.com/NOAA-FIMS/case-studies/blob/04aadf2748945371ad7d3e26847035da7801543f/content/R/utils.R)
+takes the median of each posterior column before logging the F columns.
+The earlier interpretation as an annual instantaneous coefficient was wrong.
+Read the 59 native medians directly. They reproduce every Table 23
+exploitation percentage to 0.05 percentage points. Preserve the rounded
+95% equal-tail credible limits from Table 24 divided by 100. Keep these
+ratios distinct from age-specific Table 19 percentages and relative
+SPR-based intensity.
+
+The [public 2025 model files](https://github.com/pacific-hake/hake-assessment/tree/121df720f423df04fdf74a1c5aa6ad8b5807bece/models/2025)
+contain six inputs and no posterior draws. The Council archive readme
+confirms that the 8,000 reports are omitted. The NOAA RDS contains only
+marginal summaries, and the single fitted catch table cannot supply the
+posterior F-at-age surface. Recovery requires draw-specific age mortality
+or matching joint draws of the fleet rate and age selectivity.

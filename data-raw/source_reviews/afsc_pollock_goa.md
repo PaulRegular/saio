@@ -56,7 +56,7 @@ Cached stage_report_outputs.py extracted 550 historical numbers-at-age values fr
 
 ## Canonical import and validation
 
-The canonical record contains 5,909 input values, 1,134 output values and 49 assumptions. The outputs include 550 official N-at-age values, 55 total-abundance values derived by summing those age groups, 371 partial F-at-age values derived conservatively from the rounded N-at-age surface, 55 SSB values, 55 recruitment values and 48 reported age-3+ biomass values. The checks in data-raw/scripts/afsc_pollock_goa/017_validate_goa_pollock.R and full database structural validation pass. Coverage includes one combined fishery, four active biomass/composition surveys, annual survey/fishery/population/spawning weights, and constant supplied maturity and M vectors. Model years are 1970–2024, ages 1–10+, recruitment age 1, combined-sex abundance with female SSB fraction 0.5. Spawning survival timing is 0.21, distinct from the winter acoustic observation timing 0.209.
+The canonical record contains 5,909 input values, 2,234 output values and 49 assumptions. The published and earlier derived outputs include 550 official N-at-age values, 55 total-abundance values derived by summing those age groups, 371 partial F-at-age values derived conservatively from the rounded N-at-age surface, 55 SSB values, 55 recruitment values and 48 reported age-3+ biomass values. The checks in data-raw/scripts/afsc_pollock_goa/017_validate_goa_pollock.R and full database structural validation pass. Coverage includes one combined fishery, four active biomass/composition surveys, annual survey/fishery/population/spawning weights, and constant supplied maturity and M vectors. Model years are 1970–2024, ages 1–10+, recruitment age 1, combined-sex abundance with female SSB fraction 0.5. Spawning survival timing is 0.21, distinct from the winter acoustic observation timing 0.209.
 
 The official fishery likelihood accumulates ages 1–2 into its first fitted bin and ages 10+ into the terminal bin. The canonical database retains these native grouped proportions and separately stores the report's finer catch numbers at ages 1–15. Shelikof compositions accumulate ages 1–3; these model-ready aggregations are labeled reconstructed_source_input with explicit formulas. Remaining compositions preserve native numerical values, without silent renormalization. Survey total biomass units are million tonnes on the native scale. SD rows match the same observation years and sampling times, with blank fish age for aggregate indices. Supplied spawning weights use measure spawning_weight_at_age, distinct from population weight_at_age and survey-specific weights; biological purposes are not treated as spatial regions.
 
@@ -77,3 +77,33 @@ Native age-transition row sums differ from one by up to 0.0001 because of suppli
 Survey selectivity shapes and fixed/estimated limbs are now recorded separately for all four active surveys. All 54 fishery ascending log-slope increment SDs equal 0.05; ascending inflection SDs are 0.2. The 54 ADF&G log-q increment SDs are preserved in transition order and checked directly against native inputs. Supplied q1/q2 penalty arrays are not treated as active annual processes because their corresponding deviations are fixed at zero.
 
 Final Table 1.23 adds 48 official-run beginning-year age-3+ biomass estimates for 1977–2024, in thousand tonnes. The previous-assessment columns are excluded. SSB and recruitment in the same rows agree exactly with independently extracted Table 1.24. Harvest rate is catch divided by age-3+ biomass, not instantaneous F; it is not used to manufacture F-at-age.
+
+## Reproducing the accepted fit, 2027-01-01
+
+The 2024 final script, model template, input file and R preparation
+functions at the pinned revision reproduce the accepted Model 23d.
+The public repository lacks the saved fit. The new series are derived
+source outputs. The original Table 1.22 N and 371 values estimated
+from rounded cohort transitions remain separately identifiable.
+
+Use goa_reproduce_23d() in 034_reproduce_goa_23d.R. The function checks
+the source hashes, fits the D-M configuration, fixes log_q4 and log_q5,
+doubles the three documented survey sample-size vectors and integrates
+the latent environmental effect. It calls nlminb and one Newton step
+directly with the fit_pk defaults. The local run used R 4.4.1, TMB 1.9.21
+and GCC 13.2.0. The objective was 1345.795 and the largest absolute
+gradient after the Newton step was below 4e-8.
+
+Pass the resulting report and existing assessment outputs to
+goa_reproduced_surfaces(). Annual instantaneous F at age equals F[y]
+times slctfsh[y,a]. Selectivity equals one at age 7. The combined-sex
+beginning-year N surface is in billion fish. Each surface contains 550
+values over 1970-2024 at ages 1-10+. Do not add overlapping series.
+
+Every comparison is within the half-unit rounding interval in SAFE.
+The largest absolute differences were 0.49972 million fish for 550 N
+cells, 0.47445 thousand tonnes for 55 SSB values and 0.49815 thousand
+tonnes for 48 age-3+ biomass values. All 55 recruitment estimates agree
+at report precision. The test repeats the biomass calculation from the
+native inputs and checks 486 cohort transitions, including the sum of
+ages 9 and 10+ entering 10+. No state covariance or F interval was recovered.

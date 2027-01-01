@@ -747,6 +747,14 @@ reference state with no calendar year (for example, a reported virgin state)
 may also have a blank `year`; identify it in `scenario`. Record annual
 components with their individual years.
 
+Use `numbers_at_age_reconstructed` and `fishing_mortality_at_age_reconstructed`
+for separate, validated historical surfaces calculated from a production
+model's fitted parameters or obtained by reproducing its documented fit.
+Use `source_type = derived_source_output`. Record the equations, dimensions,
+units and precision limits. Keep any coarser published values or partial
+reconstructions identifiable. These estimates overlap, so use a single
+representation for a given population, year and age when computing totals.
+
 ## High-priority output measures
 
 ``` text

@@ -112,10 +112,8 @@ m <- output("mortality","natural_mortality_at_age",fit$mcmc["NatM_uniform_Fem_GP
 m$source_type <- "official_machine_readable"
 m$source_reference <- paste(reference,";",report,"Table 25")
 outputs[[length(outputs)+1]] <- m
-f <- output("mortality","fishing_mortality_intensity",exp(fit$log_Fmort[as.character(yy)]),
-  "per year",yy,notes="Back-transformed marginal log-median annual F intensity. Monotone back-transformation targets the distribution median; finite-sample averaging of the two middle draws can differ. Not Fbar or F-at-age; joint posterior age-selectivity draws unavailable.")
-f$source_type <- "derived_source_output"
-f$source_reference <- reference
+source("data-raw/scripts/joint_hake_coastal/064_hake_exploitation.R")
+f <- hake_exploitation()
 outputs[[length(outputs)+1]] <- f
 outputs[[length(outputs)+1]] <- output("catchability","q",.894,"index multiplier",NA_integer_,survey="Acoustic_Survey",
   notes="Table 25 posterior median analytically profiled biomass q. Q_setup float=1 overrides the inactive LnQ parameter: q is not fixed to one. Not age-specific q.")

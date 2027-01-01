@@ -90,8 +90,34 @@ time-varying deviations are applied in their flagged years, and exp(log_sel)
 is re-normalized to arithmetic mean one across ages for each year. All 915
 year-age values pass the source normalization check: their annual age mean
 equals exp(log_avg_F + log_F_devs[y]). This is a deterministic reconstruction
-from the official fitted object and its implementation, not values digitized
-from figures. F uncertainty is unavailable. No Fbar comparison is reported
-because a common age range and weighting definition have not been established.
-The record remains partial because other official inputs, assumptions and
-uncertainty are not fully represented.
+from fitted parameters. No confidence interval was reconstructed.
+
+## Beginning-year model abundance reviewed 2027-01-01
+
+Keep all 610 printed Table 24 cells and their derived annual totals.
+The separate numbers_at_age_reconstructed series recovers 915 values
+in million fish for 1964-2024, with age 15 as the model plus group.
+Summing both series would count the same fish twice.
+
+The [pinned parameter file](https://github.com/noaa-afsc/EBS_pollock/blob/44e0cb0ac8698e1d3954273e8aaf760d7c76cba5/runs/lastyr/pm_or.parxx)
+and six supporting files match the repository tree byte for byte.
+GetNumbersAtAge in source/pm.tpl initializes ages 2-15 with
+exp(log_avginit + log_initdevs) and age 1 with exp(log_avgrec + log_rec_devs).
+The larval deviations and temperature coefficients are zero. The default
+run uses the supplied constant M vector and no predation alternative.
+At each step advance N times exp(-F-M) by one age and retain survivors
+from age 15 in the plus group. The transition uses the existing annual
+F reconstruction. The selectivity change recorded in year y first
+affects y+1 (compute_fsh_selectivity, lines 5424-5436).
+
+After grouping ages 10-15, all 61 sums agree within 0.005 billion fish.
+Of 610 table cells, 607 agree within that half-unit. The other three
+are age 1 in 1996, age 4 in 2014 and age 9 in 1992. The maximum difference
+is 0.005009 billion fish. Preserve the small discrepancies. The greatest
+difference from sums of the ten rounded cells is 0.020252 billion, below
+the 0.05 billion cumulative rounding bound. Recruitment differs by less
+than one million fish. Recalculated age-3+ biomass and female SSB differ
+from Table 26 by less than one thousand tonnes in every year. This is a
+one-unit check, not a claim of exact rounding. SSB uses stock weights,
+half the maturity vector and survival to fraction 0.25. These checks
+support the production-run identity. Uncertainty remains unavailable.

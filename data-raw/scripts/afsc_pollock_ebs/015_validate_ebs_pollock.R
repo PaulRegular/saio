@@ -4,7 +4,7 @@ x <- inputs[inputs$assessment_id == id, ]
 y <- outputs[outputs$assessment_id == id, ]
 a <- assessments[assessments$assessment_id == id, ]
 stopifnot(
-  nrow(x) == 5194L, nrow(y) == 1708L,
+  nrow(x) == 5194L, nrow(y) == 2684L,
   a$assessment_year == 2024, a$terminal_year == 2024,
   a$inputs_status == "partial", a$outputs_status == "partial",
   a$assumptions_status == "partial"
