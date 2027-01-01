@@ -1,3 +1,172 @@
+# SAIO — Global Expansion and Source Recovery
+
+[Download the 1 January 2027 release](https://github.com/PaulRegular/saio/releases/tag/saio-2027-01-01-global-expansion)
+
+Relative to [saio-2026-12-23-digitization](https://github.com/PaulRegular/saio/releases/tag/saio-2026-12-23-digitization),
+this release adds 69 assessment records and revises 41 existing records.
+There are 331 stock records, including 315 stocks with assessments, and 366
+assessment records. The five tables retain their existing columns. They contain
+6,892 assumptions, 4,829,724 inputs and 5,826,756 outputs.
+
+## Coverage and interpretation
+
+- New coverage includes the Mediterranean and Black seas, Pacific tuna,
+  southern African hake, Canadian Pacific groundfish and herring, and
+  assessments from Australia, New Zealand, Europe and the United States.
+  A stock can have several assessments or updates. Use the assessment ID to
+  select a run and check the three completeness fields before using the data.
+- The three Alaskan pollock assessments include reconstructed historical
+  estimates where fitted parameters or a reproducible production model
+  support them. The new measures `numbers_at_age_reconstructed` and
+  `fishing_mortality_at_age_reconstructed` can overlap published tables.
+  Choose one representation for each quantity, year and age. The Aleutian
+  Islands reconstruction covers only 2008–2024.
+- The [Norway pout review](source_reviews/ices_norway_pout_north_sea.md)
+  explains quarterly states and age-0 recruitment in the third quarter.
+  The standard errors recovered for log abundance and log fishing mortality
+  in the ICES assessments are on the log scale. Check the notes before using them.
+- Additional observations include verified native Yellowmouth Rockfish
+  compositions, US age samples and ageing information, ICES survey timing
+  and relative precision, and historical New Zealand age observations.
+  North Sea witch flounder catches are in fish. Its survey age groups 7+
+  and 6+ combine several ages in the population model.
+- For Pacific bigeye and South Pacific albacore, select the appropriate
+  scenario before summarising ensemble or diagnostic estimates. Keep the
+  reference periods and uncertainty definitions with those estimates.
+  Coastal Pacific hake exploitation is a biomass fraction.
+- Estimates read from figures remain identified in the data. Some sources
+  lack complete age series or have conflicting definitions. Check the
+  [source validation register](validation.csv) for the checks and limitations.
+  Coverage is limited to assessments documented in English.
+
+<details>
+<summary>Assessment IDs added</summary>
+
+```text
+adfg_sablefish_nsei_2026
+afsc_kamchatka_flounder_bsai_2024
+asmfc_atlantic_croaker_north_2026
+asmfc_atlantic_croaker_south_2026
+asmfc_red_drum_south_2024
+asmfc_tautog_dmv_2025
+asmfc_tautog_lis_2025
+asmfc_tautog_mari_2025
+asmfc_tautog_nj_nyb_2025
+asmfc_weakfish_atlantic_2019
+dfo_herring_cc_2017
+dfo_herring_cc_2025
+dfo_herring_hg_2017
+dfo_herring_hg_2025
+dfo_herring_prd_2017
+dfo_herring_prd_2025
+dfo_herring_wcvi_2017
+dfo_herring_wcvi_2025
+dfo_pacific_cod_3cd_2023
+dfo_pacific_cod_5abcd_2020
+dfo_pollock_bc_north_2017
+dfo_pollock_bc_south_2017
+dfo_redstripe_bc_north_2018
+dfo_redstripe_bc_south_2018
+dfo_rock_sole_5ab_2013
+dfo_rock_sole_5cd_2013
+fwc_common_snook_atlantic_2020
+fwc_common_snook_gulf_2020
+fwc_spotted_seatrout_atlantic_2024
+fwc_spotted_seatrout_gulf_2024
+gfcm_anchovy_adriatic_2021
+gfcm_hake_eastern_ionian_2020
+gfcm_horse_mackerel_black_sea_2021
+gfcm_red_mullet_adriatic_2020
+gfcm_red_mullet_aegean_2020
+gfcm_red_mullet_black_sea_2021
+gfcm_red_mullet_eastern_ionian_2020
+gfcm_sardine_adriatic_2021
+gfcm_sardine_northern_alboran_2021
+gfcm_sardine_northern_spain_2021
+gfcm_sardine_southern_alboran_2020
+gfcm_turbot_black_sea_2021
+gfcm_whiting_black_sea_2021
+gsmfc_gulf_menhaden_2024
+ices_iberian_sardine_8c9a_2026
+ices_mac_27_nea_2026
+ices_meg_27_8c9a_2026
+ices_megrim_north_7b_k8abd_2026
+ices_north_sea_horse_mackerel_2025
+ices_north_sea_horse_mackerel_2026
+ices_sprat_3a4_2026
+ices_western_horse_mackerel_ne_atlantic_2026
+mpi_hake_chatham_rise_2020
+mpi_stargazer_sta3_2025
+mpi_stargazer_sta5_2017
+mpi_stargazer_sta7_2026
+natmirc_hake_namibia_2025
+ncdmf_southern_flounder_south_atlantic_2019
+noaa_isc_pacific_bluefin_2024
+north_pacific_albacore_2026
+pzja_spanish_mackerel_torres_strait_2023
+qld_dusky_flathead_east_coast_2022
+qld_sand_whiting_seq_2019
+qld_spotted_mackerel_east_coast_2018
+qld_tailor_east_coast_2020
+qld_yellowfin_bream_seq_2019
+sardi_snapper_gsv_2022
+sardi_snapper_sgwc_2022
+sprfmo_chilean_jack_mackerel_2026
+```
+
+</details>
+
+<details>
+<summary>Assessment IDs revised</summary>
+
+```text
+afsc_cod_ai_2024
+afsc_pollock_ai_2024
+afsc_pollock_ebs_2024
+afsc_pollock_goa_2024
+dfo_cod_3ps_2024
+dfo_herring_sog_2025
+dfo_petrale_bc_2024
+dfo_pop_bc_2023
+dfo_sgsl_winter_flounder_2017
+dfo_white_hake_4t_2024
+dfo_yellowmouth_2021
+ices_ling_faroe_5b_2026
+ices_norway_pout_north_sea_2026_benchmark
+ices_plaice_english_channel_7d_2026
+ices_sole_20_24_2026_summary
+ices_turbot_north_sea_2026_summary
+ices_tusk_5a14_2026
+ices_whg_27_7b_ce_k_2026
+ices_wit_27_3a47d_2026
+joint_hake_coastal_2025
+mpi_ling_lin34_2025
+mpi_snapper_sna8_2024
+noaa_atlantic_cobia_sedar58_2020
+noaa_cowcod_southern_california_2019
+noaa_greater_amberjack_south_atlantic_sedar59_2020
+noaa_pacific_coast_longnose_skate_2019
+noaa_petrale_sole_pacific_coast_2023
+noaa_quillback_california_2025
+noaa_red_grouper_south_atlantic_sedar53_2017
+noaa_snowy_grouper_south_atlantic_sedar36u_2021
+noaa_south_atlantic_red_porgy_sedar60_2020
+noaa_south_atlantic_red_snapper_sedar73_2021
+noaa_south_atlantic_spanish_mackerel_2022
+noaa_uswc_rougheye_blackspotted_2025
+noaa_vermilion_rockfish_or_wa_2021_oregon
+noaa_vermilion_rockfish_or_wa_2021_washington
+noaa_vermilion_snapper_south_atlantic_sedar55_2018
+noaa_west_coast_widow_2025
+noaa_yellowtail_rockfish_north_2025
+wcpfc_south_pacific_albacore_2024
+wcpfc_wcpo_bigeye_2023
+```
+
+</details>
+
+---
+
 # SAIO — Source Recovery, Digitization and Data Corrections
 
 [Download the 23 December 2026 release](https://github.com/PaulRegular/saio/releases/tag/saio-2026-12-23-digitization)
