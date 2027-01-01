@@ -1,6 +1,7 @@
-# GFCM English Stock Assessment Forms filed in 2021.
-gfcm_form <- function(stock, code, sea, terminal, type, family, version, benchmark = NA_integer_) {
-  id <- paste0(stock, "_2021")
+# GFCM English Stock Assessment Forms with separate reporting and reference years.
+gfcm_form <- function(stock, code, sea, terminal, type, family, version, benchmark = NA_integer_,
+                      reporting = 2021L, reference = as.character(terminal)) {
+  id <- paste(stock, reporting, sep = "_")
   manifest <- read.csv(file.path("data-raw/provenance", id, "sources.csv"))
   path <- file.path("source_cache", stock, id, manifest$file)
   stopifnot(nrow(manifest) == 1, startsWith(manifest$file, code),
@@ -12,8 +13,8 @@ gfcm_form <- function(stock, code, sea, terminal, type, family, version, benchma
     x <- trimws(gsub("[[:space:]]+", " ", unlist(strsplit(pdf[pages], "\n"))))
     x[nzchar(x)]
   }
-  stopifnot(any(grepl("Reporting year: 2021", lines(1), ignore.case = TRUE)),
-            any(grepl(paste("Reference year:", terminal), lines(1), ignore.case = TRUE)))
+  stopifnot(any(grepl(paste0("Reporting year: *", reporting), lines(1), ignore.case = TRUE)),
+            any(grepl(paste0("Reference year: *", reference), lines(1), ignore.case = TRUE)))
   register <- read.csv("database/candidates.csv", colClasses = "character", na.strings = "")
   row <- register[register$candidate_id == paste0("GFCM:", code), ]
   stopifnot(nrow(row) == 1L, row$candidate_unit_id == stock,
@@ -21,14 +22,14 @@ gfcm_form <- function(stock, code, sea, terminal, type, family, version, benchma
   stocks <- data.frame(stock_id = stock, charbonneau_id = "", authority = "GFCM",
     authority_stock_id = code, scientific_name = row$scientific_name, common_name = row$stock_name,
     area = row$assessment_area, region = sub(",.*", "", row$assessment_area), ocean = sea, notes = row$notes)
-  assessments <- data.frame(assessment_id = id, stock_id = stock, assessment_year = 2021,
+  assessments <- data.frame(assessment_id = id, stock_id = stock, assessment_year = reporting,
     terminal_year = terminal, estimate_terminal_year = terminal, assessment_type = type,
     model_family = family, model_version = version, is_current = TRUE, is_applied = TRUE,
     framework_year = benchmark, assessment_url = manifest$url, framework_url = "", data_url = manifest$url,
     model_url = "", repository_url = "", assumptions_status = "partial",
     inputs_status = "partial", outputs_status = "partial",
     notes = paste0("Selected detailed SAF. Newer advice separate. See data-raw/source_reviews/", stock, ".md."))
-  ref <- function(label) paste("GFCM SAF 2021", code, label)
+  ref <- function(label) paste("GFCM SAF", reporting, code, label)
   input <- function(type, measure, basis, year, age, value, unit, label, fleet = "", survey = "",
                     sex = "", season = "", notes = "", transformation = "none") {
     data.frame(assessment_id = id, type, measure, basis, fleet, survey, sex, region = "", season,
