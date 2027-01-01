@@ -8,4 +8,6 @@ Tables 6.1.1.1 and 6.1.1.2 report thousands of fish. Catch ages end in 4+ while 
 
 Tables 6.1.1.3–6.1.1.6 report F, SSB and N by age and annual indicators. The arithmetic F over ages 0–2 agrees within 0.001 and the age contributions sum to SSB within 2 t. Minor differences between recruitment and age-0 stock numbers reflect the coarser rounding of the age table. The annual catch output is fitted, distinct from observed landings.
 
+The historical table reports 9,700 t SSB in 2019, within one tonne of the age contributions (9,699 t). The reference-point account on PDF page 28 gives 9,644.1 t. The form does not resolve this discrepancy. Retain the historical value in the annual series.
+
 The weight plot on PDF page 10 lacks numeric axis labels in the source and has gaps. In 2015 and 2019 age-4+ catch and estimated SSB contributions are zero but estimated abundance remains positive. Neither this nor a rounded SSB-to-abundance ratio establishes weights. Age-specific fishery and stock weights remain missing, as do precise survey offsets, variance parameters and numeric uncertainty limits.
