@@ -15,7 +15,9 @@ provenance_path <- file.path(root, "data-raw/provenance", assessment_id, "source
 source_names <- c(
   "MFRI_tusk_2026_technical_report.html",
   "ICES_source_data_2026_key_22530.html",
-  "ICES_advice_2026_record_7219.html"
+  "ICES_advice_2026_record_7219.html",
+  "ICES_advice_2026_30932444.pdf",
+  "ICES_stock_graphs_2026_key_22530.html"
 )
 manifest <- read.csv(provenance_path, stringsAsFactors = FALSE,
   colClasses = "character", check.names = FALSE)
@@ -148,11 +150,11 @@ assessment_row <- data.frame(
   framework_url = "https://doi.org/10.17895/ices.pub.19663971.v1",
   data_url = "https://standardgraphs.ices.dk/ViewSourceData.aspx?key=22530",
   model_url = NA_character_, repository_url = NA_character_,
-  assumptions_status = "partial", inputs_status = "not_started", outputs_status = "partial",
+  assumptions_status = "partial", inputs_status = "partial", outputs_status = "partial",
   notes = paste(
     "The 2026 ICES assessment used SAM and fitted data through 2025.",
     "The 2026 Standard Graphs row is retained separately as a forecast.",
-    "This output-only import does not establish age-input eligibility for the full 5.a+14 unit."
+    "Regional landings, fixed M and digitized Division 5.a stock weights are partial. Native catch and survey age matrices are unresolved."
   ), stringsAsFactors = FALSE
 )
 
@@ -216,6 +218,25 @@ outputs_new <- do.call(rbind, list(
   make_output("SSB", "biomass", "SSB", "Low SSB", "High SSB", "tonnes",
     rows = forecast, scenario = "forecast", notes = forecast_note)
 ))
+
+source(file.path(root, "data-raw/scripts/ices_tusk_5a14/tusk_observations.R"), local = TRUE)
+inputs_new <- tusk_evidence(cache, assessment_id, table)
+assumptions_new <- rbind(assumptions_new,
+  assumption("M", "fixed_natural_mortality", "0.15 per year for all ages in all years.",
+    "ICES Advice 2026, usk.27.5a14, Table 5"),
+  assumption("catch", "regional_inputs",
+    "Division 5.a supplies catch at age. Subarea 14 supplies tonnes landed. Discards are negligible.",
+    "ICES Advice 2026, usk.27.5a14, pp. 2-3 and Tables 7-9",
+    "The regional totals and Table 10 differ in some years. No age allocation was inferred for Subarea 14."),
+  assumption("index", "surveys",
+    "Division 5.a spring groundfish G3239, autumn G4493 and April gillnet N2702.",
+    "ICES Advice 2026, usk.27.5a14, Table 5 and MFRI Figures 20-22",
+    "March spring survey weights enter spawning biomass. Maturity comes from the autumn survey."))
+ci_rows <- outputs_new$measure %in% c("SSB", "recruitment", "Fbar")
+outputs_new$notes[ci_rows] <- paste0(
+  ifelse(outputs_new$year[ci_rows] == 2026L, "2026 forecast. ", ""),
+  "ICES Advice 2026, usk.27.5a14, Table 10 identifies 95% confidence intervals. ",
+  "Standard Graphs key 22530 supplies the original bounds at its published precision. No SE inferred.")
 
 output_key_columns <- c("assessment_id", "type", "measure", "fleet", "survey",
   "sex", "region", "season", "year", "age", "age_group", "scenario")
@@ -283,8 +304,8 @@ assessment_existing <- assessments[assessments$assessment_id == assessment_id, ,
 assumptions_existing <- read_matching_rows(assumptions_path, assessment_id)
 inputs_existing <- read_matching_rows(inputs_path, assessment_id)
 outputs_existing <- read_matching_rows(outputs_path, assessment_id)
-if (nrow(stock_existing) > 1L || nrow(assessment_existing) > 1L || nrow(inputs_existing)) {
-  stop("Duplicate identity or unexpected input rows found for the output-only Tusk import.",
+if (nrow(stock_existing) > 1L || nrow(assessment_existing) > 1L) {
+  stop("Duplicate identity for the Tusk import.",
     call. = FALSE)
 }
 if (nrow(stock_existing) &&
@@ -296,16 +317,18 @@ if (nrow(assessment_existing) &&
   stop("Existing Tusk assessment row differs from the reviewed 2026 run.", call. = FALSE)
 }
 assert_rows_match_or_absent(assumptions_existing, assumptions_new, "assumption")
+assert_rows_match_or_absent(inputs_existing, inputs_new, "input")
 assert_rows_match_or_absent(outputs_existing, outputs_new, "output")
 
 cat("Verified ICES tusk 2026 source import.\n")
 cat("Outputs:", nrow(outputs_new), "aggregate annual estimates; 1979-2025 fitted and 2026 forecast.\n")
-cat("Inputs: 0 numeric model-input rows; age-input eligibility remains unresolved for the full 5.a+14 unit.\n")
+cat("Verified", nrow(inputs_new), "partial input records.\n")
 
 if (write_mode) {
   if (!nrow(stock_existing)) append_csv(stock_row, stocks_path)
   if (!nrow(assessment_existing)) append_csv(assessment_row, assessments_path)
   if (!nrow(assumptions_existing)) append_csv(assumptions_new, assumptions_path)
+  if (!nrow(inputs_existing)) append_csv(inputs_new, inputs_path)
   if (!nrow(outputs_existing)) append_csv(outputs_new, outputs_path)
 
   source(file.path(root, "data-raw/scripts/shared/candidate_register_io.R"), local = TRUE)
@@ -313,23 +336,8 @@ if (write_mode) {
   candidates <- read.csv(candidate_path, stringsAsFactors = FALSE,
     na.strings = c("", "NA"), check.names = FALSE)
   ci <- which(candidates$candidate_id == candidate_id)
-  if (length(ci) != 1L || candidates$eligibility[ci] != "unresolved") {
-    stop("Expected one unresolved ICES tusk candidate.", call. = FALSE)
-  }
-  candidates$matched_stock_id[ci] <- stock_id
-  candidates$match_status[ci] <- "matched"
-  candidates$import_status[ci] <- "partial"
-  candidates$output_evidence[ci] <- paste(
-    "ICES Standard Graphs key 22530 provides 1979-2025 aggregate total biomass, SSB, age-1 recruitment, and Fbar ages 7-10, with source Low/High bounds; it also has a 2026 forecast for total biomass, SSB, and recruitment.",
-    "No numerical N-at-age or F-at-age surfaces were recovered. The interval coverage level is not stated."
-  )
-  candidates$decision_reason[ci] <- paste(
-    "Eligibility remains unresolved for the current combined 2026 ICES unit. Official aggregate outputs are now preserved in the canonical database, but the public sources reviewed do not establish complete age-specific inputs for both 5.a and 14. Do not infer full-unit age-data eligibility from Iceland-only figures."
-  )
-  candidates$notes[ci] <- paste(
-    candidates$notes[ci],
-    "A partial output-only record was added for the 2026 current unit: aggregate historical outputs through 2025 and the reported 2026 forecast. Age-specific input and N/F-at-age gaps remain unresolved; no translation eligibility is implied."
-  )
+  if (length(ci) != 1L) stop("Expected one ICES tusk candidate.", call. = FALSE)
+  candidates[ci, ] <- tusk_candidate(candidates[ci, , drop = FALSE])
   replace_candidate_register_row(candidate_path, ci,
     candidates[ci, , drop = FALSE], candidate_id)
 

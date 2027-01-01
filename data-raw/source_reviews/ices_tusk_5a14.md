@@ -1,78 +1,125 @@
 # Tusk in ICES Division 5.a and Subarea 14 (`usk.27.5a14`)
 
-SAIO stock `ices_tusk_5a14`. Assessment `ices_tusk_5a14_2026`.
+SAIO stock `ices_tusk_5a14`, assessment `ices_tusk_5a14_2026`.
+Reviewed 2027-01-01.
 
-Review date: 2026-10-30
+## Combined assessment
 
-## Unit and current assessment
+The [English 2026 ICES advice](https://ndownloader.figshare.com/files/65495892)
+and [MFRI technical report](https://www.hafogvatn.is/static/extras/images/08_usk_2026_1_techreport_en.html)
+cover Iceland and East Greenland as one stock. The 2026 production model
+uses SAM. Historical outputs span 1979–2025. The 2026 estimates are forecasts.
+The stock qualifies for age-structured curation with partial coverage in
+all three status fields.
 
-The 2026 ICES inventory, advice record 7219, and Standard Graphs key 22530
-identify one current unit covering Icelandic Division 5.a and East Greenland
-Subarea 14. The latest detailed assessment report located is MFRI's 2026 tusk
-report. It describes the 2026 production assessment as SAM and reports model
-estimates through 2025; 2026 is a forecast. The 2022 ICES benchmark and MFRI's
-2023 report are useful method context, but are not substitutes for current
-run-matched input files.
+The October 2026 screen left eligibility unresolved because it could not
+establish how East Greenland entered the assessment. Page 2 of the ICES advice
+identifies the different contributions. Division 5.a supplies the catch-at-age
+and survey information. Subarea 14 supplies landed tonnes. Table 5 lists
+international landings, commercial ages, lengths and weights, three Icelandic
+surveys, the biological inputs and natural mortality. These statements support
+the regional input records. No Icelandic ages, indices or weights were
+assigned to East Greenland.
 
-## Screening decision
+## Regional catch data
 
-The candidate is **screened with eligibility unresolved** for the current
-combined 5.a+14 unit. Public sources clearly document age-structured inputs and
-outputs for Icelandic waters, but the accessible evidence does not establish a
-complete age-specific data set or the model's treatment of Subarea 14.
+Tables 8 and 9 give calendar-year landings by country. The 94 records preserve
+the two published regional totals in tonnes for 1979–2025, the years of the
+assessment summary. The 2025 totals are preliminary. Table 7 confirms the
+2025 split. Discards are described as negligible. Division 5.a landings are
+a source for the age-structured catch data. A separate aggregate biomass
+likelihood for those landings has not been established. No national totals
+were added as separate fleets. The precise years and weights assigned to
+individual catch observations within the likelihood remain unverified.
 
-| Component | Verified evidence | Limitation for the combined unit |
-|---|---|---|
-| Commercial catch-at-age | The 2026 report says commercial otolith ages are used in SAM and shows catch numbers-at-age and biomass-at-age for 5.a. Aged otoliths are reported for 1981–1983, 1985, 1987, and 1991–2025. | The report discusses 14-area landings separately and says no catch weight-at-age data are available from area 14. The current report and inaccessible annex do not show whether or how 14-area catches enter the SAM age structure. |
-| Survey age information | The report presents age-disaggregated SMB spring-survey indices from 1985 and SMH autumn-survey indices from 1996. | These are Icelandic 5.a data. Exact age ranges, annual matrices, and use in the current SAM fit need the current annex or native inputs. No age-specific Subarea 14 index was verified. |
-| Catch weights | The 2026 report presents commercial catch weight-at-age for 5.a. | No matching area-14 catch weight-at-age data are reported. |
-| Stock weights | The 2026 report presents SMB spring-survey stock weight-at-age for 5.a since 1985. | Full-unit coverage, exact annual values, and representation of area 14 are not established. |
-| Maturity | The 2026 report says maturity-at-age is calculated from SMH maturity-at-length and age-length distributions and is used to calculate spawning biomass. | This documents Icelandic 5.a biology; matching Subarea 14 inputs were not found. |
-| Natural mortality | MFRI's 2023 report documents an assumed M of 0.15 per year for the age groups in its assessment. | The 2026 report refers to the 2023 stock annex for model settings, but the annex metadata has no attached file. The exact 2026 setting and its application to Subarea 14 remain unverified. |
-| Timing | SMB is conducted in March, SMH in autumn, and the inshore gillnet survey in April. | Exact fractional-year timing in the current SAM inputs and any Subarea 14 timing were not recovered. |
-| Official outputs | The 2026 report/ICES sources provide SSB, total stock biomass, recruitment at age 1, catch, and Fbar ages 7–10 with uncertainty. | The reviewed current sources do not provide machine-readable N-at-age or F-at-age arrays. Available reported quantities are aggregate. |
+The combined catch in Table 10 agrees with [Standard Graphs key 22530](https://standardgraphs.ices.dk/ViewSourceData.aspx?key=22530)
+for all 47 historical years. It equals the sum of Tables 8 and 9 in 34
+years. Eight discrepancies are one tonne in absolute value. Larger differences
+are shown below, with the assessment summary minus the two regional totals.
 
-The 2023 MFRI report describes sparse historical age sampling and limited
-5.a catch weight-at-age coverage; it states that no catch weight-at-age data
-are available for area 14. The 2022 benchmark describes the earlier SAM
-configuration and its age-specific inputs, but those numeric matrices must not
-be reused as if they were the 2026 production run. The 2023 stock-annex API
-record reports no attached file, and no current native input object was
-recovered. This is therefore not source-ready as a complete 5.a+14
-age-input set. If current run-matched files become available, reassess the full
-unit; do not silently narrow it to 5.a or extrapolate Icelandic inputs to 14.
+| Year | Division 5.a (t) | Subarea 14 (t) | Table 10 (t) | Difference (t) |
+| --- | ---: | ---: | ---: | ---: |
+| 2014 | 6,163 | 254 | 6,469 | 52 |
+| 2015 | 4,836 | 1,599 | 6,493 | 58 |
+| 2020 | 3,187 | 157 | 3,411 | 67 |
+| 2023 | 3,047 | 764 | 3,823 | 12 |
+| 2025 | 2,105 | 457 | 3,019 | 457 |
 
-## Imported partial current-unit record
+Only in 2025 does the summary equal the Division 5.a total plus twice the
+Subarea 14 total. Table 7 gives 2,562 t for 2025. The cause of the difference
+and the numeric total used inside SAM are unresolved. The two regional
+series retain their original values. No replacement total was calculated for
+import. MFRI's separate landing tables also differ slightly in some years,
+including 2015. Both regional series here use the same ICES advice edition.
 
-The 2026 ICES Standard Graphs source table is now represented in the canonical
-database as an output-only partial assessment record. It contributes 191
-aggregate output rows: 1979–2025 total biomass, SSB, age-1 recruitment, and
-Fbar for ages 7–10 (188 rows), plus 2026 forecast values and lower/upper bounds
-for total biomass, SSB, and recruitment (3 rows). The 2026 forecast is kept
-separate from the fitted historical series. Lower and upper values are stored
-as the source bounds in `lwr` and `upr`; the reviewed report and Standard Graphs
-page do not identify their interval coverage level, so no confidence level or
-standard error is inferred.
+## Biology and observations
 
-No numeric model-input rows were imported. The assessment record therefore
-has `inputs_status = not_started`, `outputs_status = partial`, and the
-candidate remains **eligibility unresolved** for age-disaggregated curation of
-the combined 5.a+14 unit. This output import does not establish translation
-eligibility. The committed provenance manifest is
-`data-raw/provenance/ices_tusk_5a14_2026/sources.csv`; the source files remain in the
-gitignored local cache.
+Table 5 specifies M = 0.15 per year for all ages in every year. The fixed
+vector is recorded once for ages 1–10. The 2026 spring and autumn survey
+fits show these ten ages. The [2022 benchmark](https://doi.org/10.17895/ices.pub.19663971.v1)
+working document WD03 describes age 10 as the plus group. MFRI's 2026
+figures label the terminal panel 10. The precise current aggregation code
+remains unverified.
 
-## Sources
+The Icelandic spring groundfish survey (G3239) supplies stock weights.
+The autumn survey (G4493) supplies the maturity observations. The April
+gillnet survey (N2702) is the third index. MFRI describes March spring
+weights as the mean weights used for spawning biomass. The exact survey
+fractions and the numerical catch-at-age and survey data are unresolved.
+Figures 20–23 distinguish observations from fits, but the plotted index
+scale does not specify enough detail to recover original magnitudes reliably.
 
-- [MFRI 2026 technical report](https://www.hafogvatn.is/static/extras/images/08_usk_2026_1_techreport_en.html)
-- [MFRI 2026 advice](https://www.hafogvatn.is/static/extras/images/08_usk_2026_1_advice_en.html)
-- [ICES 2026 Standard Graphs, key 22530](https://standardgraphs.ices.dk/ViewCharts.aspx?key=22530)
-- [ICES 2026 source data](https://standardgraphs.ices.dk/ViewSourceData.aspx?key=22530)
-- [ICES 2026 advice record 7219](https://asd.ices.dk/viewAdvice/7219)
-- [MFRI 2023 technical report](https://www.hafogvatn.is/static/extras/images/19-tusk_tr1388162.pdf)
-- [ICES WKICEMP 2022 benchmark](https://doi.org/10.17895/ices.pub.19663971.v1)
-- [ICES 2023 stock-annex metadata](https://doi.org/10.17895/ices.pub.23599668.v1)
+### Figure 15 stock weights
 
-The source files, revisions, retrieval date, sizes, and SHA-256 hashes are
-recorded in the gitignored local cache at
-`source_cache/ices_tusk_5a14/ices_tusk_5a14_2026/sources.csv`.
+The importer reads the original 1728 by 1152 PNG embedded in the English
+report. It uses the year ticks from 1985 to 2025 and two labelled horizontal
+grid lines in each age panel. The bars extend above and below a horizontal
+mean. Adjacent bars partly overlap. The cohort colour repeats after twelve
+years. A narrow strip on the left of each bar identifies its visible edge.
+A wider scan for the same cohort colour must yield that same endpoint.
+A mark must span at least two rows and lie on one side of the mean.
+The importer omits 12 ambiguous marks, the unplotted age 1 and the 2026
+survey year. It makes no substitutions for those gaps.
+
+The 357 retained weights for ages 2–10 are approximate readings in grams
+per fish labelled `digitized`. They describe the survey-based stock weights
+in Division 5.a. One image pixel corresponds to 0.19–4.64 g depending on
+the panel. The test compares independent readings at the first year, peaks,
+intermediate and terminal years, checks the twelve gaps, and retains the
+source panel units. Resolution is separate from biological uncertainty.
+The native input matrix and any internal replacements or smoothing have
+not been recovered. Maturity and catch weights remain unresolved.
+
+## Output checks
+
+The 191 aggregate output rows preserve Standard Graphs estimates through
+2025 and the 2026 forecast for recruitment at age 1, SSB and total biomass.
+Table 10 states that High and Low delimit 95% confidence intervals. Its
+recruitment and SSB series match Standard Graphs at the displayed precision.
+Fishing mortality for ages 7–10 differs by up to 0.005 per year because
+Table 10 prints fewer decimals. The [published graph table](https://standardgraphs.ices.dk/ViewCharts.aspx?key=22530)
+identifies the 2.5% and 97.5% limits. It also rounds some Fbar entries
+to two decimals. The more precise Standard Graphs source data are retained
+without changing values or limits. Total biomass is
+absent from Table 10, so its interval coverage remains unspecified.
+Numbers and fishing mortality at age remain unavailable.
+
+## Native source search
+
+The [2023 stock-annex record](https://doi.org/10.17895/ices.pub.23599668.v1)
+had no attached file in the Figshare API, including version 1.
+The public SAM directories [usk5a14](https://stockassessment.org/datadisk/stockassessment/userdirs/user3/usk5a14/data/)
+and [tuskIceland](https://stockassessment.org/datadisk/stockassessment/userdirs/user3/tuskIceland/data/)
+both end their catch matrices in 2020 and their survey and stock-weight
+data in 2021. The latter case also uses ages 3–8. Neither is the 2026
+production run. A search of ICES TAF did not identify matching files.
+The [2023 MFRI report](https://www.hafogvatn.is/static/extras/images/19-tusk_tr1388162.pdf)
+and benchmark describe earlier methods. No observations were transferred
+from those runs.
+
+The [manifest](../provenance/ices_tusk_5a14_2026/sources.csv) gives URLs,
+retrieval dates, sizes and checksums for the original files under
+`source_cache/ices_tusk_5a14/ices_tusk_5a14_2026/`. The outstanding request is
+for the 2026 SAM data and configuration with catch, stock and catch weights,
+maturity, index scales, survey timing and regional catch accounting, together
+with the fitted age-specific outputs.
