@@ -43,3 +43,18 @@ document ages conditional on length. In particular, the western document
 describes a preliminary base case. Verify the adopted models and paired
 length distributions before interpreting any age samples as annual stock
 or fleet compositions.
+
+Other historical labels also need care before counting new age-based runs.
+
+- The [2026 ICCAT review, section 12.6](https://iccat.int/Documents/Meetings/Docs/2026/Reports/2026_SCRS_ENG.pdf#page=46)
+  evaluates bluefin status through 2024. Keep the eastern Atlantic and
+  Mediterranean unit distinct from the western unit, even though they
+  share a management procedure. Identify the exact assessment behind
+  the status check before extracting older VPA series.
+- The [2025 Indian Ocean bigeye assessment](https://iotc.org/sites/default/files/documents/2025/11/IOTC-2025-WPTT27-15rev4-BET_stock_synthesis.pdf)
+  uses lengths, tagging and catch rates. Its age-based population model
+  does not establish the availability of observed catch numbers at age.
+- The [South African hake methods](https://open.uct.ac.za/items/9e6df082-7f0c-4090-a488-1a39f876937a)
+  describe two species fitted jointly to age-length keys and length
+  frequencies. Establish how the official assessment separates commercial
+  catches by species before linking the shallow and deep-water labels.
