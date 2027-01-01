@@ -3,6 +3,7 @@ id <- "dfo_herring_sog_2025"
 cache <- file.path("source_cache", "dfo_herring_sog", id)
 revision <- "806896bf596b7f5799fd3d723b2fa631a3b210a5"
 reference <- paste0("https://github.com/pbs-assess/herringfsar/tree/",revision,"/data/SOG_DDM_omGrid")
+framework <- "https://publications.gc.ca/collections/collection_2026/mpo-dfo/fs70-5/Fs70-5-2024-066-eng.pdf"
 report <- "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41320013.pdf"
 files <- c("fit_parBatSOG_OMgrid_h.70_3","fit_parBatSOG_OMgrid_h.70_2",
   "fit_parBatSOG_OMgrid_h.70_4","fit_parBatSOG_MbhGrid_h.71","fit_parBatSOG_OMgrid_h.70_5")
@@ -54,6 +55,61 @@ ensemble_interval <- function(name) {
     v[j[vapply(c(.025,.975),function(p)which(cdf>=p)[1],integer(1))]]
   }))
 }
+# The reported adult numbers are the survivors of the previous year.
+# Five fleets use pulse removals. Only the three fisheries remove fish.
+sog_numbers <- function(fit) {
+  d <- fit$data
+  h <- fit$posts
+  stopifnot(all(d$selType_g == 0), all(d$selX_g == 0), all(d$tvSelFleets == 0),
+    all(d$mortType_g == 0), all(d$fleetTiming_g <= d$spawnTiming),
+    all(d$fleetType_g == c(1, 1, 1, 0, 0)), d$initMethod == "nums",
+    d$initFcode_p == 0, d$juveMage == 1, all(h$U_ipgt[, , 4:5, ] == 0),
+    all(h$U_ipgt >= 0 & h$U_ipgt < 1), all(h$selBeta_ipg > 0))
+
+  # SISCA.cpp applies the positivity adjustment after each gear.
+  posfun <- function(x) {
+    i <- x < 1e-6
+    x[i] <- 1e-6 / (2 - x[i] / 1e-6)
+    x
+  }
+  ages <- 1:10
+  draws <- nrow(h$M0_ip)
+  selectivity <- array(0, c(draws, 10, 3))
+  for (g in 1:3) {
+    logistic <- function(age) plogis(log(19) * (age - h$selAlpha_ipg[, 1, g]) / h$selBeta_ipg[, 1, g])
+    for (a in d$minAge_g[g]:10) selectivity[, a, g] <- logistic(a) / logistic(10)
+  }
+  # Unfished initial survival uses M0 at every age, including the 10+ group.
+  initial <- exp(-outer(h$M0_ip[, 1], ages - 1))
+  initial[, 10] <- initial[, 10] / (1 - exp(-h$M0_ip[, 1]))
+  n <- initial * h$Rinit_ip[, 1] * h$initNmult_iap[, , 1]
+  numbers <- array(NA_real_, c(draws, 10, 73))
+  sb <- matrix(NA_real_, draws, 73)
+  for (t in 1:73) {
+    numbers[, , t] <- n
+    m <- h$M_iapt[, , 1, t]
+    at_spawn <- n * exp(-d$spawnTiming * m)
+    end <- n * exp(-m)
+    for (g in 1:5) {
+      if (g <= 3) {
+        retained <- 1 - h$U_ipgt[, 1, g, t] * selectivity[, , g]
+        end <- end * retained
+        at_spawn <- at_spawn * retained
+      }
+      end <- posfun(end)
+      at_spawn <- posfun(at_spawn)
+    }
+    sb[, t] <- drop(at_spawn %*% (d$W_apt[, 1, t] * fit$ctlList$hypo$matVec))
+    n <- cbind(h$R_ipt[, 1, t + 1], end[, 1:9])
+    n[, 10] <- n[, 10] + end[, 10]
+  }
+  # Verify every draw against separately saved production summaries.
+  stopifnot(max(abs(sb - h$SB_ipt[, 1, 1:73])) < 1e-8,
+    max(abs(numbers[, 2, ] - h$R2_ipt[, 1, 1:73])) < 1e-8,
+    max(abs(numbers[, 1, ] - h$R_ipt[, 1, 1:73])) < 1e-8)
+  numbers
+}
+
 outputs <- list()
 for(spec in list(c("SB_ipt","biomass","SSB","thousand t"),
                  c("R_ipt","recruitment","recruitment","million fish"))) {
@@ -70,6 +126,31 @@ outputs[[length(outputs)+1L]] <- output("mortality","natural_mortality_at_age",a
   rep(yy,each=10),rep(aa,73),
   lwr=ci[,1],upr=ci[,2],
   notes="Weighted posterior mean estimated density-dependent/time-varying M with weighted-mixture 95% credible limits. Juvenile age 1 differs from ages 2+. Not a fixed baseline; no source M made an input.")
+# Beginning-of-year numbers reconstructed within draws. Sum within a
+# draw before calculating the ensemble limits for the total population.
+for (j in seq_along(fits)) {
+  numbers <- sog_numbers(fits[[j]])
+  fits[[j]]$posts$N_iat <- numbers
+  fits[[j]]$posts$total_it <- apply(numbers, c(1, 3), sum)
+}
+n_ci <- ensemble_interval("N_iat")
+total_ci <- ensemble_interval("total_it")
+n_reference <- paste(reference, "and SISCA.cpp, initialization and cohort equations")
+n_note <- paste(
+  "Start of model year, ages 1-10+. Reconstructed in each draw from initial abundance,",
+  "recruitment, M and gear-specific removals. Weighted posterior mean and equal-tail",
+  "95% mixture limits. Verified against saved age-2 numbers and spawning biomass."
+)
+n_at_age <- output("population", "numbers_at_age", as.vector(ensemble_mean("N_iat")),
+  "million fish", rep(yy, each = 10), rep(aa, length(yy)),
+  age_group = rep(c(rep("", 9), "10+"), length(yy)),
+  lwr = n_ci[, 1], upr = n_ci[, 2], notes = n_note)
+n_total <- output("population", "total_numbers", as.vector(ensemble_mean("total_it")),
+  "million fish", yy, lwr = total_ci[, 1], upr = total_ci[, 2],
+  notes = paste(n_note, "Summed ages within each draw."))
+n_at_age$source_reference <- n_total$source_reference <- n_reference
+outputs <- c(outputs, list(n_at_age, n_total))
+
 # Preserve component modes without presenting them as posterior ensemble states.
 for(j in seq_along(fits)) {
   z <- fits[[j]]$repOpt$N_apt[,1,seq_along(yy)]
@@ -107,8 +188,8 @@ stock <- pacific_database_row("stocks",stock_id="dfo_herring_sog",authority="DFO
 assessment <- pacific_database_row("assessments",assessment_id=id,stock_id=stock$stock_id,
   assessment_year=2025,terminal_year=2023,estimate_terminal_year=2023,assessment_type="full",
   model_family="SISCAH",model_version="Five-model DDM ensemble",is_current=TRUE,is_applied=TRUE,
-  assessment_url=report,framework_url=report,data_url=reference,model_url=reference,
+  assessment_url=report,framework_url=framework,data_url=reference,model_url=reference,
   repository_url="https://github.com/pbs-assess/herringfsar",
   assumptions_status="partial",inputs_status="partial",outputs_status="partial",
-  notes="Detailed public operating-model ensemble underpinning 2025 full MSE; 1951-2023 historical states. Interim DIM through 2025 reported separately, not mixed. No original survey age compositions or posterior ensemble N/F draws.")
+  notes="Detailed public operating-model ensemble underpinning 2025 full MSE; 1951-2023 historical states. Interim DIM through 2025 reported separately, not mixed. No spawn survey age observations. N and total abundance reconstructed within posterior draws. Fishery removals are discrete.")
 append_pacific_case(stock,assessment,assumptions,do.call(rbind,inputs),do.call(rbind,outputs))

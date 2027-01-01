@@ -320,6 +320,40 @@ audit_canadian <- function(db) {
       check(y, "SSB", "thousand t", mean_series("SB_ipt"))
       check(y, "recruitment", "million fish", mean_series("R_ipt"), 1)
       check(y, "natural_mortality_at_age", "per year", mean_series("M_iapt", 10), 1:10)
+      # The native posterior gives age 1 and age 2 independently of the
+      # reconstruction. Verify the age sums separately for each year.
+      n <- subset(y, measure == "numbers_at_age")
+      total <- subset(y, measure == "total_numbers")
+      stopifnot(nrow(n) == 730L, nrow(total) == 73L,
+        all(n$source_type == "derived_source_output"),
+        all(n$age_group[n$age == 10L] == "10+"),
+        all(n$lwr > 0 & n$lwr < n$value & n$value < n$upr),
+        all(total$lwr > 0 & total$lwr < total$value & total$value < total$upr))
+      check(subset(n, age == 1), "numbers_at_age", "million fish", mean_series("R_ipt"), 1)
+      check(subset(n, age == 2), "numbers_at_age", "million fish", mean_series("R2_ipt"), 2)
+      check(total, "total_numbers", "million fish", tapply(n$value, n$year, sum))
+      stopifnot(abs(total$value[total$year == 2023] - 6705.020374) < 1e-5,
+        abs(n$value[n$year == 2023 & n$age == 10] - 1.822261) < 1e-6)
+      # Check 1951 directly from the unfished initial survival, including
+      # the 10+ accumulation. Derive the interval on sums of draws.
+      initial <- lapply(fits, function(f) {
+        h <- f$posts
+        surv <- exp(-h$M0_ip[, 1])
+        s <- outer(surv, 0:9, "^")
+        s[, 10] <- s[, 10] / (1 - surv)
+        s * h$initNmult_iap[, , 1] * h$Rinit_ip[, 1]
+      })
+      prob <- c(0.34, rep(0.165, 4))
+      check(subset(n, year == 1951), "numbers_at_age", "million fish",
+        matrix(drop(vapply(initial, colMeans, numeric(10)) %*% prob), 1, dimnames = list("1951", NULL)), 1:10)
+      raw <- unlist(lapply(initial, rowSums))
+      mass <- rep(prob / 2000, each = 2000)
+      ord <- order(raw)
+      limits <- vapply(c(0.025, 0.975), function(p)
+        raw[ord[which(cumsum(mass[ord]) >= p)[1]]], numeric(1))
+      stopifnot(abs(limits[1] - total$lwr[total$year == 1951]) < 1e-7,
+        abs(limits[2] - total$upr[total$year == 1951]) < 1e-7)
+
       bt <- read.csv(file.path(dir, "ensOM_meanPars.csv"))$BT
       stopifnot(round(bt, 2) == 84.33, grepl("84.33", p[26], fixed = TRUE))
       check(y, "published_terminal_SSB", "thousand t", c("2023" = bt))

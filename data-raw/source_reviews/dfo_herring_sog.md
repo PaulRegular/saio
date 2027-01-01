@@ -14,8 +14,10 @@ Neither its states nor the interim 2025 summary replace the detailed DDM record.
 The report, five native objects, control, production DDM code, summary tables
 and public reporting code are cached in `source_cache/dfo_herring_sog/`, with
 checksums and revision `806896bf596b7f5799fd3d723b2fa631a3b210a5`.
-The framework Research Document is still cited as in preparation by the stock
-update; source code and production controls supply the recoverable details.
+The [published framework, Research Document 2024/066](https://publications.gc.ca/collections/collection_2026/mpo-dfo/fs70-5/Fs70-5-2024-066-eng.pdf)
+describes fishery age compositions for gears 1–3 and the spawn survey index
+(PDF pages 15 and 52). The five native models establish which observations
+actually enter this run. The survey age weights are zero in all five.
 
 ## Inputs and definitions
 
@@ -60,9 +62,28 @@ Historical posterior mean SSB, recruitment and M, with 95% equal-tail limits
 from the weighted empirical posterior mixture, are recoverable. Limits are
 not averages of component limits. The resampled `wtPosts` mean differs through
 Monte Carlo sampling and is not substituted for the deterministic mixture.
-Component MPD N is retained under separate OM-specific measures. The native
-posterior files omit N draws; component modes are not averaged and called
-posterior ensemble N. Exploitation fractions are not instantaneous F-at-age.
+Component MPD N remains separate under OM-specific measures.
+
+## Reconstructed abundance, 1951–2023
+
+The public objects omit the posterior N array but contain the quantities
+needed to reproduce it. The importer follows the archived `SISCA.cpp`
+equations within each of the 2,000 draws per operating model. It initializes
+numbers with unfished survival, including the 10+ accumulator, and applies
+the fitted initial multipliers. Annual survival combines natural mortality
+with the three successive fishery removals. Selectivity uses the fitted
+age at 50%, the distance to 95%, the gear-specific minimum age and the
+normalization at age 10. Recruitment enters at age 1.
+
+For every scenario, year and draw, the reconstructed numbers reproduce
+the saved age-1 and age-2 abundances and spawning biomass within 1e-8
+in their native units. The 730 age estimates and 73 totals in million
+fish represent the start of the model year. The total and its 95% limits
+use the sum across ages in each draw before mixing the five posterior
+distributions. No 2024 projection is included. These derived quantities
+are separate from the observed spawning index. Fishing removes a fraction
+of vulnerable fish at a specified time. The reported exploitation fractions
+cannot be read as instantaneous fishing mortality at age.
 
 ## Source coverage and gaps
 
