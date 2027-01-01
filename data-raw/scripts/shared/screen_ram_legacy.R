@@ -72,6 +72,10 @@ verify_ram <- function() {
   stopifnot(length(ids) == 315L, !anyDuplicated(reviewed$ram_stock_id),
             setequal(ids, reviewed$ram_stock_id))
   inventory <- screen_ram(read_ram("v4.66"), ids)
+  inventory$reviewed_follow_up <- reviewed$follow_up[match(inventory$ram_stock_id, reviewed$ram_stock_id)]
+  stopifnot(setequal(inventory$reviewed_follow_up[!is.na(inventory$reviewed_follow_up) &
+                                                  nzchar(inventory$reviewed_follow_up)],
+                     reviewed$follow_up[nzchar(reviewed$follow_up)]))
   stopifnot(nrow(inventory) == 1438L, !anyDuplicated(inventory$ram_stock_id))
   inventory
 }

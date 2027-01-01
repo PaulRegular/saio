@@ -72,3 +72,23 @@ Check the accepted run and its area first. The two
 delay-difference models. South Africa's 2025 review gives replacement yields by coast
 for monkfish. This does not establish catch or survey ages. Continue to require
 English documentation of the detailed assessment before curation.
+
+## Checks beyond the study list
+
+Of the 906 other chordate IDs, 192 shared a scientific name with an assessed stock,
+559 matched only a name in the register, and 155 had neither match at this checkpoint.
+These are starting points for checking stock boundaries. For instance, the combined
+Namibian stock has two species in SAIO. Use the reviewed follow-up key for it. Bering
+Sea and Aleutian Islands Kamchatka flounder (KMFLOUNBSAI) is already in the register
+as NOAA:10002 under a different scientific name. The [NOAA report](https://apps-afsc.fisheries.noaa.gov/plan_team/2022/BSAIkamchatka.pdf)
+includes sparse survey ages. The fishery age series remains unverified.
+
+Two Atlantic States Marine Fisheries Commission leads warrant a closer look.
+
+- [Weakfish, 2025](https://asmfc.org/wp-content/uploads/2025/08/WeakfishAssessmentUpdate_August2025.pdf)
+  (WEAKFISHATLC) has two fleets and ages through 6+ in the update covering 1982–2023.
+  Look for the numerical age inputs and check which surveys can be resolved by age.
+- [Atlantic croaker, 2026](https://asmfc.org/wp-content/uploads/2026/12/AtlanticCroakerBenchmarkStockAssmt_PeerReviewReport_Nov2026_1.pdf)
+  (ATLCROAKMATLC) needs a new crosswalk. The benchmark splits the fishery at Cape
+  Lookout. Some surveys provide only length data. Check each current unit separately
+  before assigning the historical observations.
