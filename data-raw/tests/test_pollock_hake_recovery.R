@@ -10,7 +10,7 @@ mat <- function(rows, what, years, ages, unit) {
   stopifnot(nrow(y) == length(years)*length(ages), all(y$unit==unit),
             all(y$year == rep(years,each=length(ages))), all(y$age == rep(ages,length(years))),
             all(is.finite(y$value)), all(y$value>=0))
-  if(endsWith(what,"_reconstructed") || (what=="fishing_mortality_at_age" && y$assessment_id[1]==ids[1])){
+  if (endsWith(what, "_reconstructed")) {
     stopifnot(all(y$source_type=="derived_source_output"), all(is.na(y$se)), all(is.na(y$lwr)), all(is.na(y$upr)),
               all(y$age_group[y$age==max(ages)]==paste0(max(ages),"+")))
   }
@@ -34,9 +34,10 @@ advance <- function(survivors) {
 ai <- out[out$assessment_id==ids[1],]
 years <- 2008:2024
 N <- mat(ai,"numbers_at_age",years,1:15,"billion fish")
-F <- mat(ai,"fishing_mortality_at_age",years,1:15,"per year")
+F <- mat(ai,"fishing_mortality_at_age_reconstructed",years,1:15,"per year")
 A <- annual(ai,"Fbar",years)
-stopifnot(!any(ai$measure=="fishing_mortality_at_age" & ai$year<2008),
+stopifnot(!any(ai$measure=="fishing_mortality_at_age"),
+          !any(ai$measure=="fishing_mortality_at_age_reconstructed" & ai$year<2008),
           identical(A,c(.007,.011,.009,.009,.007,.020,.016,.006,.007,.008,.008,.006,.011,.006,.011,.014,.021)),
           max(abs(rowMeans(F)-A)) < 1e-12)
 selectivity <- sweep(F,1,F[,15],"/")

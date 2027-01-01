@@ -72,6 +72,8 @@ The 15 values for 2024 retain their previous estimates. Their provenance
 has been corrected from official_table to derived_source_output. The
 original import helper used the first of two source_type arguments.
 
+The 255 rates are stored as `fishing_mortality_at_age_reconstructed`
+to distinguish the derived block from a full reported mortality matrix.
 All 255 reconstructed rates reproduce the source age means. The forward
 check uses reported beginning-year N, instantaneous F and constant M.
 Allow half the displayed last digit for each input, 0.0005 billion fish

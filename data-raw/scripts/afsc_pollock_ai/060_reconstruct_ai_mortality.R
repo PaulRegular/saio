@@ -28,7 +28,7 @@ ai_reconstruct_mortality <- function(outputs, root = ".") {
   # selectivity, so the scale cancels in this ratio.
   F <- outer(annual$V2, sel / mean(sel))
   stopifnot(max(abs(rowMeans(F) - annual$V2)) < 1e-12)
-  data.frame(assessment_id = id, type = "mortality", measure = "fishing_mortality_at_age",
+  data.frame(assessment_id = id, type = "mortality", measure = "fishing_mortality_at_age_reconstructed",
              fleet = "Combined fishery", survey = NA_character_, sex = "combined",
              region = "Aleutian NRA", season = NA_character_, year = rep(2008:2024,each = 15),
              age = rep(1:15,17), age_group = rep(c(rep(NA_character_,14),"15+"),17),
