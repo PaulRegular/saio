@@ -73,7 +73,7 @@ Namibian stock has two species in SAIO. Use the reviewed follow-up key for it.
 
 ## Further source checks
 
-The next 15 assessments have partial input and output coverage. The linked reviews
+The next 18 assessments have partial input and output coverage. The linked reviews
 identify the run, units, sources, and any values read from plots. The historical
 identifiers guided the search. Stock boundaries and the use of an assessment for advice
 come from the corresponding agency.
@@ -88,3 +88,10 @@ come from the corresponding agency.
 | KMFLOUNBSAI | [Kamchatka flounder](../afsc_kamchatka_flounder_bsai.md) | Reuse NOAA:10002 despite the different scientific name. The 2026 projection relies on the 2024 full assessment. Only the survey provides age distributions. |
 | WEAKFISHATLC | [Atlantic weakfish](../asmfc_weakfish_atlantic.md) | ASMFC retained the 2019 assessment after declining to use the 2025 update for management. Catch and survey ages remain incomplete. |
 | ATLCROAKMATLC | [Northern croaker](../asmfc_atlantic_croaker_north.md) and [southern croaker](../asmfc_atlantic_croaker_south.md) | The 2026 benchmark splits the fishery at Cape Lookout. Retain the two new units separately. Observations by age conditional on length could not be recovered in full. |
+| MEGVII-VIIIabd | [Northern megrim](../ices_megrim_north_7b_k8abd.md) and [southern megrim](../ices_meg_27_8c9a.md) | The original lead covers the northern unit only. The November 2026 working group chapters give catch numbers by age for both areas. Neither supplies a verified individual weight schedule. |
+| CHTRACCH | [Chilean jack mackerel](../sprfmo_chilean_jack_mackerel.md) | SC14 uses the same fishery data for a single stock and two regional components. Preserve one assessment with separate output scenarios. Far North has length frequencies only. |
+
+The [northern](https://github.com/ices-advice/2026_hke.27.3a46-8abd/blob/main/2026_hke.27.3a46-8abd_assessment/data.R) and [southern](https://github.com/ices-advice/2026_hke.27.8c9a/blob/main/2026_hke.27.8c9a_assessment/data.R)
+European hake analyses use length observations. The [2025 western and central Pacific skipjack files](https://github.com/PacificCommunity/ofp-sam-skj-2025-diagnostic/tree/f33de3a9d6f3acb02a0717340c1cc325f89f2eb6)
+contain length frequencies, catch, catch rates and tagging data. Fitted age distributions in these
+models do not provide observed ages. Retain the current screening decisions for these three units.
