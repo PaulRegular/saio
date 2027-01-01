@@ -1,0 +1,15 @@
+# Tautog in four US Atlantic regions
+
+The [October 2025 ASMFC assessment](https://asmfc.org/wp-content/uploads/2025/11/2025TautogStockAssessmentUpdate_Oct2025.pdf) confirms four separate ASAP3 assessments. See [MARI](../asmfc_tautog_mari.md), [LIS](../asmfc_tautog_lis.md), [NJ-NYB](../asmfc_tautog_nj_nyb.md) and [DMV](../asmfc_tautog_dmv.md). The [US recruitment synthesis](marshall_2025.md) identified these units using earlier assessments.
+
+## Sources and precision
+
+The [ASMFC stock page](https://asmfc.org/species/tautog/) and update identify the model runs. No public 2025 input bundle was located. The [shared importer](../../scripts/shared/asmfc_tautog_2025.R) checks the PDF against the [manifest](../../provenance/shared/asmfc_tautog_2025/sources.csv) before decoding Appendix 1 plots. The run headers cite ASAPplots 0.2.18. Pinned plotting source explains the symbols but may differ from that historical build.
+
+- One fleet includes commercial harvest, recreational harvest and dead releases. The release column already incorporates 2.5% mortality. Recreational lengths served as proxies for commercial lengths. Sector tonnes and combined annual totals must not be added together. No separate commercial age observations were identified.
+- Observed age fractions come from **Age Comps** circles. Legend diameters 1.62, 6.48 and 12.96 represent 0.05, 0.20 and 0.40. Diameters resolve about 0.0003 in proportion. Visible marks sum to within 0.004 of one. Rounded zero diameters indicate values below resolution. Missing marks remain absent. No normalization or inferred zeros were applied.
+- **Total Catch** and **Index Value** use observed circles in the upper-left linear panels. Resolution ranges from about 0.00002 to 0.006 for indices and 0.1 to 0.4 tonnes for catch. Survey units are relative numbers per tow or haul. MRIP is fishery dependent and its age structure overlaps the fishery. The MARI and LIS standardized MRIP series agree at plot precision for all 41 common years. A shared index or transcription issue cannot be ruled out. Survey windows are recorded in assumptions. Exact modeled sampling fractions were unavailable.
+- **WAA matrix 1** covers removals. **Matrix 2** is for both SSB and 1 January. Solid age paths exclude dashed means. Weights are recorded to 0.001 kg per fish, consistent with tonnes and thousands of fish. Age 12 is a plus group. Numbers come from 12 stacked **ASAP Estimated NAA** bars, read to the nearest thousand fish and checked against recruitment in millions.
+- Annual SSB, age-1 recruitment, annual F and three-year F are tabulated. Ages used in the annual F summary were not verified. Asterisked 2024 SSB and three-year F appear in a separate retrospectively adjusted status series.
+
+All four records remain partial. Exact matrices below plot resolution, complete effective sample sizes and likelihood weights, and matched bounds or standard errors for the tabulated estimates remain unresolved. Additional diagnostics and sensitivities appear in the report. Plot precision is separate from statistical uncertainty.
