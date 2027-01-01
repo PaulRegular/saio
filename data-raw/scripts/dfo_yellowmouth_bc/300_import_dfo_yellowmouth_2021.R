@@ -495,7 +495,11 @@ inputs <- do.call(rbind, c(
 ))
 source("data-raw/scripts/dfo_yellowmouth_bc/yellowmouth_figures.R")
 recovered <- yellowmouth_figures()
-inputs <- rbind(inputs, recovered$inputs)
+source("data-raw/scripts/dfo_yellowmouth_bc/yellowmouth_base_inputs.R")
+base <- yellowmouth_base_inputs(inputs, assumptions, assessments, recovered$inputs)
+inputs <- base$inputs
+assumptions <- base$assumptions
+assessments <- base$assessments
 outputs <- rbind(outputs, recovered$outputs)
 append_pacific_case(
   stocks = stocks,
