@@ -45,8 +45,8 @@ inventory <- candidate_units()
 assessment <- assessments[assessments$assessment_id == assessment_id, , drop = FALSE]
 stock <- stocks[stocks$stock_id == stock_id, , drop = FALSE]
 candidate <- candidates[candidates$candidate_id == "NOAA:11684", , drop = FALSE]
-unit <- inventory[!is.na(inventory$candidate_unit_id) &
-  inventory$candidate_unit_id == stock_id, , drop = FALSE]
+unit <- inventory[!is.na(inventory$matched_stock_id) &
+  inventory$matched_stock_id == stock_id, , drop = FALSE]
 get_input <- function(measure) inputs[inputs$measure == measure, , drop = FALSE]
 get_output <- function(measure) outputs[outputs$measure == measure, , drop = FALSE]
 
@@ -98,13 +98,16 @@ stopifnot(
   sum(inputs$measure == "tag_recapture_count") == 2892L,
   sum(as.numeric(get_input("tag_recapture_count")$value)) == 9798,
   !any(inputs$measure %in% c("catch_numbers_at_age", "numbers_at_age")),
-  nrow(outputs) == 143450L,
+  nrow(outputs) == 143538L,
+  sum(is.na(outputs$scenario)) == 143450L,
+  sum(outputs$scenario == "54-model grid median", na.rm = TRUE) == 70L,
+  sum(startsWith(outputs$scenario, "54-model grid plus estimation uncertainty"), na.rm = TRUE) == 18L,
   nrow(get_output("numbers_at_age")) == 100800L,
   nrow(get_output("fishing_mortality_at_age")) == 28000L,
   nrow(get_output("natural_mortality_at_age")) == 40L,
   nrow(get_output("predicted_index")) == 2520L,
   nrow(get_output("predicted_catch")) == 9030L,
-  nrow(get_output("spawning_potential_biomass")) == 2590L,
+  nrow(get_output("spawning_potential_biomass")) == 2660L,
   all(get_output("numbers_at_age")$age_group == "quarterly age class"),
   all(is.na(outputs$se) & is.na(outputs$lwr) & is.na(outputs$upr)),
   all(is.finite(as.numeric(inputs$value))),
