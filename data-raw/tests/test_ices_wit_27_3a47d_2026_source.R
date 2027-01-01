@@ -32,7 +32,7 @@ stopifnot(
   num(ssb$lwr[ssb$year == 2025]) == 3407, num(ssb$upr[ssb$year == 2025]) == 6346,
   num(tsb$value[tsb$year == 2025]) == 17783,
   num(fbar$value[fbar$year == 2025]) == .151,
-  grepl("numerical age-specific matrices were not found",
+  grepl("supplies the age-specific indices",
     paste(readLines("data-raw/source_reviews/ices_wit_27_3a47d.md"), collapse = " "))
 )
 

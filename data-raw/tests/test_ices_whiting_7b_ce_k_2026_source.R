@@ -40,13 +40,15 @@ stopifnot(nrow(i) == 813L, nrow(e$assumptions) == 16L, nrow(o) == 515L,
   all(e$assumptions$assessment_id == e$assessment$assessment_id),
   e$assessment$inputs_status == "partial", e$assessment$outputs_status == "partial",
   e$register$import_status[e$candidate_row] == "partial",
-  e$selected$curation_status[e$selected_row] == "partial_source_import")
+  e$register$candidate_id[e$candidate_row] == "ICES:whg.27.7b-ce-k")
 
 
 source("data-raw/scripts/shared/read_curation_database.R")
-db <- read_assessment("ices_whg_27_7b_ce_k_2026")
+id <- "ices_whg_27_7b_ce_k_2026"
+db <- read_assessment(id, database = read_database("database", assessment_id = id))
 extra <- db$assumptions[db$assumptions$setting == "survey_catchability_sharing", ]
-stopifnot(nrow(db$inputs) == 813L, nrow(db$outputs) == 515L,
+stopifnot(nrow(db$inputs) == 1029L, nrow(db$outputs) == 515L,
+  sum(db$inputs$measure == "landings_fraction_at_age") == 216L,
   sum(db$inputs$measure == "landings_biomass") == 27L,
   sum(db$inputs$measure == "discard_biomass") == 27L,
   all(db$inputs$unit[db$inputs$measure == "weight_at_age"] == "kg/fish"),

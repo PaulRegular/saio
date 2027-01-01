@@ -23,11 +23,12 @@ catch <- source_inputs[
   , drop = FALSE
 ]
 weights <- source_inputs[
-  source_inputs$type == "weight" & source_inputs$measure == "weight_at_age",
+  source_inputs$type == "weight" & source_inputs$measure == "weight_at_age" & source_inputs$source_type != "native_model",
   , drop = FALSE
 ]
 indices <- source_inputs[
-  source_inputs$type == "index" & source_inputs$measure == "numbers_at_age",
+  source_inputs$type == "index" & source_inputs$measure == "numbers_at_age" &
+    source_inputs$source_type == "official_table",
   , drop = FALSE
 ]
 q4 <- indices[indices$survey == "Q4Solesurvey1-9+", , drop = FALSE]

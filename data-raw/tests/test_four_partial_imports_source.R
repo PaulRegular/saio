@@ -47,8 +47,11 @@ stopifnot(
   nrow(sole) == 1019L, nrow(sole_out) == 714L,
   num(sole$value[sole$type == "catch" & sole$year == 1984 & sole$age == 2]) == 6522,
   num(sole_out$value[sole_out$measure == "SSB" & sole_out$year == 2025]) == 9917,
-  nrow(witch) == 813L, nrow(witch_out) == 1824L,
-  num(witch$value[witch$type == "catch" & witch$year == 2009 & witch$age == 1]) == 1880573,
+  nrow(witch) == 1168L, nrow(witch_out) == 1824L,
+  sum(witch$measure == "landings_fraction_at_age") == 170L,
+  sum(witch$type == "index" & witch$measure == "numbers_at_age") == 185L,
+  num(witch$value[witch$type == "catch" & witch$measure == "numbers_at_age" &
+                  witch$year == 2009 & witch$age == 1]) == 1880573,
   num(witch_out$value[witch_out$measure == "SSB" & witch_out$year == 2025]) == 4650,
   nrow(yellowtail) == 251L, nrow(yellowtail_out) == 256L,
   nrow(yellowtail_assumptions) == 18L,
@@ -95,7 +98,3 @@ stopifnot(
 )
 
 cat("Four partial imports: values, coverage, units, candidate status, and documented gaps passed.\n")
-
-
-
-

@@ -11,8 +11,8 @@ The 2026 run uses observations through 2025. ICES also reports 2026 aggregate SS
 - **Catch:** WGCSE Table 27.3 supplies total catch numbers-at-age, ages 0-7+, 1999-2025, in thousands of fish. The Stock Annex says SAM estimated discard numbers at ages 5-7+ during 1999-2002; later discard estimates use InterCatch sampling. The age series is therefore not wholly observed at those early older ages. The XML reports annual landings and discards in tonnes for 1999-2025, but its total-catch field is blank. The aggregate components are retained as provenance and are not separate likelihood inputs alongside catch-at-age.
 - **Catch weights:** Table 27.4 values are retained numerically and represented as kg/fish. The table labels them tonnes; paired with Table 27.3 values in thousands of fish, tonnes per thousand fish is numerically kg per fish. This unit interpretation is documented in each row; no number was rescaled.
 - **Stock weights:** Table 27.7 provides Q1 / January 1 Rivard-corrected stock weights, ages 0-7+, 1999-2025, in kg/fish. Table 27.5 was checked and is numerically identical; only the explicitly Q1 series is stored.
-- **VAST survey:** Table 27.8 provides the combined FR-EVHOE and IE-IGFS Q4 IBTS abundance-density index for ages 0-2, 2003-2025. The source unit is No/km². These are age-specific index values, not age-composition sample counts. The exact within-year survey fraction used by the assessment was not recovered.
-- **Commercial index:** Table 27.9 provides the French FRA-OTB commercial biomass/LPUE index in kg/hour, 2000-2025. The Stock Annex describes its use as a biomass index to avoid reusing age-composition information in a numbers-at-age index.
+- **VAST survey:** Table 27.8 provides the combined FR-EVHOE and IE-IGFS Q4 IBTS abundance-density index for ages 0-2, 2003-2025. The source unit is No/km². These are age-specific index values, not age-composition sample counts. The fitted time is 0.835.
+- **Commercial index:** Table 27.9 provides the French FRA-OTB commercial biomass/LPUE index in kg/hour, 2000-2025. The Stock Annex describes its use as a biomass index to avoid reusing age-composition information in a numbers-at-age index. The fitted commercial index time is 0.5.
 - **Biology:** The production chapter prints fixed age-specific natural mortality and maturity values for ages 0-7+. These are stored as reported in the chapter rather than replaced with values from an earlier annex summary.
 
 ## Imported outputs
@@ -25,8 +25,13 @@ The Stock Annex identifies SAM, an annual age-0 to 7+ model, a Q4 VAST survey in
 
 The production chapter's fixed M values are 1.22, 0.86, 0.65, 0.50, 0.43, 0.40, 0.38 and 0.36 per year. They match the earlier WKCELT2014 reference Lorenzen values in Stock Annex Table B.2.2; that table also lists different later mean-weight estimates. The production chapter's maturity vector is 0, 0.61, 0.94, 0.97, 0.97, 1, 1 and 1. Annex Table B.2.1 instead lists a pooled vector with 0.95 at age 5 and a WGCSE knife-edge vector. Because the chapter reports values for this production assessment, those values are preserved; the source difference remains explicit rather than silently reconciled.
 
-The Annex lists `Lf.dat` landings fractions at age, but the run-matched numerical series was not recovered. It also notes modeled early discard numbers. The imported inputs, assumptions and outputs are therefore marked **partial**. The recovered series do not supply those missing run-matched inputs.
+The final SAM archive [whg.7b-ce-k_WGCSE_2026_advice_final](https://stockassessment.org/datadisk/stockassessment/userdirs/user3/whg.7b-ce-k_WGCSE_2026_advice_final/run/) reproduces all 216 observed catch cells and all N and F estimates at the reported precision. The 216 annual landings fractions come directly from the residual catch fleet, with ages 0–7+. The published density and LPUE values were checked against the model inputs. Their maximum absolute differences are 0.611 fish/km² and 0.00031 kg/hour respectively. The published index values remain unchanged.
+
+For this run SAIO retains the published point estimates and adds the conditional log-scale standard errors from SAM `fit$plsd$logN` and `fit$plsd$logF`. The fitted configuration maps each age to the corresponding F state. Ages sharing an F state share its standard error. The errors are not natural-scale standard deviations.
 
 ## Validation
 
 The importer checks the cache manifest's file sizes and SHA-256 values, the ICES stock key and assessment year, year/age coverage for each report table, the exact production M and maturity vectors, equality of stock-weight Tables 27.5 and 27.7, and 95% interval ordering in the ICES XML. The source test also checks representative catch, index, biological, F/N, SSB, recruitment and Fbar values. No missing observation or scale factor is invented.
+
+
+See the [2026 source manifest](../provenance/ices_europe_2026/sources.csv) and [independent checks](../tests/test_ices_europe_2026.R). Reviewed 1 January 2027.

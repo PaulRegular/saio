@@ -35,10 +35,13 @@ The benchmark says 50% of mature Q1 plaice caught in 7.d are allocated to Divisi
 
 ## Outputs and limitations
 
-ICES SAG publishes age-1 recruitment, SSB, and Fbar, with a 95% interval. Its source data does not provide N-at-age, F-at-age, or total abundance. The assessment record therefore marks outputs `partial`; these quantities remain unavailable, and no local refit states or derived uncertainty are presented as official.
+[WGNSSK 2026, chapter 12](https://ndownloader.figshare.com/files/69947223), Tables 12.3.1.1–2, supplies all 322 estimated stock numbers in thousands of fish and 322 annual fishing mortalities. Each spans 1980–2025 and ages 1–7+. Age-1 numbers agree with recruitment within half a thousand fish. The 2026 forecast is separate.
 
-The archive config sets `fbarRange=3 7`, while SAG metadata defines Fbar as ages 3–6. The pinned local SAM summary also reports Fbar(3–7). The canonical output preserves the published SAG metric and labels its age group 3–6; this difference remains an unresolved source/configuration discrepancy.
+Averaging fishing mortality over ages 3–6 reproduces SAG Fbar within 0.0005 per year. The report also specifies 3–6. The cached SAM configuration says 3–7. Its missing official fit cannot be replaced by local fits. The published tables do not provide uncertainty for the age-specific states.
 
 ## Validation
 
 The importer and source test check the native year/age surfaces, missing survey cells, units, sample times, archive revision, SAG intervals, and catch-total consistency. The catch-to-SAG check uses catch numbers times catch weights in thousands of fish and kilograms per fish; the resulting annual tonnes agree with SAG within 1%. The source tests and full database structural validation pass.
+
+
+See the [2026 source manifest](../provenance/ices_europe_2026/sources.csv) and [independent checks](../tests/test_ices_europe_2026.R). Reviewed 1 January 2027.

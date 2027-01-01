@@ -1,8 +1,10 @@
 source("data-raw/scripts/shared/candidate_reports.R", local = TRUE)
 
 root <- "."
-source(file.path(root, 'data-raw/scripts/ices_ling_faroe_5b/548_import_ices_ling_faroe_5b_2026.R'),
-  local = new.env(parent = globalenv()))
+report <- new.env(parent = globalenv())
+report$validate_ling_only <- TRUE
+sys.source(file.path(root, 'data-raw/scripts/ices_ling_faroe_5b/548_import_ices_ling_faroe_5b_2026.R'),
+  envir = report)
 
 database <- file.path(root, 'database')
 stocks <- read.csv(file.path(database, 'stocks.csv'), stringsAsFactors = FALSE,
@@ -29,7 +31,7 @@ x <- inputs[inputs$assessment_id == assessment_id, , drop = FALSE]
 y <- outputs[outputs$assessment_id == assessment_id, , drop = FALSE]
 a <- assumptions[assumptions$assessment_id == assessment_id, , drop = FALSE]
 candidate <- candidate[candidate$candidate_id == 'ICES:lin.27.5b', , drop = FALSE]
-inventory <- inventory[inventory$unit_key == paste0('candidate:', stock_id), , drop = FALSE]
+inventory <- inventory[inventory$unit_key == paste0('stock:', stock_id), , drop = FALSE]
 
 input <- function(type, measure = NULL) {
   z <- x[x$type == type, , drop = FALSE]
@@ -73,7 +75,7 @@ stopifnot(
   assessment$model_version == 'lin.27.5b_wgdeep2026_final',
   all(c(assessment$inputs_status, assessment$outputs_status,
     assessment$assumptions_status) == 'partial'),
-  nrow(x) == 1172L,
+  nrow(x) == 1666L,
   nrow(a) == 13L,
   nrow(y) == 720L,
   nrow(catch) == 300L,
@@ -96,8 +98,8 @@ stopifnot(
   all(grepl('source-based consistency inference', weight$transformation, fixed = TRUE)),
   all(spring$unit == 'Source table index; unit and scale not specified'),
   all(summer$unit == 'Source table index; unit and scale not specified'),
-  all(is.na(spring$sampling_time)),
-  all(is.na(summer$sampling_time)),
+  all(spring$sampling_time == 0.25),
+  all(summer$sampling_time == 0.75),
   all(grepl('no scale adjustment', c(spring$transformation, summer$transformation),
     fixed = TRUE)),
   all(effort$unit == 'Reported effort; unit and definition not specified'),

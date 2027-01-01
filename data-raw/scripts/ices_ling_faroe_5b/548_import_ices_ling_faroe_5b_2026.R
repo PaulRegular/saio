@@ -431,6 +431,11 @@ replace_table_row <- function(path, row_index, row, key_column, key) {
   }
 }
 
+# Source tests only verify the original report extraction. Do not rewrite
+# candidate evidence after adding the later SAM supplement.
+if (isTRUE(get0("validate_ling_only", inherits = FALSE, ifnotfound = FALSE))) {
+  stopifnot(nrow(inputs) == 1172L, nrow(assumptions) == 13L, nrow(outputs) == 720L)
+} else {
 stocks_existing <- utils::read.csv(file.path(database, "stocks.csv"),
   stringsAsFactors = FALSE, na.strings = c("", "NA"), check.names = FALSE)
 assessments_existing <- utils::read.csv(file.path(database, "assessments.csv"),
@@ -506,3 +511,4 @@ cat(
   nrow(inputs), "inputs,", nrow(assumptions), "assumptions, and",
   nrow(outputs), "outputs.\n"
 )
+}

@@ -2,9 +2,9 @@
 
 ## Assessment selected
 
-The stock is ICES `tur.27.4`, North Sea turbot (*Scophthalmus maximus*), matched to the existing Charbonneau–Keith record `ck_ices_wgnssk_maximus_ns_4`. The existing stock record was corrected to the official scientific and common names while retaining its stable stock ID. The most recent detailed assessment recovered is the final 2025 WKBNSCS benchmark model, run M9 (Fixed Lorenzen's M), with data through 2023. It is retained as the current detailed record. The M9 run was not the model used for 2025 advice.
+The stock is ICES `tur.27.4`, North Sea turbot (*Scophthalmus maximus*), matched to the existing Charbonneau–Keith record `ck_ices_wgnssk_maximus_ns_4`. The existing stock record was corrected to the official scientific and common names while retaining its stable stock ID. The selected detailed assessment remains the final 2025 WKBNSCS benchmark model, run M9 (Fixed Lorenzen's M), with data through 2023. It is retained as the current detailed record. The M9 run was not the model used for 2025 advice.
 
-ICES published 2026 advice and a source-data table with aggregate recruitment, SSB and Fbar through 2025 plus 2026 forecast values. The 2026 table is recorded as a separate summary-only assessment, not combined with the M9 benchmark. The 2023 SSB differs between the sources (3,564.575 t in the M9 object versus 4,685 t in the 2026 table), confirming that their outputs must remain distinct. The detailed model run behind the newer summary was not recovered.
+The separate 2026 advice assessment now includes detailed age tables. Its original `ices_turbot_north_sea_2026_summary` identifier and selection flags are unchanged. The 2023 SSB is 3564.575 t in M9 and 4685 t in the 2026 assessment. Keep these runs separate.
 
 ## Sources and local cache
 
@@ -27,3 +27,14 @@ The age-specific survey values remain on their native relative-index scales. The
 The M9 object supplies fitted numbers-at-age and fishing mortality at age for 1981–2023. Age 8 is 8+, and ages 7 and 8 share a single fitted F state. Recruitment is abundance at age 1. SSB and Fbar are extracted with the `stockassessment` package table methods; Fbar is ages 2–6. Their low/high bounds are generated as exp(log estimate ± 2 standard errors) on the log scale. The log-scale standard errors for N-at-age and F-at-age are retained with their scale stated in row notes. Total abundance is derived by summing N-at-age, with uncertainty left blank because cross-age covariance was not propagated for that sum.
 
 M is fixed, so the database records its age-specific input and does not present it as an estimated output. The 2026 summary table's low/high values are retained as published; its interval level is not stated. For 2026, the table supplies forecast SSB and recruitment but no bounds or F value.
+
+
+## 2026 assessment update
+
+[WGNSSK 2026, chapter 20](https://ndownloader.figshare.com/files/69947253), sections 20.2–20.3 and Tables 20.1–20.21, describe the annual SAM update through 2025. Landings in tonnes overlap corrected numbers in thousands at ages 1–8+. No landed numbers are reported in 1991–1997 or 1999–2002. Discards were excluded. Preserve reported zero weights and omit explicit missing cells. The catch and Q2 stock weight observations in kilograms per fish are distinct from estimated weights. SAM estimates the latter internally with Gaussian Markov random fields.
+
+BTS+COAST ends at age 7+ and BSAS at 8+. Indices stay on their published scales. Mean sampling times and absolute survey multipliers were not verified for this update. The age-specific observations are distinct from predictions. The report gives a fixed natural mortality schedule, maturity and zero fractions before spawning.
+
+Tables 20.13 and 20.15–16 provide total biomass and limits, N in thousands and F per year. The F states for ages 7 and 8+ coincide. Age-1 recruitment, mean F over ages 2–6 and SSB match SAG at table precision. Predictions of catch and both surveys are kept in outputs. Historical estimates stop in 2025. The SAG 2026 forecasts are unchanged. The 2026 fitted object and age-state uncertainty remain unresolved.
+
+See the [2026 source manifest](../provenance/ices_europe_2026/sources.csv) and [independent checks](../tests/test_ices_europe_2026.R). Reviewed 1 January 2027.

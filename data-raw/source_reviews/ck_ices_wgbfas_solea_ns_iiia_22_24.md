@@ -99,7 +99,7 @@ record.
 - [ICES Advice View, 2026 assessment](https://asd.ices.dk/viewAdvice/6136).
 - [ICES SAG source data, key 21317](https://standardgraphs.ices.dk/ViewSourceData.aspx?key=21317).
 - [2025 SAM run](https://stockassessment.org/datadisk/stockassessment/userdirs/user3/Sole20_24_2025_new_indicesCV_conf/), used only to validate overlapping 2024 weights and Q4 index cells.
-- The 2026 report names the final SAM run sole20_24_2026_new. A request for its run/model.RData from the public SAM server failed with a connection reset, so no native input, model, or fitted object was available.
+- The 2026 report identifies the applied SAM run [sole20_24_2026_new](https://stockassessment.org/datadisk/stockassessment/userdirs/user3/sole20_24_2026_new/run/). Its data and fitted object are now available.
 
 The 2026 report, stock annex, and advice PDF are cached under the gitignored
 source_cache/ck_ices_wgbfas_solea_ns_iiia_22_24/ices_sole_20_24_2026_summary/.
@@ -115,7 +115,7 @@ checksums.
   values were divided by 10,000 to obtain kg per fish. This scale conversion
   reproduces the 2025 native SAM weight observations for every overlapping
   2024 age.
-- Table 6.5 supplies the three fitted tuning series. The Q4 survey contains
+- Table 6.5 supplies three report series. The Q4 survey contains
   171 finite values for ages 1–9 in 2004–2024, with 2012–2013 missing; although
   the table metadata extends to 2025, no 2025 row is printed. Gillnet CPUE has
   112 values for ages 2–9 in 1994–2007. Trawl CPUE has 110 values for ages 2–6
@@ -123,9 +123,11 @@ checksums.
   age ranges for Q4 and trawl; those fields were not imported. The Q4 values
   in 2004–2024 agree with the prior native run where they overlap.
 
-Exact sampling times and the observation precision/CV settings are not labelled
-in the recovered report tables. These remain unresolved rather than being
-borrowed from the older fit.
+The applied observations use separate SAM labels. All 336 catch and all 336 overlapping stock weight values agree with native observations. The latter also give 42 age-1 weights. The model uses identical observed catch and stock weights, fixed natural mortality of 0.1, maturity from age 3 and zero pre-spawning mortality fractions.
+
+The Q4 survey has 180 observed age cells for 2004–2025, with 2012 and 2013 missing. All have relative precision weights from the data object. Its sampling fraction is 0.9. The 171 published cells through 2024 differ from these revised indices. For example, age 1 in 2004 is 4237.763 in Table 6.5 and 4332.1125 in the model. The commercial series differ in scale. The native gillnet series has 98 values at ages 2–8 and time 0.56. No age-9 observation is assigned. The trawl series has 110 values at ages 2–6 and time 0.875. Use the 388 native observations for the likelihood. The 393 table values are retained only as descriptive data.
+
+
 
 ### Recovered outputs and assumptions
 
@@ -138,11 +140,7 @@ borrowed from the older fit.
   biomass with 95% confidence limits. Existing SAG recruitment, SSB and Fbar
   rows remain in the database; total stock biomass and its limits are added
   from the report.
-- The stock annex identifies a single-area, single-sex SAM; fixed M of 0.1 per
-  year; knife-edge maturity at age 3; stock weight equal to catch weight; and
-  zero F and M before spawning. The native SAM object, exact software version,
-  tuning-series timing and precision settings were not recovered.
 
-Input, assumption, and output statuses remain partial: important source
-series and fitted surfaces are now available, but the native SAM files, exact
-observation settings, and age-specific uncertainty are not.
+The native and published estimates agree to source precision across 378 N and 378 F cells. Age 1 has structural zero F and no fitted standard error. For this run SAIO retains the published point estimates and adds the conditional log-scale standard errors from SAM `fit$plsd$logN` and `fit$plsd$logF`. The fitted configuration maps each age to the corresponding F state. Ages sharing an F state share its standard error. The errors are not natural-scale standard deviations.
+
+See the [2026 source manifest](../provenance/ices_europe_2026/sources.csv) and [independent checks](../tests/test_ices_europe_2026.R). Reviewed 1 January 2027.
