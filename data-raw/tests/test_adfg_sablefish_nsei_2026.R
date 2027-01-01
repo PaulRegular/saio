@@ -2,6 +2,12 @@ source("data-raw/scripts/adfg_sablefish_nsei/001_import_2026.R")
 z <- nsei_2026()
 i <- z$inputs
 o <- z$outputs
+mr <- subset(i, measure == "total_numbers" & survey == "Mark-recapture")
+d <- read.csv("source_cache/adfg_sablefish_nsei/adfg_sablefish_nsei_2026/data/tmb_inputs/abd_indices_2025.csv")
+stopifnot(min(mr$year) == 2005, all(mr$unit == "million fish"),
+          max(abs(mr$value - d$mr[match(mr$year, d$year)])) < 1e-10,
+          abs(mr$value[mr$year == 2020] - 3.069243) < 1e-6,
+          abs(mr$value[mr$year == 2022] - 3.925208) < 1e-6)
 ages <- subset(i, measure == "proportion_at_age")
 stopifnot(nrow(ages) == 30 * (24 + 29), all(ages$age %in% 2:31),
           all(abs(tapply(ages$value, ages$observation_id, sum) - 1) < .0001),

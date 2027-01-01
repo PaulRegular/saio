@@ -46,6 +46,14 @@ All eight observation likelihoods agree with Table 8 to its reported
 precision. The stored recruitment term is 24.96 and the objective is
 2,075.61, versus 17.3 and 2,068.0 in Table 8. Keep the discrepancy open.
 Mark–recapture uncertainty refers to the settings in the stored model.
+
+The report on PDF p. 22 describes 3.01 million fish in 2020 and 3.14 million
+in 2022. The fitted object's observed series and the agency input
+`abd_indices_2025.csv` agree at 3.069243 and 3.925208 million respectively.
+Use these observations. In `scaa_mod_v23.cpp`, mark–recapture catchability
+multiplies predicted exploitable numbers divided by one million. It does
+not rescale the observations. The cause of the narrative difference is
+unresolved.
 No raw recaptures, age–length transition keys, full penalty configuration,
 or joint state uncertainty have been transcribed. The remaining data and
 annual results are partial. See the [file manifest](../provenance/adfg_sablefish_nsei_2026/sources.csv).
