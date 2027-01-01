@@ -81,10 +81,15 @@ stock discovery. The Charbonneau–Keith catalogue is the seed already reviewed
 and remains an identity and source cross-check. Its historical model labels do
 not establish the current assessment or its inputs.
 
-For the first expansion, audit NOAA Stock SMART and regional science-centre
+For regional expansion, check state and provincial assessment programmes,
+national research institutes and international commissions alongside federal
+inventories. Use cross-stock studies as leads. Reconcile historical names,
+overlapping jurisdictions and assessment units against original reports.
+Record the search date and limitations of each inventory.
+
+The first expansion covered NOAA Stock SMART and regional science-centre
 inventories, ICES SID and working-group listings, and DFO sustainability-survey
-and regional CSAS listings together. Record each inventory's retrieval date,
-coverage limits and source. Inventory membership alone does not establish an
+and regional CSAS listings. Inventory membership alone does not establish an
 age-structured assessment or availability of model inputs.
 
 Maintain the candidate register in `database/candidates.csv` as described in DATABASE_STRUCTURE.md.
@@ -93,6 +98,37 @@ boundaries against existing stocks, including joint assessments and splits or
 mergers. Record uncertain matches for review; never create a duplicate merely
 because a source uses another name. A new stock without a Charbonneau–Keith
 match may leave charbonneau_id blank.
+
+## Deciding whether to include an assessment
+
+For new age-structured assessments, verify at least one observed series by
+age or a biological input by age used in the assessment, together with an
+official population or mortality output for the same run. A report that only
+names an age-based method or gives fitted numbers at age does not establish
+the presence of observed ages. Check the English report requirement below.
+
+A survey may measure total biomass or abundance without an age breakdown.
+Retain that index on its original scale alongside any fishery age samples.
+Record whether survey ages were absent from the model, missing from public
+files or still to be checked. Never allocate a survey total using fishery
+compositions. Identify promising partial records as eligible for curation
+even when no age-specific survey can be reconstructed.
+
+Keep three decisions separate.
+
+- **Database inclusion** depends on verified source data. Mark gaps in each
+  completeness field relative to the official model. Keep previously verified
+  partial records and revisit earlier exclusions when the reason was a
+  missing age-specific index.
+- **Model translation** depends on observations, units, timing and biology
+  covering compatible years and ages for the proposed model.
+- **Stock–recruitment analysis** also requires interpretable spawning biomass
+  and recruitment series, known recruitment ages, sufficient historical
+  coverage and an assessment unit that can be distinguished from overlapping
+  series. Do not choose stocks based on the strength of a recruitment effect.
+
+Record the latter two decisions in the consuming project. They do not
+determine candidate eligibility or source completeness.
 
 Screen public evidence for the latest official production run: catch numbers at
 age, age-specific survey information, weights, maturity, mortality assumptions,
