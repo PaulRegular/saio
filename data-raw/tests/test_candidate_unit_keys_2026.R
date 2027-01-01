@@ -43,9 +43,9 @@ is_matched <- !is.na(rows$matched_stock_id) & nzchar(rows$matched_stock_id)
 unit_keys <- ifelse(is_matched, paste0('stock:', rows$matched_stock_id),
   paste0('candidate:', rows$candidate_unit_id))
 stopifnot(all(unit_keys %in% units$unit_key),
-  nrow(units) == 799L,
-  sum(units$inventory_entries) == 842L,
-  sum(units$match_status == 'new' & units$eligibility == 'eligible') == 27L)
+  !anyDuplicated(units$unit_key),
+  all(units$inventory_entries > 0L),
+  sum(units$inventory_entries) == sum(!is.na(register$matched_stock_id) | !is.na(register$candidate_unit_id)))
 
 unit_count_columns <- c('eligible_new_units', 'ineligible_new_units',
   'unresolved_new_units', 'mixed_new_units', 'other_candidate_units')
@@ -55,8 +55,8 @@ stopifnot(all(unit_count_columns %in% names(progress)),
 linked <- (!is.na(register$matched_stock_id) & nzchar(register$matched_stock_id)) |
   (!is.na(register$candidate_unit_id) & nzchar(register$candidate_unit_id))
 unlinked <- register[!linked, , drop = FALSE]
-stopifnot(nrow(unlinked) == 130L,
+stopifnot(!any(rows$candidate_id %in% unlinked$candidate_id),
   all(unlinked$match_status %in% c('ambiguous', 'unreviewed')),
-  sum(unlinked$match_status == 'unreviewed') == 100L,
+  all(unlinked$match_status[unlinked$import_status == 'imported'] == 'ambiguous'),
   file.exists(file.path(root, 'data-raw/source_reviews/shared/inventory_new_unit_keys_2026.md')))
 

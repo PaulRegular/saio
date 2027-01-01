@@ -5,6 +5,8 @@ Use the stock ID to find its [import scripts](scripts/) and [source review](sour
 Use the assessment ID to find the [source manifest](provenance/). The
 [candidate register](../database/candidates.csv) records screening decisions.
 
+See the [RAM Legacy screen](source_reviews/shared/ram_legacy_2026.md) for the historical stock crosswalk and wider inventory.
+
 Run curation commands from the SAIO repository root.
 
 ~~~sh
