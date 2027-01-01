@@ -190,6 +190,7 @@ eu_2026_recovery <- function(db, root = ".") {
         "proportion", ref(9), "No fishing mortality before spawning."),
     inp(vec("^Natural mortality +0 +0"), "biology", "fraction_M_before_spawning", "proportion",
         "proportion", ref(9), "No natural mortality before spawning."))
+  T_in$measure[which(T_in$survey == "BTS+COAST" & T_in$age == 7)] <- "index_by_age_group"
   T_set <- settings(c("catch", "biology", "fishing_mortality", "index"),
     c("landings_observations", "weight_model", "age_range", "tuning_series"),
     c("SOP-corrected landings, ages 1-8+. Discards excluded.",
@@ -315,8 +316,14 @@ eu_2026_recovery <- function(db, root = ".") {
   label <- ifelse(x$fleet == 2, "IBTS Q1", "Combined IBTS-BTS Q3")
   region <- "Subarea 4 and divisions 3.a and 7.d"
   W_in <- rbind(native(x, label, u, w$ref,
-    "Q1 ages 2-7 and Q3 ages 2-6. The age indices replace the earlier biomass indices from 2009.",
+    "Q1 ages 2-7+ and Q3 ages 2-6+. The age indices replace the earlier biomass indices from 2009.",
     region), fractions(w, 2009:2025, "Total catch", region))
+  grouped <- which((W_in$survey == "IBTS Q1" & W_in$age == 7) |
+                     (W_in$survey == "Combined IBTS-BTS Q3" & W_in$age == 6))
+  W_in$measure[grouped] <- "index_by_age_group"
+  W_in$notes[grouped] <- paste0("Native survey plus group ", W_in$age[grouped],
+                                "+. Population ages extend to 10+.")
+  stopifnot(length(grouped) == 34L)
   k <- ix(I$type == "catch" & I$measure == "numbers_at_age")
   catch <- at(k, subset(w$x, fleet == 1 & year >= 2009))
   agree(I$value[k], catch$value * 1000, 1.00001)
@@ -330,7 +337,7 @@ eu_2026_recovery <- function(db, root = ".") {
   a <- w$x[match(paste(I$year[k], h), paste(w$x$year, w$x$fleet)), ]
   agree(I$value[k], a$value / 1e6, 0.00501)
   timed(k, a$time, w$ref)
-  set("survey age data", "Q1 ages 2-7 and Q3 ages 2-6 in 2009-2025", w$ref,
+  set("survey age data", "Q1 ages 2-7+ and Q3 ages 2-6+ in 2009-2025", w$ref,
       "Native timing 0.09221455 and 0.62754290. Two missing Q1 cells omitted.")
   set("catch-at-age multiplier", "1 fish in Table 23.4", w$ref,
       "All 170 table entries agree with native thousands multiplied by 1000 within one fish.")

@@ -87,8 +87,12 @@ stopifnot(nrow(sa) == 388L, nrow(subset(sa, survey == "SAM Q4Solesurvey" & year 
   abs(cell(subset(sa, survey == "SAM Q4Solesurvey"), N, 2004, 1) - 4332.1125) < 1e-6,
   cell(subset(so, survey == "Q4Solesurvey1-9+"), N, 2004, 1) == 4237.763,
   nrow(subset(so, measure == "relative_precision_weight")) == 180L)
-wi <- subset(db$inputs, assessment_id == eu_2026_ids[["witch"]] & type == "index" & measure == N)
-stopifnot(nrow(wi) == 185L, all(wi$age %in% 2:7),
+wi <- subset(db$inputs, assessment_id == eu_2026_ids[["witch"]] & type == "index" &
+  measure %in% c(N, "index_by_age_group"))
+stopifnot(sum(wi$measure == "index_by_age_group") == 34L,
+  all(wi$measure[wi$age == ifelse(wi$survey == "IBTS Q1", 7, 6)] == "index_by_age_group"),
+  all(ti$measure[which(ti$survey == "BTS+COAST" & ti$age == 7)] == "index_by_age_group"),
+  nrow(wi) == 185L, all(wi$age %in% 2:7),
   abs(cell(subset(wi, survey == "IBTS Q1"), N, 2009, 2) - 23.4975) < 1e-7,
   sum(wi$sampling_time == 0.09221455) == 100L, sum(wi$sampling_time == 0.62754290) == 85L)
 li <- subset(db$inputs, assessment_id == eu_2026_ids[["ling"]] & measure == "relative_precision_weight")
@@ -99,4 +103,37 @@ wg <- subset(db$inputs, assessment_id == eu_2026_ids[["whiting"]])
 stopifnot(sum(wg$sampling_time == 0.835, na.rm = TRUE) == 69L,
   sum(wg$sampling_time == 0.5, na.rm = TRUE) == 26L,
   cell(wg, "landings_fraction_at_age", 1999, 2) == 0.391)
+# Independently check the survey plus groups against the archived predictions.
+manifest <- read.csv("data-raw/provenance/ices_europe_2026/sources.csv")
+line <- subset(manifest, grepl("wit.27.3a47d_2026/run/model.RData", file, fixed = TRUE))
+path <- file.path("source_cache", line$file)
+stopifnot(nrow(line) == 1L, eu_2026_sha(path) == line$sha256)
+archive <- new.env(parent = baseenv())
+load(path, envir = archive)
+fit <- archive$fit
+dat <- fit$data
+cfg <- fit$conf
+stopifnot(all(cfg$maxAgePlusGroup[1:3] == 1L),
+          all(dat$maxAgePerFleet[1:3] == c(10L,7L,6L)),
+          all(attr(dat, "fleetNames")[2:3] == c("IBTS-Q1","IBTS+BTSQ3")))
+N <- exp(fit$pl$logN)
+F <- exp(fit$pl$logF[cfg$keyLogFsta[1,] + 1L, , drop = FALSE])
+M <- t(dat$natMor)
+for (j in 2:3) {
+  rows <- which(dat$aux[,2] == j & is.finite(dat$logobs))
+  top <- dat$maxAgePerFleet[j]
+  for (h in sort(unique(dat$aux[rows,3]))) {
+    r <- rows[dat$aux[rows,3] == h]
+    y <- match(dat$aux[r,1],dat$years)
+    q <- exp(fit$pl$logFpar[cfg$keyLogFpar[j,h]+1L])
+    at_survey <- N[,y] * exp(-(F[,y] + M[,y]) * dat$sampleTimes[j])
+    target <- fit$rep$predObs[r]
+    single <- abs(log(q * at_survey[h,]) - target)
+    grouped <- abs(log(q * colSums(at_survey[h:cfg$maxAge,,drop=FALSE])) - target)
+    if (h == top) {
+      stopifnot(length(r) == 17L, setequal(dat$aux[r,1], 2009:2025),
+                max(grouped) < 1e-10, min(single) > 0.01)
+    } else stopifnot(max(single) < 1e-10)
+  }
+}
 cat("WGNSSK chapter tables and four matched native SAM supplements verified.\n")
