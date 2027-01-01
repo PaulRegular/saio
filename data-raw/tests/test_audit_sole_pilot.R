@@ -101,7 +101,7 @@ check_value <- function(z, expected, units) {
 # BC petrale, Mazur supplement (doi:10.5281/zenodo.17236771), E.1 fixed
 # NatM, von Bertalanffy K and female logistic parameters, then E.2 observations.
 i <- subset(inputs, assessment_id == ids[2])
-o <- subset(outputs, assessment_id == ids[2])
+o <- subset(outputs, assessment_id == ids[2] & (is.na(scenario) | !nzchar(scenario)))
 a <- subset(assumptions, assessment_id == ids[2])
 stopifnot(grepl("0.154286", setting(a, "parameter_activation"), fixed = TRUE),
   grepl("0[.]163932.*0[.]233281", setting(a, "growth")),

@@ -1,5 +1,61 @@
 # British Columbia petrale sole
 
+## Research Document 2026/068, checked 2027-01-01
+
+The [English research document](https://publications.gc.ca/collections/collection_2026/mpo-dfo/fs70-5/Fs70-5-2026-068-eng.pdf)
+is now cached as a verified 186-page PDF. The government archive page's
+Continue to publication link supplied the PDF. The first direct request
+again returned HTML. The earlier access limitation below is historical.
+Rechecking the complete gftrends, petrale and hdiAnalysis inventories found
+the same revisions as in December. No additional native annual results
+appeared. All three completeness fields remain partial.
+
+The [reader](../scripts/dfo_petrale_bc/bc_petrale_ensemble.R) adds 366
+outputs to the original 90. Run the existing base-M recovery with the DOCX
+and research PDF together in source_cache/dfo_petrale_bc/dfo_petrale_bc_2024.
+It refreshes its four named output scenarios on rerun.
+
+- Scenario **ensemble** contains 86 paired calendar years from 1938 through
+  2023. Female January spawning biomass comes from Figure 43. Both-sex
+  recruitment enters at age zero in the same year. Figure 50 gives scalar
+  fishing mortality through 2022. Table 4 supplies the exact 2023 F. No
+  age weighting is inferred. Only clearly readable paired limits are kept.
+- Tables 4 and 5 supply 17 fitted parameters per scenario and selected
+  management quantities. The **baseM**, **lowM** and **highM** component
+  rows use Table 5 alone. Appendix E notes a different prior on log R0 for
+  highM. The overlapping curves in Figures 44, 56 and 57 do not identify
+  every component separately. The unnamed gftrends SSB summaries and
+  three original published table values are unchanged.
+- Figure 48 labels its recruitment axis in hundreds of thousands. Advisory
+  Figure 3D calls the same trace thousands. Neither unit label is used.
+  The independent stock-recruit plot in Figure 51 explicitly places the
+  2015 peak near 48,400 **thousand fish**, with a female biomass near
+  8,400 t. Its plotted pair values supply the numeric scale. The date order
+  comes from the distinct annual markers of Figure 48.
+- The four separated 1998, 2005, 2015 and 2016 points give 224.8 to 227.7
+  thousand fish per vertical pixel above the zero line in Figure 48. The
+  reader uses their median scale. Every annual pair is within seven native
+  pixels of a coloured Figure 51 point before rounding. Overlapping points
+  cannot establish unique years by themselves. A separate check uses
+  eleven manually inspected pairs, including the endpoints, 2011 and both
+  recent peaks. Recruitment medians are approximate, rounded to 100 thousand
+  fish. Their graphical uncertainty limits lack independent scale checks
+  and are omitted. No confidence limits were inferred from reading error.
+- The annual biomass reads are rounded to 100 t (one pixel about 56 t).
+  At the January 2024 boundary the graph reads about 17,000 t, which differs
+  from the Table 4 median of 17,330 t by more than rounding. The cause is
+  unresolved. Only the exact published boundary from the previous import
+  is kept. The historical graph values have not been rescaled to the table.
+  Scalar F is rounded to 0.001 per year, with one pixel about 0.0014 per
+  year. Its plotted 2023 endpoint agrees with the exact 0.022 within one pixel.
+  Reported 95% credible limits are legible for 69 historical SSB and 33
+  graphical F estimates and are retained together with the exact F interval.
+
+The [new checks](../tests/test_bc_groundfish_research.R) compare the
+readings with the original rasters and tables. Native N and F by age,
+the complete joint posterior and both alternate control files are still
+unavailable. The December account below describes the earlier source set.
+
 ## 2024 assessment and source correction, 2026-12-18
 
 `dfo_petrale_bc_2024` is the selected detailed assessment for the coastwide

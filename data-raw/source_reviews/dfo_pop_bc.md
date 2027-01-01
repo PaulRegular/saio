@@ -1,5 +1,41 @@
 # British Columbia Pacific ocean perch
 
+## Additional run-specific inputs and outputs, checked 2027-01-01
+
+The [reader](../scripts/dfo_pop_bc/bc_pop_native_additions.R) recovers
+122 input cells and 36 posterior summaries for dfo_pop_bc_2023. It is
+called from the original importer. The [English report](https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41282565.pdf)
+and archived 21.01 files remain the source. All statuses remain partial.
+
+- The native data include six age-error definitions. All 103 commercial
+  and 40 survey samples use key 3. The supplied means (0.5 through 60.5)
+  and smoothed SDs describe true ages 0 through 60+. They are shared
+  across sexes and areas. Survey biomass indices have no age key.
+- Table F.5 on printed p. 228 supplies nine coastwide quantities, including
+  unfished biomass, status ratios, exploitation in 2023 and equilibrium
+  reference points. The three archived regional CSVs supply nine additional
+  values each with the same median and 90% interval convention. The reporting
+  script defines Fprev as minus log of one minus the exploitation fraction.
+  No instantaneous F at age can be inferred. The 2024 reference year
+  identifies the assessment boundary. There is no summing of marginal
+  quantiles. All values preserve the report's biomass terminology with
+  the previously documented definition issue.
+- The Figure F.30 lower panel gives about 0.0295 at the printed year 2023.
+  Table F.5 instead gives 0.02749 (0.01892 to 0.03813), closer to the
+  next plotted box. No annual curve is added or shifted. The table supplies
+  the retained 2023 exploitation rate.
+- A new [complete inventory](https://github.com/pbs-software/pbs-synth/tree/85639c2f124265aaddb198c17f2978c24f512d2e/models/input/2023/POP/CST/Base/R21v3/21.01)
+  again found only the four native inputs in the production folder. The
+  gftrends regional 3CD and 5DE 2024 medians of 14,121 and 14,496.9 t differ
+  slightly from the native 14,105.05 and 14,491.2 t. The existing 5ABC archive
+  still ends in 2017. The native regional tables take precedence.
+  Complete paired draws, historical N and F at age and a verified spawning
+  definition remain unavailable.
+
+See the [source tests](../tests/test_bc_groundfish_research.R) and
+[manifest](../provenance/dfo_pop_bc/sources.csv). The latter references
+source_cache/dfo_pop_bc/dfo_pop_bc_2023.
+
 ## Production source
 
 **Source coverage for `dfo_pop_bc_2023` (2026-12-23) remains partial.**

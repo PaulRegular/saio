@@ -133,7 +133,7 @@ recover_bc_petrale_2024 <- function(tables, supplement = file.path(
   update("biology", "maturity", "Fixed female age logistic, SS3 option 2. First mature age 1, midpoint 5.70414, slope parameter -0.769906. Fecundity proportional to weight.")
   update("biology", "spawning_time", "0", native, "Spawning occurs at the start of the year, SS3 month 1.")
   update("source", "missing_material", paste("Separate low- and high-M configurations, complete ensemble posterior draws,",
-    "and annual age-specific N, F and recruitment outputs remain unresolved."), paste(report, "Appendix E"))
+    "and annual N and F at age remain unresolved. Figures 43, 48, 50 and 51 supply approximate ensemble series."), paste(report, "Appendix E"))
   update("index", "observation_model", "Biomass in tonnes, lognormal errors with supplied log SD and separately estimated extra survey uncertainty.", paste(native, "and E.1"))
   update("index", "age_compositions", "Eight joint-sex multinomial age compositions, month 6. Sample sizes come from the native file.", native)
   surveys <- a$survey[a$component == "index" & a$setting == "sampling_time"]
@@ -141,6 +141,10 @@ recover_bc_petrale_2024 <- function(tables, supplement = file.path(
   update("index", "sampling_time", ifelse(surveys == fleets[2], "0.5", as.character(5/12)),
     native, "Biomass index timing. QCS uses month 7, HS and WCVI use month 6. Composition month is separately recorded.")
   update("q", "selectivity", "Analytical survey catchability with separate time-invariant asymptotic age selectivity by survey, SS3 pattern 20 with male offsets.")
+  source("data-raw/scripts/dfo_petrale_bc/bc_petrale_ensemble.R", local = TRUE)
+  extra <- bc_petrale_research_outputs(file.path(dirname(supplement), "Fs70-5-2026-068-eng.pdf"))
+  prior <- tables$outputs
+  tables$outputs <- rbind(prior[!prior$scenario %in% unique(extra$scenario), , drop = FALSE], extra)
   tables$assumptions <- a
   tables$assessments$is_current <- TRUE
   tables$assessments$framework_url <- report
@@ -150,6 +154,6 @@ recover_bc_petrale_2024 <- function(tables, supplement = file.path(
   tables$assessments$notes <- paste("2024 coastwide assessment, SAR 2025/002 and Research Document 2026/068.",
     "The Zenodo deposit refers to 2025. Its base-M control and 1938-2023 data match the detailed assessment.",
     "The starter header identifies 3.30.18.00. Exact production executable and low/high-M controls unverified.",
-    "Keep published ensemble estimates separate from the public SSB subsample.")
+    "Scenario ensemble identifies the published 1938-2023 SSB, recruitment and scalar F series. Recruitment scale from Figure 51. Separate component estimates and public SSB subset.")
   tables
 }

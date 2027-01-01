@@ -95,5 +95,9 @@ assessment <- pacific_database_row("assessments",assessment_id=id,stock_id=stock
   model_family="Stock Synthesis",model_version="R21v3 / 21.01, SS3.30.20",is_current=TRUE,is_applied=TRUE,
   assessment_url=report,framework_url=report,data_url=native,model_url=native,
   repository_url="https://github.com/pbs-software/pbs-synth",assumptions_status="partial",inputs_status="partial",outputs_status="partial",
-  notes="Detailed 2023 production assessment published 2025. Original three-area/sex observations and fixed biology recovered; native age-error matrices retained in cache but not fully transcribed. Coastwide SSB and age-0 recruitment digitized from Figures F.30 and F.31 with 90% limits. Recruitment medians overlap in 1972-75. Annual N/F unavailable. Table F.5 supplies 2024 boundary SSB. Source biomass/reproductive-output definition unresolved.")
-append_pacific_case(stock,assessment,assumptions,do.call(rbind,inputs),do.call(rbind,outputs))
+  notes="Detailed 2023 production assessment published 2025. Original three-area/sex observations and fixed biology recovered; key 3 mean ages and SDs for all 143 age samples. Table F.5 and regional CSV reference points recovered. Coastwide SSB and age-0 recruitment digitized from Figures F.30 and F.31 with 90% limits. Recruitment medians overlap in 1972-75. Annual N/F unavailable. Table F.5 supplies 2024 boundary SSB. Source biomass/reproductive-output definition unresolved.")
+source("data-raw/scripts/dfo_pop_bc/bc_pop_native_additions.R")
+extra <- bc_pop_native_additions(cache)
+append_pacific_case(stock, assessment, assumptions,
+                    rbind(do.call(rbind, inputs), extra$inputs),
+                    rbind(do.call(rbind, outputs), extra$outputs))

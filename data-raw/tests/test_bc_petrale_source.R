@@ -53,7 +53,7 @@ if (file.exists(path)) {
     stopifnot(isTRUE(all.equal(rebuilt[[field]], x$inputs[[field]][at])))
   }
 }
-o <- x$outputs
+o <- subset(x$outputs, is.na(scenario) | !nzchar(scenario))
 ssb <- o[o$measure == "SSB", ]
 terminal <- ssb[ssb$year == 2024, ]
 published <- o[o$measure == "published_terminal_SSB", ]
