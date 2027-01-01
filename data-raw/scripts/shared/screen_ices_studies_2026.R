@@ -1,4 +1,4 @@
-# Compare stock identifiers from two ICES studies with the current SAIO register.
+# Compare stock identifiers from three ICES studies with the current SAIO register.
 screen_ices_studies <- function(database = "database", cache = "source_cache/shared/ices_studies_2026") {
   manifest <- read.csv("data-raw/provenance/shared/ices_studies_2026/sources.csv")
   files <- file.path(cache, manifest$file)
@@ -26,6 +26,12 @@ screen_ices_studies <- function(database = "database", cache = "source_cache/sha
   subunits <- column(4, 2)
   stopifnot(length(w) == 82, !anyDuplicated(w), length(d) == 67, length(unique(d)) == 65,
             sum(grepl("^cod.27.46a7d20_", subunits)) == 3, length(excluded) == 25)
+  # Albertsen et al. report two exclusions from the 81 stocks in the linked app.
+  app <- xml2::read_html(files[3], options = c("RECOVER", "NONET"))
+  a <- tolower(xml2::xml_attr(xml2::xml_find_all(app, "//select[@id='STOCKS']/option"), "value"))
+  omitted <- c("pra.27.3a4a", "cod.27.24-32")
+  stopifnot(length(a) == 81, !anyDuplicated(a), all(omitted %in% a),
+            setequal(a, setdiff(tolower(w), "anf.27.3a46")))
   ids <- unique(c(w, d, excluded))
   key <- tolower(ids)
   ids <- ids[!duplicated(key)]
@@ -50,6 +56,7 @@ screen_ices_studies <- function(database = "database", cache = "source_cache/sha
   stopifnot(all(na.omit(stock) %in% stocks$stock_id))
   result <- data.frame(
     stock_code = ids, winker_inventory = key %in% tolower(w),
+    albertsen_inventory = key %in% a, albertsen_included = key %in% setdiff(a, omitted),
     drouineau_included_series = tabulate(match(tolower(d), key), length(key)),
     drouineau_excluded = key %in% tolower(excluded), match_basis = status,
     candidate_id = register$candidate_id[j], stock_id = stock,

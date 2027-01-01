@@ -1,7 +1,8 @@
-# Northeast Atlantic stock inventories in two recent studies
+# Northeast Atlantic stock inventories in three recent studies
 
 This [crosswalk](ices_studies_2026.csv) uses the stock codes in the
-[Winker et al. rebuilding study](https://doi.org/10.1111/faf.70066)
+[Albertsen et al. depensation study](https://doi.org/10.1111/faf.12872),
+the [Winker et al. rebuilding study](https://doi.org/10.1111/faf.70066)
 and the [Drouineau et al. recruitment study](https://doi.org/10.1016/j.pocean.2026.103886).
 The [manifest](../../provenance/shared/ices_studies_2026/sources.csv)
 identifies the exact files. The studies guide source selection. Assessment
@@ -14,7 +15,16 @@ values and stock boundaries need confirmation in official publications.
   lists 67 included series under 65 codes. Three cod series belong to
   cod.27.46a7d20. Its separate list of 25 excluded stocks is marked in
   the CSV. Only nine codes occur exclusively in the excluded list.
-- The two main inventories have 54 codes in common. Of 93 distinct
+- The [stock selector](https://maxcardinale.shinyapps.io/Indicators/) cited by
+  Albertsen et al. lists 81 codes. All occur in the Winker inventory, which
+  also includes anf.27.3a46. Of the 81, 65 have an assessment in SAIO,
+  ten have only a candidate record and six need an identity check.
+  The paper excludes northern shrimp (pra.27.3a4a) and eastern Baltic cod
+  (cod.27.24-32), leaving 79 for analysis. The two Albertsen columns
+  distinguish the starting list from those 79. The authors report an
+  unfished equilibrium biomass of zero under the depensatory fit for
+  eastern Baltic cod. This exclusion concerns their analysis only.
+- The Winker and Drouineau inventories have 54 codes in common. Of 93 distinct
   included codes, 72 match a SAIO assessment by stock code, 15 have
   candidate records only and six require boundary or naming review.
   Including the supplementary exclusions gives 102 codes, 77 assessment
