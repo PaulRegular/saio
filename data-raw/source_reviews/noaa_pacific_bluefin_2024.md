@@ -8,8 +8,7 @@ Synthesis 3.30 assessment, with data through 2023. The matching 2024 ISC
 Pacific Bluefin Tuna Working Group benchmark report is the detailed public
 source for that run. It models one pan-Pacific stock and uses fishing years
 1983–2022; fishing year 2022 ends in June 2023. This candidate is distinct
-from the western Atlantic bluefin unit and North Pacific albacore. No matching
-canonical stock record was found.
+from the western Atlantic bluefin unit and North Pacific albacore. The SAIO unit is `noaa_isc_pacific_bluefin`.
 
 ## Inputs, assumptions, and outputs
 
@@ -37,10 +36,15 @@ states that the stock-assessment data files require a non-disclosure agreement;
 the native input matrices and complete numerical output bundle were not
 publicly available in the reviewed sources.
 
-The assessment is therefore screened **ineligible** for the age-disaggregated
-input set. A model's internal age structure and age-derived outputs do not
-substitute for age-disaggregated observations. No
-canonical stock, assessment event, or numerical input/output rows were added.
+## `noaa_isc_pacific_bluefin_2024`
+
+The age-specific biology and base outputs qualify this run for a partial import. Table 2-1 provides July lengths and weights at ages 0–20. Sections 4.2.5–6 give M and maturity at the April spawning date. Ages 20 and older share the final age group.
+
+Tables 3-1 and 3-3 identify 26 fleets, including three discard categories. Quarterly catches have two different scales, tonnes and thousands of fish. The importer aligns PDF cells with the printed columns, retains zero and omits blanks. No age allocations were made.
+
+Tables 3-5 and 3-6 are image tables. Their standardized CPUE and CVs were transcribed for S1, S2, S3 and S5 only. The S3 series shown through 2016 is truncated to 2010 as specified in sections 3.5.3 and 4.3.2.2. S1 ends in 2019. The exact within-year offsets remain unresolved.
+
+Executive-summary Table 1 gives annual biomass, SSB, recruitment, spawning potential and depletion through fishing year 2022. The terminal SSB is 144,483 tonnes. The report plots uncertainty, while annual numerical limits, size observations and full age-specific model outputs remain unresolved.
 
 ## Sources and local cache
 

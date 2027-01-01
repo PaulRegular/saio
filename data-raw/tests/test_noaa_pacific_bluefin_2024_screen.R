@@ -11,24 +11,21 @@ stocks <- read.csv(file.path(root, 'database/stocks.csv'),
   stringsAsFactors = FALSE, na.strings = c('', 'NA'))
 assessments <- read.csv(file.path(root, 'database/assessments.csv'),
   stringsAsFactors = FALSE, na.strings = c('', 'NA'))
-inputs <- read.csv(file.path(root, 'database/inputs.csv'),
-  stringsAsFactors = FALSE, na.strings = c('', 'NA'))
-outputs <- read.csv(file.path(root, 'database/outputs.csv'),
-  stringsAsFactors = FALSE, na.strings = c('', 'NA'))
 units <- candidate_units()
 row <- register[register$candidate_id == 'NOAA:11687', , drop = FALSE]
-unit <- units[!is.na(units$candidate_unit_id) &
-  units$candidate_unit_id == 'noaa_isc_pacific_bluefin', , drop = FALSE]
+unit <- units[!is.na(units$matched_stock_id) &
+  units$matched_stock_id == 'noaa_isc_pacific_bluefin', , drop = FALSE]
 
 stopifnot(
   nrow(row) == 1L,
   row$scientific_name == 'Thunnus orientalis',
   row$inventory_assessment_year == 2024,
   row$candidate_unit_id == 'noaa_isc_pacific_bluefin',
-  row$match_status == 'new',
+  row$match_status == 'matched',
+  row$matched_stock_id == 'noaa_isc_pacific_bluefin',
   row$screening_status == 'screened',
-  row$eligibility == 'ineligible',
-  row$import_status == 'not_started',
+  row$eligibility == 'eligible',
+  row$import_status == 'partial',
   grepl('does not fit observed catch-at-age', row$catch_age_evidence, fixed = TRUE),
   grepl('annual standardized fishery CPUE', row$survey_age_evidence, fixed = TRUE),
   grepl('age-group-specific VAST indices', row$survey_age_evidence, fixed = TRUE),
@@ -37,12 +34,10 @@ stopifnot(
   grepl('annual fishery CPUE', row$timing_evidence, fixed = TRUE),
   grepl('age-specific fishing-mortality', row$output_evidence, fixed = TRUE),
   nrow(unit) == 1L,
-  unit$eligibility == 'ineligible',
+  unit$eligibility == 'eligible',
   unit$screening_status == 'screened',
-  !any(stocks$scientific_name == 'Thunnus orientalis', na.rm = TRUE),
-  !any(assessments$stock_id == 'noaa_isc_pacific_bluefin'),
-  !any(inputs$assessment_id == 'noaa_isc_pacific_bluefin'),
-  !any(outputs$assessment_id == 'noaa_isc_pacific_bluefin'),
+  sum(stocks$scientific_name %in% 'Thunnus orientalis') == 1L,
+  any(assessments$assessment_id == 'noaa_isc_pacific_bluefin_2024'),
   file.exists(file.path(root,
     'data-raw/source_reviews/noaa_pacific_bluefin_2024.md'))
 )
