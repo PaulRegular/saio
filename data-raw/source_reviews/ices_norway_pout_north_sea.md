@@ -179,6 +179,23 @@ The canonical record preserves the quarterly source outputs.
 
 Thirteen native catchability point estimates are also recorded from `fit$pl$logQ`, expanded with `exp()` and mapped through the saved `fit$data$keyLogQ`. The rows preserve separate fleet keys and shared age groups; age 3 is the 3+ group. The saved object does not provide usable q uncertainty: `fit$plsd$logQ` duplicates the point estimates, so standard errors and intervals remain unavailable. The physical survey-index units are not specified.
 
+## Quarterly uncertainty
+
+The archived SESAM summary contains 672 standard errors for log numbers and
+672 for log fishing mortality at ages 0–3+ in 1984 Q1 to 2025 Q4. The point
+estimates remain in millions of fish and annual rates. For these two measures
+only, `se` comes from `plsd$logN` or `plsd$logF` on the natural log scale.
+The [source manifest](../provenance/ices_norway_pout_north_sea_2026_benchmark/sources.csv)
+identifies the archived file. Its original download date is unconfirmed.
+
+In each of the 42 third quarters the age-0 log estimate plus or minus two
+standard errors reproduces the reported recruitment limits on the log scale.
+In all 168 quarters the mean of the age-1 and age-2 fishing rates reproduces
+FBAR. Treating its reported limits as ±2 log SEs gives an implied correlation
+between 0.34 and 0.99 for the two ages by the delta method. This is a
+consistency check. The covariance matrix is unavailable. No intervals have
+been inferred for individual ages, annual rates or total numbers.
+
 ## Sources
 
 - [ICES WKBWNG 2026 benchmark report](https://doi.org/10.17895/ices.pub.32019630), particularly Sections 2.3–2.6, Tables 2.1–2.5 and Figures 2.1–2.2.

@@ -64,7 +64,7 @@ audit_sam_sources <- function(db, ids = sam_source_ids) {
       z <- rows[[table]]
       z <- z[z$type == type & z$measure == measure, , drop = FALSE]
       label <- paste(table, type, measure)
-      keys <- setdiff(names(expected), c("value", "sampling_time", "lwr", "upr"))
+      keys <- setdiff(names(expected), c("value", "sampling_time", "se", "lwr", "upr"))
       key <- function(x) do.call(paste, c(lapply(x[keys], normalize), sep = "|"))
       want <- key(expected)
       have <- key(z)
@@ -311,10 +311,26 @@ sam_pout <- function(fit, input, output, assumption) {
   input("catch_weight", "discard_weight_at_age", aux(d$auxDW / 1000), "kg per fish")
   input("maturity", "maturity_at_age", unique(data.frame(year = NA, age = d$auxage, value = d$auxPM)))
   time <- data.frame(year = floor(d$times), season = season(d$times))
-  state <- function(x) data.frame(time[rep(seq_len(nrow(time)), each = length(d$ages)), ],
-    age = d$ages, value = as.numeric(exp(x)))
-  output("population", "numbers_at_age", state(fit$pl$logN), "million fish")
-  output("mortality", "fishing_mortality_at_age", state(fit$pl$logF), "per year")
+  state <- function(slot) {
+    data.frame(time[rep(seq_len(nrow(time)), each = length(d$ages)), ],
+      age = d$ages, value = as.numeric(exp(fit$pl[[slot]])), se = as.numeric(fit$plsd[[slot]]))
+  }
+  # Age 0 in Q3 is the reported recruitment state. Its native limits
+  # independently check both the log scale and the order of the quarters.
+  q3 <- d$recruitTimes == 1
+  r <- fit$pl$logN[1, q3]
+  s <- fit$plsd$logN[1, q3]
+  stopifnot(max(abs(r - fit$logrecr)) < 1e-10,
+    max(abs(r - 2 * s - fit$logrecr.lo), abs(r + 2 * s - fit$logrecr.hi)) < 1e-10)
+  f <- exp(fit$pl$logF[2:3, ])
+  w <- sweep(f, 2, colSums(f), "/") * fit$plsd$logF[2:3, ]
+  # The SE of log mean F must be compatible with the two marginal SEs
+  # for a correlation in [-1, 1]. The joint covariance is unavailable.
+  fbar_se <- log(fit$FBAR.hi / fit$FBAR.lo) / 4
+  stopifnot(max(abs(colMeans(f) - fit$FBAR)) < 1e-10,
+    all(fbar_se >= abs(w[1, ] - w[2, ])), all(fbar_se <= colSums(w)))
+  output("population", "numbers_at_age", state("logN"), "million fish")
+  output("mortality", "fishing_mortality_at_age", state("logF"), "per year")
   output("population", "total_numbers", data.frame(time, value = colSums(exp(fit$pl$logN))))
   output("biomass", "SSB", data.frame(time, value = fit$SSB, lwr = fit$SSB.lo, upr = fit$SSB.hi))
   output("mortality", "Fbar", data.frame(time, value = fit$FBAR, lwr = fit$FBAR.lo, upr = fit$FBAR.hi))

@@ -207,7 +207,7 @@ inputs <- do.call(rbind, c(obs_rows, list(
 
 output_rows <- function(type, measure, year, value, unit,
                         age = NA_integer_, age_group = "",
-                        season = "", lwr = NA_real_, upr = NA_real_,
+                        season = "", se = NA_real_, lwr = NA_real_, upr = NA_real_,
                         source_reference, notes = "") {
   n <- length(value)
   data.frame(
@@ -215,7 +215,7 @@ output_rows <- function(type, measure, year, value, unit,
     fleet = "", survey = "", sex = "", region = "",
     season = rep_len(season, n), year = rep_len(year, n),
     age = rep_len(age, n), age_group = rep_len(age_group, n),
-    value = value, se = NA_real_, lwr = rep_len(lwr, n),
+    value = value, se = rep_len(se, n), lwr = rep_len(lwr, n),
     upr = rep_len(upr, n), unit = rep_len(unit, n),
     source_type = "native_model", source_reference = source_reference,
     notes = notes, stringsAsFactors = FALSE, check.names = FALSE
@@ -223,15 +223,17 @@ output_rows <- function(type, measure, year, value, unit,
 }
 
 surface_output <- function(x, type, measure, unit, slot) {
+  log_se <- fit$plsd[[slot]]
+  stopifnot(identical(dim(log_se), dim(x)), all(is.finite(log_se)), all(log_se > 0))
   grid <- expand.grid(age = ages, index = seq_along(times))
   q <- as.integer(round((times[grid$index] - floor(times[grid$index])) * 4) + 1)
   output_rows(
     type, measure, floor(times[grid$index]),
     as.vector(x)[seq_len(nrow(grid))], unit,
     age = grid$age, age_group = ifelse(grid$age == max(ages), "3+", ""),
-    season = paste0("Q", q),
-    source_reference = paste0(model_url, "; fit$pl$", slot),
-    notes = "Quarterly fitted state; age 3 is the 3+ group."
+    season = paste0("Q", q), se = as.vector(log_se),
+    source_reference = paste0(model_url, "; fit$pl$", slot, " and fit$plsd$", slot),
+    notes = "Quarterly fitted state. Age 3 is the 3+ group. SE is on the natural log scale."
   )
 }
 
