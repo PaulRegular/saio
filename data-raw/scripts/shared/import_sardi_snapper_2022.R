@@ -12,6 +12,7 @@ import_snapper <- function(stock_id) {
   dir <- "data-raw/provenance/shared/sardi_snapper_2022"
   manifest <- read.csv(file.path(dir, "sources.csv"))
   read_rows <- function(file) {
+    file <- paste0("transcriptions/", file)
     path <- file.path(dir, file)
     # Normalize Git line endings for the tracked transcriptions.
     raw <- charToRaw(paste0(paste(readLines(path), collapse = "\n"), "\n"))
