@@ -1,71 +1,55 @@
-# DFO Pacific herring assessment regions: discovery screen
+# British Columbia Pacific herring
 
-## Identity and current assessment
+DFO assesses five major stocks separately. Use the links below for the selected
+runs and for the separate 2017 tables. The assessments use years ending June 30.
+The [shared manifest](../../provenance/dfo_pacific_herring_2026/sources.csv)
+covers the reports and earlier screening sources. Place the files in
+`source_cache/shared/dfo_pacific_herring_2026/` and source the relevant
+stock script from the repository root for a read-only extraction.
 
-DFO lists five major Pacific herring assessment regions: Haida Gwaii (HG),
-Prince Rupert District (PRD), Central Coast (CC), Strait of Georgia (SoG), and
-West Coast of Vancouver Island (WCVI). The four inventory rows screened here
-are distinct regional units. SoG already maps to the canonical dfo_herring_sog
-record; no other canonical Clupea pallasii stock exists. The cross-inventory
-register has no Pacific herring match outside DFO (its Atlantic herring records
-are Clupea harengus). The four non-SoG identities are therefore provisionally
-new and use DFO's regional codes, not invented stock identifiers.
+- [Haida Gwaii](../dfo_herring_hg.md), [Central Coast](../dfo_herring_cc.md)
+  and [West Coast of Vancouver Island](../dfo_herring_wcvi.md) use the
+  [2025 SCA assessment](https://open-science.canada.ca/server/api/core/bitstreams/faf05588-fae4-433c-ae25-626335818619/content).
+  Table 2 gives recent landings, excluding spawn on kelp. Tables 3–5 give
+  spawn indices in tonnes before scaling by q. Tables 6–8 report parameters
+  including M and both survey catchabilities. These M estimates describe a
+  parameter rather than the full annual series. Tables 9–14 report age-2
+  recruitment in millions, spawning biomass in thousands of tonnes and
+  depletion as a ratio. Preserve posterior medians, central 90% intervals
+  and separate maximum posterior density estimates (MPD).
+- [Prince Rupert District](../dfo_herring_prd.md) uses the [2025 SISCAH
+  operating model](https://open-science.canada.ca/server/api/core/bitstreams/0aa912e2-c0d8-4be9-8f6d-1be38d5e5c0e/content)
+  through 2024. The [Strait of Georgia](../dfo_herring_sog.md) has a
+  separate stock record.
 
-The latest public assessment sources differ by region:
+## Age data
 
-- HG, CC and WCVI use the 2025 statistical catch-age (SCA) assessment,
-  reported in Science Response 2026/014. The status series runs through 2025;
-  model structure is reported unchanged from the 2017 SCA update.
-- PRD moved to SISCAH in 2025. Science Response 2026/006 reports the operating
-  model through 2024 and management-strategy results for 2025-2027.
-- Research Document 2024/066 describes the SISCAH framework, including
-  density-dependent mortality, gear-specific catch timing, a blended spawn
-  index and correlated age-composition errors. It is framework evidence, not a
-  substitute for the latest stock-specific production outputs.
+The [2017 assessment](https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40944670.pdf)
+has complete Appendix B schedules for landed catch in thousands of tonnes by
+gear, spawn indices in thousands of tonnes, gear sample counts at ages 2 to
+10+ and seine weights in kg. Seine biological sampling includes the test
+fishery. Do not interpret the counts as expanded removals or use them to
+split the aggregate spawn index. Surface observations end in 1987 and the
+dive era begins in 1988. The two 2017 base cases differ in the treatment of
+survey catchability. Keep both sets of estimates distinct. Tables 18–37 give
+2007–2017 estimates and the model uses the nominal fixed maturity schedule
+on p. 14. No 2017 age table fills a cell in a later assessment.
 
-## Inputs and outputs found
+The 2025 SCA report describes the same fixed maturity assumption.
+Figure 3 provides annual age-3 seine weights as open circles. The lines
+are five-year running means. The [pixel transcription](../../provenance/dfo_pacific_herring_2026/figure3_pixels.csv)
+uses the embedded 1338 × 1536 raster with origin at the upper left,
+counting from zero. At x = 157 + 14.5867 times years since 1950, locate the
+centre of the dark circular outline of radius about 7 pixels. The 0.05 kg
+gridlines are y = 281, 860 and 1438 respectively. The 0.20 kg gridline is
+205 pixels higher. Round to the nearest gram. Each of the 201 overlapping
+annual age-3 readings agrees with the older tables to within 2 g. DFO
+imputes missing observations from previous years or the first value, and
+the figure does not identify those years. All 225 values remain flagged
+as digitized. PRD appears for context only and its figure points are excluded.
 
-The 2026 SCA report lists catch by gear, fishery/test-fishery number-at-age
-compositions, weight-at-age, and spawning biomass index as assessment inputs.
-The input series cover 1951-2025; roe gillnet and roe seine catches begin in
-1972, while other-fishery catch begins in 1951. Biological reporting uses ages
-2-10, with age 10 a plus group. Weights-at-age are reported in kg/fish.
-Stock-assessment years run July 1 through June 30, so report year 2025 means
-the 2024/2025 season.
-
-DFO's public biological-sample dataset has separate regional files containing
-individual age, weight, maturity, gear and sample-date fields. The roe-catch
-dataset provides regional catch by gear and statistical area. The spawn-index
-dataset provides the aggregate abundance series by region and year. Those
-datasets make the underlying observations inspectable, but the production
-model's exact sample filters, composition expansion, weight smoothing and
-catch mapping still need to be reconciled before any numeric database import.
-The current spawn-index dataset is updated through 2026; only values through
-each assessment's terminal year belong to that assessment.
-
-For HG, CC and WCVI, the latest SCA report provides posterior SSB, age-2
-recruitment and annual natural-mortality summaries through 2025. The report
-does not provide numerical fitted N-at-age or F-at-age arrays. For PRD, the
-2026 report plots SSB, recruitment, mortality, harvest rate and catch through
-2024; a machine-readable historical output series and age-specific fitted
-N/F arrays were not recovered.
-
-## Survey definitions and source cache
-
-All four assessments use an aggregate spawning-biomass index. The assessment
-reports do not provide a survey age composition or an age-specific abundance
-index. Fishery and test-fishery age compositions are not survey compositions,
-so allocating the aggregate spawn index among ages would add an unsupported
-selectivity assumption. No age-indexed survey series is inferred from these sources.
-
-Downloaded reference files and checksums are recorded in the gitignored
-source_cache/shared/dfo_pacific_herring_2026/sources.csv. The local cache
-includes the prior 2024-status response, current official area datasets and
-dictionaries, and DFO's assessment and management-plan pages. The latest
-2026/014, 2026/006 and 2024/066 PDF links were reviewed, but the publication
-server redirected direct shell downloads to its archive notice on 2026-10-29;
-the source URLs and this limitation are recorded in
-source_cache/shared/dfo_pacific_herring_2026/not_cached_sources.csv.
-
-No canonical input, assumption, assessment or output rows were added in this
-discovery screen.
+The public sample, roe catch and spawn datasets cover multiple revisions.
+Exact sample filters, imputations, gear mapping and expansion remain to be
+reconciled before using them in a specific run. No exact spawn survey offset,
+gear-specific age arrays for the latest assessments or full annual N and F
+matrices have been recovered. Avoid inferring ages for the spawn index.
