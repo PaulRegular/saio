@@ -4,8 +4,8 @@ Reviewed 31 December 2026. The [stock crosswalk](ram_legacy_2026.csv) records th
 comparison of [Pélissié et al.](https://doi.org/10.1126/sciadv.aed7911), supplement Table S1,
 with the [digitization release](https://github.com/PaulRegular/saio/releases/tag/saio-2026-12-23-digitization)
 and the [975-entry register](https://github.com/PaulRegular/saio/blob/507d6ac36f5e4cdc6d281824f24380c6d4497295/database/candidates.csv).
-The last column links four follow-ups to current candidate unit keys. Check their current
-status in [candidates.csv](../../../database/candidates.csv).
+The last column links the first four follow-ups to their candidate keys. The table below
+records subsequent reviews. Check current status in [candidates.csv](../../../database/candidates.csv).
 
 The study uses [v4.61](https://doi.org/10.5281/zenodo.7814638). The 315 identifiers from
 the authors' [selection rules](https://doi.org/10.5281/zenodo.20059643) agree with Table S1.
@@ -27,13 +27,9 @@ or estimates from the RAM series.
   For CTRACSA seek the 2024 horse mackerel working paper SWG-DEM/12. For ECSOLESASC
   the Agulhas sole overview does not establish an age-specific abundance index.
 - **Canada.** [North](../dfo_redstripe_bc_north.md) and [South](../dfo_redstripe_bc_south.md)
-  redstripe are separate assessments. The [rock sole report](https://waves-vagues.dfo-mpo.gc.ca/Library/363948.pdf)
-  describes weighted commercial and survey ages. RSOLEHSTR is a good lead for 5CD only.
-  Verify the female-only series and sample weights separately from 5AB.
-  [English sole](https://waves-vagues.dfo-mpo.gc.ca/Library/338923.pdf) (ESOLEHS) and
-  [Pacific cod](https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/4127698x.pdf)
-  (PCOD5ABCD, PCODWCVANI) have delay-difference assessments. Aggregate indices and mean
-  weights cannot establish observed age distributions. The
+  redstripe are separate assessments. [English sole](https://waves-vagues.dfo-mpo.gc.ca/Library/338923.pdf)
+  (ESOLEHS) uses a delay-difference assessment. Aggregate indices and mean weights cannot
+  establish observed age distributions. The
   [Newfoundland plan](https://www.dfo-mpo.gc.ca/fisheries-peches/ifmp-gmp/groundfish-poisson-fond/2021/groundfish-poisson-fond-2_3klmno-eng.htm)
   lists 2+3K redfish and American plaice under moratorium. ACADRED2J3K needs a species
   and boundary check. AMPL23K is separate from the 3LNO assessment. No complete English
@@ -48,8 +44,7 @@ or estimates from the RAM series.
   jackass morwong (MORWONGESE, MORWONGWSE) and [tiger flathead](https://www.afma.gov.au/sites/default/files/2025-02/stock_assessment_for_tiger_flathead_tier_1_2022.pdf)
   need length frequencies and compatible conditional ages by fleet and year. Age at length
   alone cannot give the marginal age distribution. [South Australia's 2025 assessment](https://pir.sa.gov.au/sardi/snapper-recovery/snapper-science-program/monitoring_and_assessment/stock-assessment-report)
-  treats Spencer Gulf and West Coast together. Reconcile SNAPSAUSNSG and SNAPSAUSSSG
-  to that unit and SNAPSAUSSGSV to Gulf St Vincent before comparing historical areas.
+  treats Spencer Gulf and West Coast together. See the 2022 fallback below.
 - **United States.** MENATGM identifies [Gulf menhaden](../gsmfc_gulf_menhaden.md).
   Atlantic menhaden is a different species.
 
@@ -65,30 +60,31 @@ stocks, synonyms and changed boundaries. Name hits ignore case and surrounding s
 The inventory shows which RAM series have assessment references. A blank survey
 biomass field cannot rule out a survey in the assessment report.
 
-For further checking, [New Zealand STA 7](https://www.mpi.govt.nz/dmsdocument/69993/direct)
-has a historical model with survey and commercial ages for west coast South Island.
-Check the accepted run and its area first. The two
-[BC pollock units](https://waves-vagues.dfo-mpo.gc.ca/Library/40712205.pdf) use
-delay-difference models. South Africa's 2025 review gives replacement yields by coast
+South Africa's 2025 review gives replacement yields by coast
 for monkfish. This does not establish catch or survey ages. Continue to require
 English documentation of the detailed assessment before curation.
 
 ## Checks beyond the study list
 
 Of the 906 other chordate IDs, 192 shared a scientific name with an assessed stock,
-559 matched only a name in the register, and 155 had neither match at this checkpoint.
+559 matched only a name in the register, and 155 had neither match at the initial screen.
 These are starting points for checking stock boundaries. For instance, the combined
-Namibian stock has two species in SAIO. Use the reviewed follow-up key for it. Bering
-Sea and Aleutian Islands Kamchatka flounder (KMFLOUNBSAI) is already in the register
-as NOAA:10002 under a different scientific name. The [NOAA report](https://apps-afsc.fisheries.noaa.gov/plan_team/2022/BSAIkamchatka.pdf)
-includes sparse survey ages. The fishery age series remains unverified.
+Namibian stock has two species in SAIO. Use the reviewed follow-up key for it.
 
-Two Atlantic States Marine Fisheries Commission leads warrant a closer look.
+## Further source checks
 
-- [Weakfish, 2025](https://asmfc.org/wp-content/uploads/2025/08/WeakfishAssessmentUpdate_August2025.pdf)
-  (WEAKFISHATLC) has two fleets and ages through 6+ in the update covering 1982–2023.
-  Look for the numerical age inputs and check which surveys can be resolved by age.
-- [Atlantic croaker, 2026](https://asmfc.org/wp-content/uploads/2026/12/AtlanticCroakerBenchmarkStockAssmt_PeerReviewReport_Nov2026_1.pdf)
-  (ATLCROAKMATLC) needs a new crosswalk. The benchmark splits the fishery at Cape
-  Lookout. Some surveys provide only length data. Check each current unit separately
-  before assigning the historical observations.
+The next 15 assessments have partial input and output coverage. The linked reviews
+identify the run, units, sources, and any values read from plots. The historical
+identifiers guided the search. Stock boundaries and the use of an assessment for advice
+come from the corresponding agency.
+
+| Lead | SAIO stock reviews | Assessment and limits |
+| --- | --- | --- |
+| RSOLEHSTR | [5CD](../dfo_rock_sole_5cd.md) and [5AB](../dfo_rock_sole_5ab.md) | Only 5CD corresponds to Hecate Strait. The 2013 assessment also covers 5AB separately. Female catch, age samples and posterior estimates have distinct series for each area. |
+| PCOD5ABCD and PCODWCVANI | [5ABCD](../dfo_pacific_cod_5abcd.md) and [3CD](../dfo_pacific_cod_3cd.md) | The 2023 update covers 3CD. Retain the 2020 assessment for 5ABCD. Both use aggregate observations. |
+| BC walleye pollock | [North](../dfo_pollock_bc_north.md) and [South](../dfo_pollock_bc_south.md) | The 2017 assessments use delay-difference models. Survey indices and mean weights are available. |
+| SNAPSAUSNSG, SNAPSAUSSSG and SNAPSAUSSGSV | [Spencer Gulf and West Coast](../sardi_snapper_sgwc.md) and [Gulf St Vincent](../sardi_snapper_gsv.md) | Two Spencer Gulf leads refer to parts of one larger unit. Keep the two published 2022 units separate. The full 2025 report could not be checked. |
+| New Zealand giant stargazer | [STA 3](../mpi_stargazer_sta3.md), [STA 5](../mpi_stargazer_sta5.md) and [STA 7](../mpi_stargazer_sta7.md) | The 2026 Plenary reports indicators for the 2025, 2017 and 2026 assessments respectively. The historical STA 7 age model belongs to a different run. |
+| KMFLOUNBSAI | [Kamchatka flounder](../afsc_kamchatka_flounder_bsai.md) | Reuse NOAA:10002 despite the different scientific name. The 2026 projection relies on the 2024 full assessment. Only the survey provides age distributions. |
+| WEAKFISHATLC | [Atlantic weakfish](../asmfc_weakfish_atlantic.md) | ASMFC retained the 2019 assessment after declining to use the 2025 update for management. Catch and survey ages remain incomplete. |
+| ATLCROAKMATLC | [Northern croaker](../asmfc_atlantic_croaker_north.md) and [southern croaker](../asmfc_atlantic_croaker_south.md) | The 2026 benchmark splits the fishery at Cape Lookout. Retain the two new units separately. Observations by age conditional on length could not be recovered in full. |
