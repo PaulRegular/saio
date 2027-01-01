@@ -58,6 +58,11 @@ stock's precise extent in area and region, including genuinely wide-ranging
 units; do not force Southern Hemisphere stocks into a single basin when the
 assessment unit crosses basins.
 
+Use `Mediterranean Sea` and `Black Sea` for those seas and retain the exact
+management area in `area`. Reserve `North Pacific` for stocks assessed across
+the North Pacific (such as North Pacific albacore). Keep `Northeast Pacific`
+and `Northwest Pacific` for stocks confined to the respective regions.
+
 ## Core principles
 
 1.  **Represent the official assessment faithfully.** Preserve the dimensions and meaning of the official model, including fleets, surveys, sexes, regions, and seasons where applicable.
@@ -106,7 +111,7 @@ One row per biological or management stock.
 | `common_name` | Common name |
 | `area` | Assessment or management area |
 | `region` | Broader geographic region |
-| `ocean` | Regional basin: Northwest Atlantic, Northeast Atlantic, Southwest Atlantic, Southeast Atlantic, Northeast Pacific, Northwest Pacific, Southeast Pacific, Southwest Pacific, South Pacific, Southern Indian Ocean, or a documented multi-basin label when the official stock unit spans basins |
+| `ocean` | Regional basin: Northwest Atlantic, Northeast Atlantic, Southwest Atlantic, Southeast Atlantic, Mediterranean Sea, Black Sea, Northeast Pacific, Northwest Pacific, North Pacific, Southeast Pacific, Southwest Pacific, South Pacific, Western and Central Pacific, Southern Indian Ocean, Southern Ocean, or a documented multi-basin label when the official stock unit spans basins |
 | `notes` | Stock-identity, boundary, split/merge, or other notes |
 
 Use `Western and Central Pacific` for a stock managed across the WCPFC area;

@@ -76,7 +76,7 @@ unique_id(assessments, "assessment_id", "assessments")
 ocean_values <- c(
   "Northwest Atlantic", "Northeast Atlantic", "Southwest Atlantic", "Southeast Atlantic",
   "Northeast Pacific", "Northwest Pacific", "Southeast Pacific", "Southwest Pacific",
-  "South Pacific", "Western and Central Pacific", "Southern Indian Ocean", "Southern Ocean",
+  "Mediterranean Sea", "Black Sea", "North Pacific", "South Pacific", "Western and Central Pacific", "Southern Indian Ocean", "Southern Ocean",
   "Southwest Pacific and Southern Ocean"
 )
 if (anyNA(stocks$ocean) || any(!stocks$ocean %in% ocean_values)) {
