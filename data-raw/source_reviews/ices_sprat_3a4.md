@@ -1,56 +1,40 @@
 # North Sea, Skagerrak and Kattegat sprat (ICES spr.27.3a4)
 
-Review date: 2026-10-30
+Reviewed 2027-01-01. The [2026 advice](https://asd.ices.dk/viewAdvice/4079)
+covers the unit in Division 3.a and Subarea 4, separate from Baltic sprat.
+The English [HAWG report](https://backend.orbit.dtu.dk/ws/portalfiles/portal/440308463/HAWG_2026_-_Full_Report.pdf)
+supplies the numerical tables missing from the public
+[TAF repository](https://github.com/ices-advice/2026_spr.27.3a4/tree/51bd58e56d3d9623626b6b0a0a47028f095cc0e1/2026_spr.27.3a4_assessment).
+The report is shared with the Channel sprat source cache.
 
-## Unit and current assessment
+## Seasonal inputs
 
-The ICES unit is European sprat (*Sprattus sprattus*) in Division 3.a and
-Subarea 4, covering the Skagerrak, Kattegat and North Sea. It is distinct from
-Baltic sprat already represented in the database. The current assessment is
-ICES assessment year 2026, Category 1. Advice applies from 1 July 2026 through
-30 June 2027.
+The 2026 SMS update uses the two-season structure adopted in the 2025
+benchmark. Model years 1980 to 2025 start on 1 July. S1 covers July to
+December and S2 January to June of the following calendar year. Age changes
+in July. Age 3 is a plus group.
 
-## Evidence for age-disaggregated inputs
+- Table 11.2.2 gives 368 catches in thousands by season and age. The likelihood
+  includes 359 observations. TAF ends F estimation in season 1 of the final
+  year. The exact catch exclusions file is missing. Retain the whole published
+  series including five zeros and the reported final S2 catches.
+- Table 11.3.1 gives 318 observations on the reported survey scales.
+  IBTS Q1 covers model ages 0 to 3+ in S2 from 1982. IBTS Q3 covers ages
+  1 to 3+ in S1 from 1992. HERAS covers ages 1 and 2 in S1 from 2006.
+  Its age-3 column is blank even though the code allows that age.
+  The TAF season and survey windows are recorded in assumptions. No absolute
+  number multiplier or precise observation day is inferred.
+- Tables 11.2.3, 11.1.4 and 11.1.5 report seasonal catch weights in grams,
+  maturity proportions and seasonal M. They omit age 0 in S1. The text
+  specifies age-0 immaturity. Section 11.6.1.2 uses catch weights for stock.
 
-The public 2026 TAF processing script specifies SMS data for 1980-2025, model
-ages 0-3, and seasonal catch numbers-at-age. It also constructs three
-age-specific survey series: IBTS_Q1 ages 0-3 in 1982-2025, IBTS_Q3 ages 1-3 in
-1992-2025, and HERAS ages 1-3 in 2006-2025. The script passes a biological
-matrix containing natural mortality, maturity and weight fields to the model
-setup, and declares survey timing and seasons.
+## Estimates and checks
 
-The published TAF repository snapshot contains the processing script and a
-DATA.bib entry marked public with source type folder, but its repository tree
-does not contain the referenced input folder or numeric catch, survey or
-biological files. The script verifies the input structure, not observation
-values, units or coverage. Direct unauthenticated requests to the TAF
-repository proxy returned HTTP 401. No values were reconstructed from code or
-other sources.
-
-## Official outputs and coverage limits
-
-The current ICES Stock Assessment Graphs source table reports age-0
-recruitment in thousands, SSB in tonnes, landings, and F for ages 1-2 through
-2025, with published uncertainty bounds for recruitment, SSB and F. The HAWG
-2026 report summarizes 2025 SSB as 199,809 tonnes and F1-2 as 1.51. The
-reviewed graph table does not report N-at-age or a full F-at-age surface.
-
-These aggregate outputs do not supply the missing numerical assessment inputs. No canonical input rows are inferred from them.
-
-## Screening decision
-
-This is a distinct new unit, but eligibility remains **unresolved**. The
-assessment is demonstrably age-structured and its published processing code
-specifies catch-at-age and three age-specific survey series. The numeric files
-needed to verify the actual observations and biological surfaces are not in
-the reviewed public repository snapshot. A Category 1 or SMS model label is
-not a substitute for those values. No canonical stock, assessment, input or
-output records were added was attempted.
-
-## Sources
-
-- ICES, [2026 advice for sprat in Division 3.a and Subarea 4](https://asd.ices.dk/viewAdvice/4079).
-- ICES, [2026 Stock Assessment Graphs](https://standardgraphs.ices.dk/ViewCharts.aspx?key=21311) and [source data](https://standardgraphs.ices.dk/ViewSourceData.aspx?key=21311).
-- ICES, [2026 HAWG report](https://backend.orbit.dtu.dk/ws/portalfiles/portal/440308463/HAWG_2026_-_Full_Report.pdf).
-- The public [2026 TAF assessment repository](https://github.com/ices-advice/2026_spr.27.3a4/tree/51bd58e56d3d9623626b6b0a0a47028f095cc0e1/2026_spr.27.3a4_assessment).
-- The ignored source cache records URLs, retrieval dates, revisions, byte sizes and SHA-256 checksums. The HAWG report is shared with the other sprat cache to avoid a duplicate large file.
+Tables 11.1.7 to 11.1.10 give annual and seasonal F, seasonal N, annual
+recruitment, SSB and total biomass. Annual F has blank season and equals the
+sum of seasonal F within printed precision. S1 abundance in thousands times
+weight in grams times maturity summed over ages 1 to 3+ and divided by 1000
+recovers July SSB in tonnes within 0.06%. [SAG 21311](https://sag.ices.dk/SAG_API/StockXmlDownload/21311)
+supplies 90% limits. In 2025 SSB was 199809 t and annual Fbar at ages 1
+and 2 was 1.5142312. The preliminary 2026 recruitment values differ between
+the report and SAG. The historical series ends in 2025.

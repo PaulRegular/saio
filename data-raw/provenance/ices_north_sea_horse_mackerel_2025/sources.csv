@@ -1,0 +1,5 @@
+"file","url","revision","retrieved_on","sha256","bytes","notes"
+"sag.xml","https://sag.ices.dk/SAG_API/StockXmlDownload/21136","SAG 21136","2027-01-01","5ece90946515b3b5c8313c35a15e09bdb78d7bf6f774ab048ef8320067c4e3fb",45689,"ICES advice time series and uncertainty."
+"report.pdf","https://ndownloader.figshare.com/files/58569667","10.17895/ices.pub.30233824.v3","2027-01-01","3d2bbc61dc0da5fc0d2330db9505607922d0f6a51b9596010fe9fdd0d7165e14",3079766,"English WGWIDE chapter 6."
+"data.R","https://raw.githubusercontent.com/ices-advice/2025_hom.27.4bc7d/634ee15d9127bd2ab27b82891134a6097d92f85d/2025_hom.27.4bc7d_assessment/data.R","634ee15d9127bd2ab27b82891134a6097d92f85d","2027-01-01","7b09d295aabb9666ae9b30b7c6f199eb22d08c0921117dbe3021889b7402d058",6840,"ICES TAF production code, inspected as text."
+"model_main.R","https://raw.githubusercontent.com/ices-advice/2025_hom.27.4bc7d/634ee15d9127bd2ab27b82891134a6097d92f85d/2025_hom.27.4bc7d_assessment/model_main.R","634ee15d9127bd2ab27b82891134a6097d92f85d","2027-01-01","845b907dcfc0c46181403e205f75d81ce70476c316ab0c3de8eefda58129a903",4303,"ICES TAF production code, inspected as text."

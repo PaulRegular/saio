@@ -1,0 +1,4 @@
+"file","url","revision","retrieved_on","sha256","bytes","notes"
+"sag.xml","https://sag.ices.dk/SAG_API/StockXmlDownload/26045","SAG 26045","2027-01-01","88039e5bea468cb6ed177e54bdd2d279b5b75e0de062d456e7f53b3764445ef5",90624,"ICES advice time series and uncertainty."
+"report.pdf","https://ndownloader.figshare.com/files/72903928","10.17895/ices.pub.32614524.v3","2027-01-01","0dfbf0dec851e7c480f66700b0e735c262fc88a439a88cec24f40c7106f585e4",64292387,"English WGHANSA report, chapter 7 and survey appendices."
+"data.R","https://raw.githubusercontent.com/ices-advice/2026_pil.27.8c9a/3400977e1d9e2871bcf442a6cfec89875cfcfb3a/2026_pil.27.8c9a_assessment/data.R","3400977e1d9e2871bcf442a6cfec89875cfcfb3a","2027-01-01","90109a2d25b1a938cf9ad1c336cc6f57fd6bafbf15e9650fc1a47f0c62b766dc",3539,"ICES TAF production code, inspected as text."
