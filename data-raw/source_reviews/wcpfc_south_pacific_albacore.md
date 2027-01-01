@@ -1,6 +1,6 @@
 # South Pacific albacore (`Thunnus alalunga`), 2024
 
-Review date: 2026-11-09
+Review date: 2027-01-01
 
 ## Assessment and run
 
@@ -13,8 +13,8 @@ The pinned SPC repository contains the MULTIFAN-CL input files and TAF exports
 for a single diagnostic reference model. The assessment's management advice
 uses a 100-model ensemble. The canonical record
 `wcpfc_south_pacific_albacore_2024` is partial: the diagnostic inputs and
-point-estimate outputs below are preserved, but ensemble output and some
-likelihood details are unavailable in the export.
+point estimates are now supplemented with 36 full-area reference statistics
+from the assessment report.
 
 ## Inputs and assumptions captured
 
@@ -66,10 +66,22 @@ Regional and all-region biomass and spawning biomass, recruitment, catch,
 selectivity, growth, weight-at-age, reproductive potential-at-age, and the
 diagnostic M-at-age surface are also recorded. Total abundance is derived by
 summing the reported N-at-age over the available ages, by region and across
-regions; no uncertainty is assigned to these derived values. The output import
+regions; no uncertainty is assigned to these derived values. The diagnostic import
 contains 6,762 rows. The TAF export has no SEs or intervals, and its values
 represent the diagnostic reference model rather than the 100-model management
 ensemble.
+
+## Management ensemble
+
+[The 2024 assessment](https://meetings.wcpfc.int/file/15784/download#page=64), Revision 3, Table 9, reports the mean, median, minimum, 10th and 90th percentiles and maximum for three recent ratios. The 36 statistics cover both model regions. Each ratio has one distribution across the 100 models and one incorporating estimation uncertainty. The annual diagnostic depletion series remains separate.
+
+Table 4 defines recent fishing mortality relative to FMSY over 2018–2021. Recent spawning biomass covers 2019–2022. The two spawning ratios use the unfished average for 2012–2021 and the spawning biomass at MSY, respectively. The scenarios identify the period, statistic and uncertainty treatment. All ratios are dimensionless. Each quantile is retained as a separate value. Year, SE and interval fields remain empty for these multi-year summaries.
+
+The [SPC ensemble](https://github.com/PacificCommunity/ofp-sam-alb-2024-ensemble/tree/721a244040fd4e3c8a96af7934941d438c6761c3) varies natural mortality and stock-recruitment steepness. All 100 rows in `Results/results_2024-08-07.csv` pass the documented selection. The `north.WCPO` label refers to the index configuration. The summaries of the three ratio fields reproduce all 18 full-area statistics excluding estimation uncertainty at printed precision. The additional 18 values come directly from the lower block of Table 9.
+
+[SC20 Outcomes, Table SPA-01](https://meetings.wcpfc.int/file/16838/download#page=14) confirms the 36 values. This second table was checked online and transcribed in the source test. A local download required browser validation. Table SPA-01 omits the separate Convention Area-only row added in Revision 3. Its six values are excluded pending independent verification.
+
+The [source test](../tests/test_wcpfc_albacore_2024_ensemble.R) verifies the [manifest](../provenance/wcpfc_south_pacific_albacore_2024/sources.csv), labels, periods and numerical summaries. The three supplementary SPC files are in the `ensemble/` subdirectory of the existing cache. No model executable or downloaded script is run.
 
 ## Remaining source gaps
 
@@ -77,8 +89,8 @@ ensemble.
   index in the reviewed model files.
 - Raw sample sizes for the reweighted length-composition frequencies are not
   provided in the TAF export.
-- The diagnostic output does not include uncertainty, and the 100-model
-  ensemble results are not included in the cached TAF export.
+- The 36 full-area reference summaries provide no annual limits on diagnostic
+  estimates. Complete individual ensemble trajectories remain unavailable in SAIO.
 - The aggregation method behind the `area = all` F-at-age output is not
   specified in the export.
 
