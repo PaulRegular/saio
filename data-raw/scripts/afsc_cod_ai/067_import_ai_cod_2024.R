@@ -59,12 +59,24 @@ outputs[[length(outputs)+1L]] <- output("mortality","natural_mortality_at_age",.
   notes="Table 2A.21 final Model 24.1 estimated M replacement block from 2016 onward, natural-scale SD. Earlier M fixed .417. No source M made a fixed post-2015 input.")
 outputs[[length(outputs)+1L]] <- output("catchability","q",.87,"index multiplier",NA_integer_,survey="AI_bottom_trawl",
   notes="Rounded analytically estimated trawl q, Table2A.3 and methods. No SE recovered; not fixed q or an age-specific coefficient.")
+# Table 2A.21 reports the parameter estimates and their standard deviations.
+# Do not extend the deviations into the three years assigned mean recruitment.
+parameters <- read.csv("data-raw/provenance/afsc_cod_ai_2024/transcriptions/table_2a_21.csv",
+  colClasses = "character")
+dev <- parameters[startsWith(parameters$Parameter, "Main_RecrDev_"), ]
+stopifnot(nrow(parameters) == 55L, !anyDuplicated(parameters$Parameter),
+  identical(dev$Parameter, paste0("Main_RecrDev_", 1991:2021)),
+  all(is.finite(as.numeric(dev$Value))), all(as.numeric(dev$StDev) > 0))
+outputs[[length(outputs)+1L]] <- output("parameter", "recruitment_deviation",
+  as.numeric(dev$Value), "log scale", 1991:2021, age = 0L,
+  notes = paste0("Table 2A.21, Model 24.1, ", dev$Parameter,
+    ". Reported parameter StDev = ", dev$StDev, " on the log scale."))
 assume <- function(component,setting,value) pacific_database_row("assumptions",assessment_id=id,
   component=component,setting=setting,value=value,source_reference=report)
 assumptions <- do.call(rbind,list(
   assume("assessment","official_model","2024 SSC-selected age-structured Tier3 Model24.1, SS3; historical 1991-2024 ages0-13+, one combined-sex population. Historical catalogue Tier5 label does not determine present eligibility."),
   assume("N","process","Deterministic survival with early initial-age/recruitment deviations."),
-  assume("recruitment","process","Constant mean with lognormal deviations 1991-2021; 2022 onward fixed at mean1991-2021, early initial-age estimates. Recruitment SD tuned before Francis reweighting; numerical final SD not verified."),
+  assume("recruitment","process","Age-0 recruitment has lognormal deviations in 1991-2021 and uses the 1991-2021 mean in 2022-2024. Initial ages estimated separately. Data weighting and model tuning specifies sigmaR = 0.8 for Model 24.1 before Francis weighting."),
   assume("F","process","Annual F with logistic fishery/survey selectivity constant over time, as described in selected-model methods. Final original length data and fully matching configuration remain unverified."),
   assume("q","process","Trawl survey q estimated analytically, final rounded .87; no explicit q parameter/prior substituted from another run."),
   assume("M","process","Fixed .417 before2016, estimated replacement block from2016 (final .5703 SD .0371). Public September native run estimates .571771, not the final report value."),

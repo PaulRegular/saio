@@ -85,3 +85,24 @@ spawning time.
 ## Remaining source gaps
 
 Numerical composition arrays, the original age–length conversion matrix and exact survey timing remain unresolved. Fitted N/F surfaces are assessment outputs, not replacements for missing catch or survey observations.
+
+## Verification of afsc_arrowtooth_flounder_bsai_2022 on 2027-01-01
+
+The [October 2026 SSC final report, p. 27](https://meetings.npfmc.org/CommentReview/DownloadFile?fileName=SSC+Report+October+2026+FINAL.pdf&p=aebf56d3-508c-4e30-aae7-dde6fb9cad02.pdf#page=27)
+confirms the last full assessment was in 2022. The 2026 review covered
+projections and scheduled a full assessment for 2027. The [source manifest](../provenance/afsc_arrowtooth_flounder_bsai_2022/sources.csv)
+lists the cached English reports.
+
+The [2022 SAFE](https://apps-afsc.fisheries.noaa.gov/Plan_Team/2022/BSAIatf.pdf)
+reports 7,107 t through October 14 in Table 6.2b and uses a full-year estimate
+of 8,048 t for the projection scenarios in Table 6.17. The projection value
+does not establish the catch fitted in the population model. Table 6.15
+reports exploitation rounded to 0.009, which cannot recover the exact input.
+Figures 6.15 and 6.21–6.27 show the conversion matrix and fits to observed
+length and age compositions. The underlying numerical arrays remain unverified.
+
+The specific outstanding request is for the accepted 2022 Model 18.9 data,
+control and output files, including the retained fishery and survey samples
+by sex and year, bin definitions, likelihood weights, original age–length
+conversion matrix, survey fractions of year, shelf bottom-temperature
+covariate and the catch applied to the final fitted year.

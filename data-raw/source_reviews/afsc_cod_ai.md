@@ -70,3 +70,73 @@ On 2026-10-20, the public [`AI_PCOD` repository](https://github.com/afsc-assessm
 ## Remaining source gaps
 
 Matching final length and conditional-age arrays, weights and native N/F outputs remain unavailable. Preliminary fitted surfaces cannot fill the final-run gaps.
+
+## Verification of afsc_cod_ai_2024 on 2027-01-01
+
+The English [November 2024 SAFE](https://files.npfmc.org/SAFE/2024/AIpcod.pdf)
+reports annual age-0 recruitment and its 95% confidence limits in Table 2A.20.
+All 34 historical estimates and both limits were checked. The last three years
+share the mean estimate of 76,193 thousand fish. The report's *Data weighting
+and model tuning* section gives sigmaR = 0.8 for Model 24.1 before Francis
+weighting. This common setting differs from the uncertainty on each estimated
+deviation.
+
+The [Table 2A.21 transcription](../provenance/afsc_cod_ai_2024/transcriptions/table_2a_21.csv)
+preserves all 55 parameter names, estimates and reported standard deviations.
+The 31 annual `Main_RecrDev` estimates enter outputs on their original log
+scale for 1991–2021. The notes retain each printed StDev. The SE and interval
+fields remain blank. The 13 initial-age deviations belong to the starting
+population. No annual deviations are assigned to 2022–2024.
+
+### Public files and the selected run
+
+The saved September report used 3,533.98 t in 2024. On September 28,
+[AFSC amended the data echo](https://github.com/afsc-assessments/AI_PCOD/commit/ce01213cd66b9095dbbdaa45afbf8197bb299bfc)
+to 4,676 t. The revised file is therefore a separate candidate for checking
+the November fit. The [source manifest](../provenance/afsc_cod_ai_2024/sources.csv)
+identifies the cached originals, the executable and the diagnostic files.
+
+In an empty working directory, the `M24_1_bc170ea` starter and forecast
+copies were named `starter.ss` and `forecast.ss`. The starter reads
+`data_echo.ss_new` and `control.ss_new` and takes starting values from
+the control. All four files retained their original contents. Running
+`ss3.exe` with no arguments in Stock Synthesis 3.30.22.1 gave a maximum
+gradient of 0.00000225. The SAFE specifies version 3.30.21. This version
+difference limits attribution of discrepancies. The run warned about a
+block ending in 2024 and the forecast bias adjustment. The generated
+report, warnings and log are retained in `public_data_check/` for source
+verification only.
+
+| Quantity | Public input check | November SAFE |
+| --- | ---: | ---: |
+| Total objective, Table 2A.3 | 535.161 | 534.148 |
+| Minimum-age length, Table 2A.21 | 14.1047 | 14.0937 |
+| M from 2016, Table 2A.21 | 0.571089 | 0.5703 |
+| 2024 total biomass (t), Table 2A.18 | 74,349.8 | 74,386 |
+| 2024 spawning output (t), Table 2A.19 as printed | 50,157 | 50,446 |
+| 2024 age-0 recruitment (thousand fish), Table 2A.20 | 79,767.8 | 76,193 |
+
+For each of the 34 years from 1991 to 2024, all three annual series differed
+from the printed columns by more than one reporting unit. Maximum absolute
+differences were 2,746 t of biomass, 2,595 t of spawning output and 3,574.8
+thousand recruits. The printed spawning series remains on its reported scale.
+The report also contains conflicting summaries. Table 2A.3 gives M = 0.572
+and 2024 spawning biomass of 50,537 t, while Tables 2A.21 and 2A.19 give
+0.5703 and 50,446 t.
+
+The public control assigns length sample-size multipliers 0.039885 to
+fishery fleet 1 and 0.074381 to survey 2. The November R Markdown chunk
+`nlens` uses the reverse assignments for the effective sizes in Table 2A.13.
+The later `M24_1_2025` echo changes all 34 fishery length sample sizes.
+Its control extends main recruitment deviations through 2024. Neither set
+of files verifies the final November inputs. The specific outstanding request
+is for `November2024/M24_1_data/run`, including the starter, data, control,
+forecast, `Report.sso`, `CompReport.sso` and a description of spawning
+biomass scaling in the historical and projection tables.
+
+### Later operational update
+
+The English [November 2026 assessment](https://meetings.npfmc.org/CommentReview/DownloadFile?fileName=2.+AI+Pacific+Cod.pdf&p=38c2c79b-a50f-4d2b-9c23-4b14814794af.pdf)
+updates Model 24.1 through 2026 using Stock Synthesis 3.30.25.00. It is a
+separate assessment for review. Its [manifest](../provenance/afsc_cod_ai_2026/sources.csv)
+identifies the separately cached document. No 2026 values enter the 2024 record.

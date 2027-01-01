@@ -81,7 +81,40 @@ audit_gadid <- function(id, db) {
     equal(selected(outputs, "catchability", "q", "AI_bottom_trawl"), NA_integer_, 0.87)
     series("biomass", "total_biomass", report("Table 2A.18:", yr)$V2)
     series("biomass", "SSB", report("Table 2A.19:", yr)$V2)
-    series("recruitment", "recruitment", report("Table 2A.20:", yr)$V2, 0)
+    levels <- report("Table 2A.20:", yr)
+    series("recruitment", "recruitment", levels$V2, 0)
+    rec <- selected(outputs, "recruitment", "recruitment")
+    rec <- rec[match(yr, rec$year), ]
+    stopifnot(all(rec$lwr == levels$V3), all(rec$upr == levels$V4),
+      all(rec$unit == "thousand fish"), all(is.na(rec$se)),
+      all(rec$value[rec$year >= 2022] == 76193))
+
+    # Compare all printed labels and four-decimal values, including the
+    # initial ages and growth parameters outside the annual deviation series.
+    first <- which(startsWith(text, "Table 2A.21:"))
+    last <- which(startsWith(text, "Table 2A.22:"))
+    stopifnot(length(first) == 1L, length(last) == 1L, last > first)
+    table <- text[first:last]
+    params <- read.csv(file.path("data-raw/provenance", id,
+      "transcriptions/table_2a_21.csv"), colClasses = "character")
+    stopifnot(nrow(params) == 55L, !anyDuplicated(params$Parameter),
+      all(paste(params$Parameter, params$Value, params$StDev) %in% gsub(" +", " ", table)))
+    main <- grep("^Main_RecrDev_", table, value = TRUE)
+    values <- read.table(text = main)
+    stopifnot(identical(values$V1, paste0("Main_RecrDev_", 1991:2021)),
+      all(values$V2[c(1, 13, 31)] == c(-0.0431, -0.0608, -0.1070)),
+      all(values$V3[c(1, 13, 31)] == c(0.2529, 0.2443, 0.4030)))
+    dev <- selected(outputs, "parameter", "recruitment_deviation")
+    equal(dev, 1991:2021, values$V2, 0)
+    dev <- dev[match(1991:2021, dev$year), ]
+    stopifnot(all(dev$unit == "log scale"), all(dev$source_type == "official_table"),
+      all(dev$sex == "combined"), all(dev$region == "Aleutian Islands"),
+      all(is.na(dev$se)), all(is.na(dev$lwr)), all(is.na(dev$upr)),
+      all(mapply(function(line, note) grepl(line, note, fixed = TRUE),
+        sprintf("StDev = %.4f", values$V3), dev$notes)))
+    setting("process", "sigmaR = 0[.]8", "recruitment")
+    stopifnot(any(grepl("sigmaR, was tuned prior to Francis weighting", text, fixed = TRUE)),
+      any(grepl("The value used in Models 24.0, 24.1 and 24.1a was 0.8.", text, fixed = TRUE)))
   }
 
   if (id %in% gadid_ids[2:3]) {
